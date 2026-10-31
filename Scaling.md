@@ -5,6 +5,7 @@ Spatial filters, Smooth Motion, RTX VSR and custom filters.
 **On this page**
 
 - [Choosing a filter: a practical guide](#choosing-a-filter)
+- [Approximate GPU cost](#approximate-gpu-cost)
 - [Filters](#scaling-filters)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
 - [Custom: Image Upscaler](#scaling-custom-image-upscaler)
@@ -45,6 +46,45 @@ Use the **actual video area**, not just the screen resolution. A 1080p movie in 
 | Chroma quality comparison on an ordinary 4:2:0 movie | **auto**, then **ewa_lanczos** | Colored edges and fine red/blue detail. **bilinear** is a useful low-cost comparison. |
 
 There is no special “HDR scaler” in this list. HDR brightness handling belongs to tone mapping; scale filters decide how samples are reconstructed. Do not choose a filter just because its name contains **sharpest**.
+
+<a id="approximate-gpu-cost"></a>
+
+### Approximate GPU cost
+
+These are **relative estimates for the conventional spatial filters**, with their normal preset settings and comparable input/output sizes. They are not benchmarks, quality scores or minimum graphics-card specifications. The grouping follows the relative speed descriptions in the [libplacebo scaling reference](https://libplacebo.org/options/#scaling); the five cost labels are a practical editorial simplification.
+
+| Method | Approximate GPU cost | How to read it |
+| --- | --- | --- |
+| **auto** | Depends on the selected default | Inherits a real filter's workload. |
+| **none** | Very low or inherited | Basic upscaling sampling; other roles can inherit filtering. |
+| **custom** | Variable | Depends on kernel, radius, window and other parameters. |
+| **nearest** | Very low | A lightweight pixel-oriented choice. |
+| **bilinear** | Very low | A useful low-cost baseline. |
+| **oversample** | Very low | Spatial use; temporal use is discussed separately. |
+| **box** | Very low | Simple reduction reference. |
+| **hermite** | Low | Fast spatial filtering. |
+| **bicubic** | Low | A relatively inexpensive reconstruction. |
+| **gaussian** | Low | A relatively inexpensive smoothing choice. |
+| **catmull_rom** | Medium | More work than the simplest sampling choices. |
+| **mitchell** | Medium | A useful reduction comparison. |
+| **lanczos** | Medium | A detailed-image baseline with moderate relative cost. |
+| **ewa_lanczos** | High | More demanding two-dimensional reconstruction. |
+| **ewa_lanczossharp** | High | The sharper EWA alternative. |
+| **ewa_lanczos4sharpest** | Very high | The most demanding preset in this comparison. |
+
+**Very low / Low:** useful candidates when GPU headroom is limited. **Medium:** alternatives to compare when the simpler choices look too soft. **High / Very high:** allow more headroom and check actual playback. Two methods in the same group are not guaranteed to take the same time; rankings can overlap or change between GPUs, scale factors and rendering paths.
+
+**What changes the real workload?**
+
+- **Output size:** filling a 4K screen generally costs more than a small 1080p window. A 4K image contains four times as many pixels as 1080p, but that does not imply exactly four times the total GPU time.
+- **Input size and reduction ratio:** filtering a large source into a much smaller area has different sampling needs from a modest enlargement. The cost category is a rough comparison, not a constant for every ratio.
+- **Frame rate and Smooth Motion:** 60 fps provides less time per source frame than 24 fps. Smooth Motion can add output-frame work, so also consider the display/output cadence rather than judging load only from the movie's fps.
+- **Other processing:** chroma reconstruction, HDR tone mapping, denoisers, debanding and additional shaders share the same GPU budget. RTX VSR and neural shader upscalers are separate workloads; their cost is not included in this table.
+- **Custom settings and hardware:** a wider custom radius can increase sampling. Drivers, GPU architecture and the active implementation also affect timing.
+
+**Practical example:** for a 1080p film enlarged to 4K, compare **lanczos (Medium)** with **ewa_lanczossharp (High)**. Keep the EWA option only if its visible change is useful and playback has comfortable headroom. If you then add several expensive shaders or switch to 60 fps material, reassess the same filter. An algorithm name alone cannot establish that an RTX 4090, or any other specific card, is required.
+
+To compare on your system, disable extra upscalers/sharpeners, use the same moving scene and window size, and inspect **Ctrl+J GPU render timing** before and after changing one filter. Allow initial shader compilation and seeking to settle. Look at sustained timing, peaks and the actual picture; changing counters alone does not identify the scaler as the cause. If playback becomes unreliable, first try **lanczos**, then **bicubic** or **bilinear**, depending on the role and available choices.
 
 ### What the individual spatial choices look like
 
@@ -165,6 +205,8 @@ Often a useful starting experiment for 4K → 1080p when you want a compromise b
 ### Frame Mixer: a separate decision
 
 These choices blend images across **time**, not neighboring image pixels. They need Smooth Motion to be active. They do not estimate new object positions like motion-compensated frame generation.
+
+**Relative temporal-filter cost:** **none** avoids blending; **oversample** is a low-cost starting point; **hermite** and **linear** are low-to-medium alternatives within this temporal comparison; **cubic** can cost more because its temporal support can involve more frames. **auto** depends on the resolved choice, and **custom** on its parameters. These labels compare frame mixers with one another, not with the spatial-filter table. Overall Smooth Motion cost also depends on how often output frames are generated and which processing results can be cached.
 
 | Choice | When to compare it | Example / trade-off |
 | --- | --- | --- |
