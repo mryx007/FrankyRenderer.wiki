@@ -4,6 +4,7 @@ Spatial filters, Smooth Motion, RTX VSR and custom filters.
 
 **On this page**
 
+- [Choosing a filter: a practical guide](#choosing-a-filter)
 - [Filters](#scaling-filters)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
 - [Custom: Image Upscaler](#scaling-custom-image-upscaler)
@@ -11,6 +12,179 @@ Spatial filters, Smooth Motion, RTX VSR and custom filters.
 - [Custom: Plane Upscaler (Chroma / Alpha)](#scaling-custom-plane-upscaler-chroma-alpha)
 - [Custom: Plane Downscaler (Chroma / Alpha)](#scaling-custom-plane-downscaler-chroma-alpha)
 - [Custom: Frame Mixer](#scaling-custom-frame-mixer)
+
+---
+
+<a id="choosing-a-filter"></a>
+
+## Choosing a filter: a practical guide
+
+**If you just want a sensible starting point:** keep **auto**. If you want to compare alternatives, use the situations below. These are practical starting suggestions for FrankyRenderer, not official quality rankings or results measured on your GPU.
+
+### First, choose the correct field
+
+| What is happening? | Which field matters? | Example |
+| --- | --- | --- |
+| The picture is enlarged | **Image Upscaler** | A 1920×1080 video filling a 3840×2160 video area. |
+| The picture is reduced | **Image Downscaler** | A 3840×2160 video shown in a 1920×1080 video area. |
+| Subsampled color is reconstructed | **Plane Upscaler (Chroma / Alpha)** | A 4:2:0 movie can need color reconstruction even at the picture's original size. |
+| Frames are mixed across time | **Frame Mixer** | Smooth Motion adapting a 24 fps film to a 60 Hz display. This is separate from spatial sharpness. |
+
+Use the **actual video area**, not just the screen resolution. A 1080p movie in a small window on a 4K TV might be reduced, not enlarged. At genuine 1:1 image size, the image upscaler normally has nothing to do; a chroma filter can still matter.
+
+### Quick starting choices
+
+| Situation | Start by comparing | What to inspect |
+| --- | --- | --- |
+| Ordinary live-action movie, 1080p → 4K | **auto**, then **lanczos** | Hair, clothing, faces and outlines around bright objects. |
+| More GPU headroom; looking for a crisper enlargement | **ewa_lanczossharp** against **lanczos** | Whether useful fine structure improves, or noise and outlines merely become stronger. |
+| Low-power GPU, or expensive processing already enabled | **bilinear** or **bicubic** | Whether playback stays smooth and the extra softness is acceptable. |
+| Grainy, compressed or already over-sharpened material | **bicubic** against **lanczos** | Whether the sharper choice emphasizes grain, block edges or existing halos. A scaler is not a denoiser. |
+| 4K → 1080p reduction | **mitchell** against **lanczos** | Roof tiles, railings and patterned clothing during motion. Keep downscale anti-aliasing enabled. |
+| Deliberately pixelated artwork or old game recordings | **nearest** or **oversample** | Whether you want hard pixel blocks or slightly blended block boundaries. |
+| Chroma quality comparison on an ordinary 4:2:0 movie | **auto**, then **ewa_lanczos** | Colored edges and fine red/blue detail. **bilinear** is a useful low-cost comparison. |
+
+There is no special “HDR scaler” in this list. HDR brightness handling belongs to tone mapping; scale filters decide how samples are reconstructed. Do not choose a filter just because its name contains **sharpest**.
+
+### What the individual spatial choices look like
+
+Expand a method for its typical use and a practical comparison.
+
+<details>
+<summary>auto — let the renderer choose</summary>
+
+A good baseline when you do not want to tune filters. It does not analyze each film and decide which artistic appearance you prefer. **For example:** keep auto for normal viewing, then compare one manual option on the same scene if you have a specific concern.
+
+</details>
+
+<details>
+<summary>none — role-dependent bypass or inheritance</summary>
+
+This is not a “maximum fidelity” preset. For Image Upscaler it leaves basic GPU sampling; for Image Downscaler it inherits the upscaler; for the plane roles it inherits the corresponding image filter. **For example:** use none on the downscaler only if you deliberately want the image upscaler's filtering there too. Do not interpret none as “the image is never resized.”
+
+</details>
+
+<details>
+<summary>custom — build your own filter</summary>
+
+Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter. **For example:** only after choosing lanczos for a reason, compare a small radius adjustment. Beginners can leave this mode alone.
+
+</details>
+
+<details>
+<summary>nearest — preserve hard pixel blocks</summary>
+
+Each output position takes a nearby source sample rather than smoothly reconstructing a photographic surface. **Use it for:** intentionally pixelated graphics. **For example:** enlarge an old game's low-resolution image by a whole-number factor. On a film, inspect sloping roofs: blocky stair steps are usually a reason to choose another filter.
+
+</details>
+
+<details>
+<summary>bilinear — inexpensive and smooth, with softer detail</summary>
+
+A simple choice when processing cost matters more than crisp reconstruction. **For example:** enlarge a 720p video in a laptop window and compare small lettering with lanczos. If bilinear looks softer but avoids overload, that can be a useful trade-off; it is not the detailed-picture recommendation for every system.
+
+</details>
+
+<details>
+<summary>oversample — a pixel-oriented compromise</summary>
+
+In spatial scaling it keeps much of nearest's pixel-grid character, with blending at boundaries when the grids do not line up. **For example:** enlarge pixel art to a window size that is not an exact whole-number multiple. Compare with nearest for uneven block boundaries. Its Frame Mixer use has a different purpose, explained below.
+
+</details>
+
+<details>
+<summary>bicubic — a smooth, relatively inexpensive comparison</summary>
+
+Useful when a more aggressive reconstruction looks too harsh. The exact cubic preset matters; “bicubic” does not mean every cubic algorithm has the same appearance. **For example:** on an older, visibly processed TV episode, compare bicubic with lanczos and look at faces and lettering. Expect to weigh softer fine structure against a less aggressive look.
+
+</details>
+
+<details>
+<summary>gaussian — deliberately smooth</summary>
+
+Choose it when you want to explore a softer reconstruction rather than maximize apparent edge crispness. **For example:** compare a poor compressed source with gaussian and lanczos. If it looks calmer but loses hair or fabric detail, decide whether that loss is acceptable. It does not repair compression or replace a proper denoiser.
+
+</details>
+
+<details>
+<summary>catmull_rom — a crisp cubic alternative</summary>
+
+Worth comparing when a smoother cubic choice looks dull, but check high-contrast outlines. **For example:** inspect black lettering against a white sign. A bright/dark fringe beside each stroke is ringing, not extra original detail. If that becomes distracting, try mitchell when reducing, or a smoother available choice when enlarging.
+
+</details>
+
+<details>
+<summary>lanczos — a useful detailed-image baseline</summary>
+
+A practical first manual comparison for photographic material. **For example:** enlarge a 1080p scene with hair, brickwork and a bright window to a 4K video area. Compare it with bilinear. Keep the added structure only if edges stay natural; watch for light/dark outlines around hard boundaries.
+
+</details>
+
+<details>
+<summary>ewa_lanczos — a more demanding two-dimensional reconstruction</summary>
+
+An alternative for enlargement or color-plane reconstruction when you have processing headroom. **For example:** compare it with lanczos on a slowly moving sloped roof and colored diagonal lines. Judge the picture in motion as well as paused. The extra work is worthwhile only if you can see an improvement without timing problems.
+
+</details>
+
+<details>
+<summary>ewa_lanczossharp — the crisper EWA comparison</summary>
+
+Try this when ordinary EWA looks softer than you prefer. **For example:** enlarge a clean 1080p live-action shot to 4K and inspect hair and fine clothing. If grain becomes distracting or a face gains artificial outlines, return to the less aggressive option. Initially compare with extra sharpening shaders disabled.
+
+</details>
+
+<details>
+<summary>ewa_lanczos4sharpest — an aggressive option to evaluate carefully</summary>
+
+This preset includes anti-ringing in libplacebo, but its name is not a promise of the most faithful picture. **For example:** compare it with ewa_lanczossharp on a clean, detailed source and on a grainy one. Keep it only if the result is visibly preferable at your normal viewing distance and playback has enough headroom. It is not the default recommendation simply because the GPU is powerful.
+
+</details>
+
+<details>
+<summary>box — a simple reduction reference</summary>
+
+Useful as a low-complexity comparison when making an image smaller. **For example:** reduce a 4K scene with fine railings to 1080p, then compare box with mitchell. Inspect both retained structure and moving false patterns. Use the result to decide whether the simplest averaging is sufficient for that content.
+
+</details>
+
+<details>
+<summary>hermite — a fast downscaling baseline</summary>
+
+A useful option when reducing the image and keeping cost low. **For example:** show a 4K video in a smaller window, then compare hermite with mitchell on fine diagonal detail. Check for a less refined or blockier appearance rather than assuming that every fast averaging filter produces the same result.
+
+</details>
+
+<details>
+<summary>mitchell — a balanced reduction comparison</summary>
+
+Often a useful starting experiment for 4K → 1080p when you want a compromise between crispness and visible scaling artifacts. **For example:** compare with lanczos on a checked jacket during a camera pan. Choose the result that keeps useful structure without distracting outlines or crawling patterns; a sharper paused frame can be less pleasant in motion.
+
+</details>
+
+### Frame Mixer: a separate decision
+
+These choices blend images across **time**, not neighboring image pixels. They need Smooth Motion to be active. They do not estimate new object positions like motion-compensated frame generation.
+
+| Choice | When to compare it | Example / trade-off |
+| --- | --- | --- |
+| **auto** | You want the renderer's temporal choice. | Start here before experimenting. |
+| **none** | You deliberately want the nearest source frame instead of a blend. | Compare a 24 fps pan on a 60 Hz screen: cadence judder may be more visible, while blended contours are avoided. |
+| **custom** | You are intentionally designing a temporal filter. | Leave this for advanced comparisons; spatial presets and temporal support are not interchangeable. |
+| **oversample** | A first manual Smooth Motion comparison. | On 24 fps → 60 Hz, check the transition moments of a slow pan for smoother cadence and any blended edge. |
+| **hermite** | You want to compare another weighted transition. | Watch a moving face or a sign; reject it if blended contours distract you. |
+| **linear** | You want a straightforward neighboring-frame blend to compare. | Follow a moving hand: a smoother transition can also make double contours easier to notice. |
+| **cubic** | You want to evaluate a broader temporal blend. | Compare motion smoothness against softness and overlapping contours; more blending is not automatically better. |
+
+### A five-minute comparison you can repeat
+
+1. Choose one clean scene with hair, fine texture and a hard bright/dark edge. Also use a short camera pan.
+2. Make sure the source is actually enlarged or reduced. Temporarily disable extra sharpeners, neural upscalers and RTX VSR for a conventional image-filter comparison.
+3. Compare **auto**, one low-cost choice and one sharper choice. Leave the other filter roles unchanged.
+4. Inspect once paused, then during playback at normal viewing distance. Look for detail, halos, stair steps, shimmer and exaggerated grain.
+5. Check Ctrl+J for processing load and new playback problems. Keep the simplest choice whose picture you prefer and that plays reliably.
+
+**Reading basis:** the available roles and presets come from FrankyRenderer's menu definitions. The [libplacebo scaling reference](https://libplacebo.org/options/#scaling) describes their roles and relative cost; the [mpv scaler reference](https://mpv.io/manual/master/#options-scale) adds context for reconstruction and temporal mixing. The viewing exercises and starting choices above are editorial suggestions, not upstream benchmarks. mpv-specific switches should not be copied into FrankyRenderer.
 
 ---
 
