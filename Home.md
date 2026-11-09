@@ -1,3 +1,5 @@
+**[Search this wiki](https://github.com/search?q=repo%3Amryx007%2FFrankyRenderer&type=wikis)** — Search page titles and contents.
+
 Welcome to the **FrankyRenderer settings guide**.
 
 This guide was reviewed against the current development menu on **9 November 2026**. Recent additions are available in [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); an older stable release may have fewer settings. Source links target the development tree and can advance after this review.
