@@ -1,6 +1,5 @@
 **FrankyRenderer guide**
 
-- **[Search this wiki](https://github.com/search?q=repo%3Amryx007%2FFrankyRenderer&type=wikis)**
 - [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home)
 - [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu)
 - [General](https://github.com/mryx007/FrankyRenderer/wiki/General)
