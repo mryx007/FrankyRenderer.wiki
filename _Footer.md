@@ -1,3 +1,3 @@
-[FrankyRenderer](https://github.com/mryx007/FrankyRenderer) · [Settings guide](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
+[FrankyRenderer](https://github.com/mryx007/FrankyRenderer) · [Settings guide](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
-Menu documentation reviewed 31 October 2026. Defaults can differ from saved display profiles.
+Reviewed 9 November 2026 against current development. Older stable builds can differ.

@@ -20,7 +20,7 @@ Begin with a neutral baseline. Enable a correction to solve a visible problem, t
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -91,7 +91,7 @@ Adds a small noise component after built-in debanding. The noise can hide remain
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -126,7 +126,7 @@ Sets the amount of built-in adaptive sharpening. Zero removes the sharpening eff
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -169,7 +169,7 @@ Determines which field is considered earlier in time. Auto follows the source’
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -179,18 +179,13 @@ Determines which field is considered earlier in time. Auto follows the source’
 
 **Default:** Blue Noise (recommended). **Type:** selection.
 
-Chooses the pattern used to distribute output quantization error. Blue Noise emphasizes less visually intrusive high-frequency noise; Ordered uses a structured repeating pattern; Random uses a less structured random distribution; Off removes this dither stage.
+Selects how quantization errors are distributed at the output bit depth. Blue Noise, Ordered and Random use noise/pattern-based dithering. The ten Error Diffusion variants redistribute the error between neighbouring pixels using different kernels. Off disables dithering.
 
-| Option | Meaning |
-| --- | --- |
-| Blue Noise (recommended) | Uses a fine, spatially distributed pattern designed to make quantization less conspicuous. |
-| Ordered Dithering | Uses a regular ordered pattern, which can become visible at deliberately low target depths. |
-| Random Dithering | Uses random noise for the rounding distribution; its noise character differs from blue noise. |
-| Off | Disables this dither stage. It does not disable debanding or all noise/grain from shaders. |
+**Available options:** **Blue Noise (recommended)**, **Ordered Dithering**, **Random Dithering**, **Off**, **Error Diffusion: Simple**, **Error Diffusion: False Floyd-Steinberg**, **Error Diffusion: Sierra Lite**, **Error Diffusion: Floyd-Steinberg**, **Error Diffusion: Atkinson**, **Error Diffusion: Jarvis-Judice-Ninke**, **Error Diffusion: Stucki**, **Error Diffusion: Burkes**, **Error Diffusion: Sierra 2**, **Error Diffusion: Sierra 3**.
 
-**Example:** Use a dark gray gradient. Compare Blue Noise and Off at a normal output bit depth, watching for smooth transitions rather than trying to find individual noisy pixels.
+**Example:** Compare Blue Noise with Error Diffusion: Floyd-Steinberg on a smooth dark gradient at the same target bit depth. Watch render time as well as visible grain or patterns.
 
-**Keep in mind:** Dithering works with General → Dither Target Bit Depth. It does not smooth motion or reduce compression noise.
+**Keep in mind:** Error diffusion can cost substantially more GPU time. Large kernels can fall back to Blue Noise at high output resolutions. Change Dither for Every Frame is unavailable for error diffusion and Off.
 
 <a id="processing-dithering-change-dither-for-every-frame"></a>
 

@@ -5,7 +5,6 @@ Spatial filters, Smooth Motion, RTX VSR and custom filters.
 **On this page**
 
 - [Choosing a filter: a practical guide](#choosing-a-filter)
-- [Approximate GPU cost](#approximate-gpu-cost)
 - [Filters](#scaling-filters)
 - [RTX Video Super Resolution](#scaling-rtx-video-super-resolution)
 - [Custom: Image Upscaler](#scaling-custom-image-upscaler)
@@ -239,7 +238,7 @@ Image filters reconstruct the main picture. Plane filters reconstruct subsampled
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -373,25 +372,13 @@ Selects filtering for chroma or alpha planes when those planes must be reduced i
 
 **Default:** auto. **Type:** selection.
 
-Chooses the temporal filter used by Smooth Motion to combine source frames for display timestamps. This works across time, rather than across neighboring image pixels. It blends existing frames and is not optical-flow interpolation or AI frame generation.
+Selects Smooth Motion's temporal filter. It blends existing source pictures across time; it does not generate motion-compensated or AI intermediate frames. Auto uses the renderer default. Oversample blends at refresh boundaries; linear, hermite and cubic use different temporal weights. Clamped Mitchell (mitchell_clamp) is an additional temporal choice.
 
-**Available options:** **auto**, **none**, **custom**, **oversample**, **hermite**, **linear**, **cubic**.
+**Available options:** **auto**, **none**, **custom**, **oversample**, **hermite**, **linear**, **cubic**, **mitchell_clamp**.
 
-**Preset descriptions shown by the menu:**
+**Example:** For a 24 fps film on a 60 Hz display, compare oversample and mitchell_clamp during a slow pan. Choose by the trade-off between cadence and blended contours.
 
-| Preset | Description |
-| --- | --- |
-| auto | Use the renderer's default filter. |
-| none | Disable frame mixing, show nearest frame to target PTS |
-| custom | Configure a custom filter using the controls below. |
-| oversample | Oversampling, only mix edge frames while preserving FPS |
-| hermite | Hermite-weighted frame mixing |
-| linear | Linear frame mixing |
-| cubic | Cubic B-spline frame mixing |
-
-**Example:** For a 24 fps film on a 60 Hz display, enable Smooth Motion and compare oversample with linear during a slow pan. Check whether the judder improvement is worth any blended/double contours.
-
-**Keep in mind:** With Smooth Motion disabled, changing Frame Mixer normally has no temporal effect. None selects the nearest source frame instead of mixing; custom temporal kernels can use more neighboring frames.
+**Keep in mind:** Smooth Motion must be enabled. Increasing a custom temporal radius uses more neighbouring pictures and can increase ghosting and buffering.
 
 <a id="scaling-filters-global-anti-ringing"></a>
 
@@ -445,16 +432,51 @@ Controls a libplacebo caching trade-off for temporally mixed frames. Keeping cac
 
 **Keep in mind:** This does not preserve a playlist or remember player positions. It is not a direct quality-strength control.
 
+
+<a id="scaling-filters-present-in-advance"></a>
+
+### Present in Advance
+
+**Default:** Automatic. **Type:** selection.
+
+Controls how many display refreshes ahead Smooth Motion may hand pictures to the display. More advance can absorb rendering spikes but adds latency. Automatic starts with the lowest advance and increases it after late pictures, returning toward one after a quiet period.
+
+**Available options:** **Automatic**, **1 Refresh**, **2 Refreshes**, **3 Refreshes**, **4 Refreshes**.
+
+**Example:** Keep Automatic first. If a demanding shader causes occasional misses, compare it with 2 Refreshes while watching both latency and the Drops counters.
+
+**Keep in mind:** This is distinct from Max Frames in Flight. It does not reduce the GPU work needed to render a picture.
+
+
+
+<a id="scaling-filters-oversample-threshold"></a>
+
+### Oversample Threshold
+
+**Default:** 0. **Editable range:** 0–0.5.
+
+Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend.
+
+**Example:** With the oversample mixer active, compare 0 with a small threshold on moving text and inspect both contours and cadence.
+
+**Keep in mind:** The control is unavailable for mixers to which it does not apply, including Clamped Mitchell. It is not a transition duration or an optical-flow setting.
+
+
 <a id="scaling-rtx-video-super-resolution"></a>
 
 ## RTX Video Super Resolution
 
-<details>
-<summary>Sources and implementation references</summary>
+RTX Video Super Resolution requests NVIDIA driver processing for enlargement. It is separate from RTX Video HDR, which converts SDR to HDR. See [HDR output](HDR-and-Color-Mapping#hdr-color-mapping-hdr-output-rtx-video-hdr) for that setting.
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+- **VSR needs enlargement.** At 960×540 → 960×540 the statistics can say native size; enlarge the video area to test VSR. HDR can still work at native size.
+- Enable the matching RTX Video switches in the NVIDIA app as well as the renderer. When the app has the feature off, the renderer uses its ordinary processing and reports that state.
+- Progressive NV12/P010 pictures can go to the driver directly, including complete pictures uploaded from CPU memory. Ctrl+J then reports **decoder picture** and **Chroma: NVIDIA driver (RTX)**. Other inputs use the prepared-picture path as needed.
+- Driver quality/model settings are managed by NVIDIA. A successful request is not a promise about a visible improvement on every frame. Driver indicators can help confirm activation.
+- VSR stays available when RTX HDR initialization fails. Ctrl+J distinguishes the HDR refusal from the remaining VSR path.
 
-</details>
+The current path retains processed pictures for Smooth Motion and preserves each picture's HDR10+ metadata for subsequent tone mapping. It does not repeatedly discard the cache just because neighbouring pictures have different dynamic metadata.
+
+**Example:** Enlarge a 1080p SDR or HDR clip on a 4K display, compare VSR with ordinary scaling and inspect the RTX line. If the image is already the target size, the normal upscaler has no enlargement to perform.
 
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 
@@ -475,7 +497,7 @@ Requests NVIDIA’s driver-based AI video upscaling for supported input on compa
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -680,7 +702,7 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -867,7 +889,7 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -1054,7 +1076,7 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -1241,7 +1263,7 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [filter/menu definitions](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [settings choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -1263,13 +1285,13 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 **Default:** auto. **Type:** selection.
 
-Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
+Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset.
 
-**Available options:** **auto**, **none**, **oversample**, **hermite**, **linear**, **cubic**.
+**Available options:** **auto**, **none**, **oversample**, **hermite**, **linear**, **cubic**, **mitchell_clamp**.
 
-**Example:** Choose lanczos as the starting point, then change Radius if supported. Unchanged fields continue to use the preset’s values.
+**Example:** Choose a known temporal preset first, enable Custom Settings and change one supported parameter.
 
-**Keep in mind:** Changing the starting preset can change inherited defaults. Use the reset control on a field to return that field to inherited behavior.
+**Keep in mind:** Clamped Mitchell is listed as mitchell_clamp. Temporal filters are one-dimensional; Polar/EWA is not available for this role.
 
 <a id="scaling-custom-frame-mixer-kernel"></a>
 

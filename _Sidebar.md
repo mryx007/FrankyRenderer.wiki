@@ -1,18 +1,16 @@
 **FrankyRenderer guide**
 
-[Home](https://github.com/mryx007/FrankyRenderer/wiki/Home)
-
-[Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu)
-
-**Menu categories**
-
+- [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home)
+- [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu)
 - [General](https://github.com/mryx007/FrankyRenderer/wiki/General)
 - [Processing](https://github.com/mryx007/FrankyRenderer/wiki/Processing)
 - [Scaling](https://github.com/mryx007/FrankyRenderer/wiki/Scaling)
-- [Black Bars / Zoom](https://github.com/mryx007/FrankyRenderer/wiki/Black-Bars-and-Zoom)
+- [Black Bars and Zoom](https://github.com/mryx007/FrankyRenderer/wiki/Black-Bars-and-Zoom)
 - [Color Adjustment](https://github.com/mryx007/FrankyRenderer/wiki/Color-Adjustment)
-- [HDR & Color Mapping](https://github.com/mryx007/FrankyRenderer/wiki/HDR-and-Color-Mapping)
 - [Color Management](https://github.com/mryx007/FrankyRenderer/wiki/Color-Management)
+- [HDR and Color Mapping](https://github.com/mryx007/FrankyRenderer/wiki/HDR-and-Color-Mapping)
 - [Shaders](https://github.com/mryx007/FrankyRenderer/wiki/Shaders)
-
-[Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
+- [Profiles](https://github.com/mryx007/FrankyRenderer/wiki/Profiles)
+- [Shortcuts](https://github.com/mryx007/FrankyRenderer/wiki/Shortcuts)
+- [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
+- [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)

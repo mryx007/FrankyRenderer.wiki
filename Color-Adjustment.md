@@ -2,6 +2,8 @@
 
 Brightness, contrast, saturation, gamma and white balance.
 
+**Current menu location:** Color > Picture Controls.
+
 **On this page**
 
 - [Picture Controls](#color-adjustment-picture-controls)
@@ -17,7 +19,7 @@ These are manual picture adjustments, not automatic calibration. Neutral default
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -99,7 +101,7 @@ Rotates the color hue relationship. Zero preserves the original colors. A small 
 
 **Default:** 6500. **Editable range:** 2500–6500. **Type:** decimal value.
 
-Moves the renderer’s white balance from warmer toward the unchanged reference. In this menu 6500 K preserves the original image; lower values apply a warmer appearance. The allowed slider ends at 6500 K.
+Moves the renderer’s white balance from warmer toward the unchanged reference. In this menu 6500 K preserves the original image; lower values apply a warmer appearance. The allowed range ends at 6500 K.
 
 **Example:** Compare 6500 K with 5500 K on a neutral white shirt or gray card. The lower setting makes the image warmer.
 

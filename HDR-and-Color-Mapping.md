@@ -2,6 +2,8 @@
 
 HDR output, tone mapping, peak detection and gamut mapping.
 
+**Current menu location:** HDR.
+
 **On this page**
 
 - [HDR Output](#hdr-color-mapping-hdr-output)
@@ -16,6 +18,7 @@ HDR output, tone mapping, peak detection and gamut mapping.
 - [Shadows](#hdr-color-mapping-shadows)
 - [Midtones](#hdr-color-mapping-midtones)
 - [Highlights](#hdr-color-mapping-highlights)
+- [Tone Controls](#hdr-color-mapping-tone-controls)
 
 ---
 
@@ -28,7 +31,7 @@ There are two HDR output modes: pass HDR to the display or tone map HDR to SDR. 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -38,13 +41,13 @@ There are two HDR output modes: pass HDR to the display or tone map HDR to SDR. 
 
 **Default:** Tone Map HDR to SDR. **Type:** selection.
 
-Selects the intended HDR output behavior. Passthrough HDR to Display preserves the source HDR brightness/gamut for the display to map, while Tone Map HDR to SDR compresses HDR into the SDR output range. This is about the output path; a Dolby Vision source may still need decoding/reshaping before it can be displayed.
+Chooses the HDR output route. Passthrough HDR to Display preserves HDR for the display to map. Tone Map HDR to Display Peak keeps HDR output but rolls highlights into HDR Target Peak; this suits displays that need the renderer to perform the roll-off. Tone Map HDR to SDR fits the video into the SDR output range.
 
-**Available options:** **Passthrough HDR to Display**, **Tone Map HDR to SDR**.
+**Available options:** **Passthrough HDR to Display**, **Tone Map HDR to Display Peak**, **Tone Map HDR to SDR**.
 
-**Example:** On a normal SDR monitor, choose Tone Map HDR to SDR and inspect a bright sky for retained detail. On a compatible HDR TV using a supported direct-signaling path, choose Passthrough and check the TV’s own HDR signal indicator.
+**Example:** Use Tone Map HDR to SDR on an SDR monitor. For an HDR display that clips bright highlights, compare Tone Map HDR to Display Peak with the target set to its measured peak.
 
-**Keep in mind:** In passthrough, the backend bypasses its HDR compression/peak-detection/clipping-protection stage. Source HDR reported in Ctrl+J does not by itself prove the TV receives HDR, and this renderer mode is not a request to enable Windows HDR globally.
+**Keep in mind:** Selecting an HDR output mode does not by itself enable Windows HDR. Use Switch Windows HDR if you want the renderer to manage that state. Dolby Vision decoding/reshaping is separate from native Dolby Vision signalling.
 
 <a id="hdr-color-mapping-hdr-output-clipping-protection"></a>
 
@@ -136,6 +139,50 @@ Enables a diagnostic indication of values that fall outside the target mapping r
 
 **Keep in mind:** The overlay is based on renderer values and target assumptions. It is not a sensor reading of what the panel physically clips, and pure passthrough bypasses this mapping diagnostic.
 
+
+<a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>
+
+### HDR Target Peak (0 = Auto)
+
+**Default:** 0. **Editable range:** 0–10000.
+
+Sets the target luminance in nits for Tone Map HDR to Display Peak. Auto uses the peak reported by Windows for the display.
+
+**Example:** Use 0 first. If the reported peak does not match a calibrated display, enter an appropriate measured value and compare a bright highlight pattern.
+
+**Keep in mind:** This is a target for the HDR roll-off, not the brightness of the SDR desktop and not proof of the panel's measured peak.
+
+
+
+<a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>
+
+### Switch Windows HDR
+
+**Default:** Do Not Change. **Type:** selection.
+
+Optionally manages Windows HDR during playback and restores the previous state afterwards. Do Not Change leaves Windows as it is. Turn On enables HDR for relevant playback. Turn On/Off also turns HDR off for SDR playback. Fullscreen variants apply only while fullscreen. SDR using RTX Video HDR still needs Windows HDR on.
+
+**Available options:** **Do Not Change**, **Turn On in Fullscreen**, **Turn On**, **Turn On/Off in Fullscreen**, **Turn On/Off**.
+
+**Example:** Choose Turn On/Off in Fullscreen if films should switch the TV to HDR only during fullscreen HDR playback and return it afterwards.
+
+**Keep in mind:** This is separate from display refresh-rate switching. The default is Do Not Change; unexpected desktop colour changes should first be checked against this setting.
+
+
+
+<a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>
+
+### RTX Video HDR
+
+**Default:** Off. **Type:** On/Off switch.
+
+Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. It is not needed to make an already-HDR source become HDR. It can work at native image size, independently of VSR upscaling.
+
+**Example:** With Windows HDR enabled, play an SDR clip at native size and check Ctrl+J for driver requested (HDR). Then enlarge the window to test it together with VSR.
+
+**Keep in mind:** VSR remains available if the HDR request or validation fails. A failure line names the operation and code; white-validation failures can also show attempts and the sampled white value. The renderer checks initialization with complete NV12/P010 pictures and distinct warm-up frame numbers.
+
+
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
 ## HDR Peak Detection
@@ -143,7 +190,7 @@ Enables a diagnostic indication of values that fall outside the target mapping r
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -238,7 +285,7 @@ Smoothly excludes values below a very low PQ-encoded brightness threshold from t
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -276,7 +323,7 @@ Sets the upper limit for the adaptive knee in normalized PQ space. It constrains
 
 **Example:** Compare 0.8 with 0.75 on a bright scene using a compatible curve. Check both midtone contrast and bright-cloud structure.
 
-**Keep in mind:** The validator requires a value strictly above 0.5 and below 1, even though the displayed slider includes the boundary values.
+**Keep in mind:** The validator requires a value strictly above 0.5 and below 1, even though the number field includes the boundary values.
 
 <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>
 
@@ -309,7 +356,7 @@ Adjusts the shoulder/knee offset of BT.2390 tone mapping. It affects where and h
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -355,11 +402,11 @@ Controls Spline’s contrast around the knee. Higher values make the curve steep
 
 **Default:** 0.5. **Editable range:** 0–1. **Type:** decimal value.
 
-Controls Reinhard’s local contrast coefficient around the display peak. It changes how this particular curve distributes brightness, rather than changing the general Contrast slider.
+Controls Reinhard’s local contrast coefficient around the display peak. It changes how this particular curve distributes brightness, rather than changing the general Contrast control.
 
 **Example:** Select Reinhard, compare 0.5 with 0.6, and inspect bright textures and normal white objects together.
 
-**Keep in mind:** The validator accepts values strictly between 0 and 1. The endpoints shown by a slider are not necessarily valid final values.
+**Keep in mind:** The validator accepts values strictly between 0 and 1. The range endpoints are not necessarily valid final values.
 
 <a id="hdr-color-mapping-tone-mapping-constants-mobius-gamma-knee"></a>
 
@@ -392,7 +439,7 @@ Sets a gain multiplier for Linear and Linear Light tone mapping. One is unchange
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -427,7 +474,7 @@ Sets the spatial scale used by Contrast Recovery. It changes which size of local
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -498,7 +545,7 @@ Controls how much saturation is reduced near the gamut boundary by the Softclip 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -569,7 +616,7 @@ Sets the number of samples in the internal one-dimensional tone-curve lookup tab
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -676,7 +723,7 @@ Rotates the diagnostic mapping view within its allowed angular range. It changes
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -731,7 +778,7 @@ Controls which available metadata/statistics are used for tone mapping. Auto kee
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -778,7 +825,7 @@ Changes color intensity primarily in dark image regions. Zero is neutral; a posi
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -825,7 +872,7 @@ Changes color intensity primarily in middle-brightness regions such as many face
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
+**Implementation sources:** [mapping settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ColorMappingSettings.h), [active output paths](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
 
 </details>
 
@@ -864,6 +911,16 @@ Changes color intensity primarily in bright regions such as windows and reflecti
 **Example:** Compare 0 with −0.1 in highlights if that area looks too colorful, then reset and judge whether the original was actually preferable.
 
 **Keep in mind:** For ordinary SDR sources these HDR-zone controls do not run. They also do not replace gamut mapping or display calibration.
+
+
+
+<a id="hdr-color-mapping-tone-controls"></a>
+
+## Tone Controls
+
+In the current menu, **HDR > Tone Controls** contains the Shadows, Midtones and Highlights groups documented below. Their Exposure, Contrast and Saturation settings adjust separate brightness zones. They are picture adjustments, not extra HDR output modes.
+
+**Example:** To brighten dark detail slightly without raising bright highlights, compare a small Shadows Exposure change with the same scene at its neutral value.
 
 
 ---

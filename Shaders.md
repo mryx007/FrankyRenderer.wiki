@@ -20,12 +20,15 @@ The bundled shader chain and every exposed parameter.
 - [Clarity](#shaders-clarity)
 - [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
-- [RAVU Zoom](#shaders-ravu-zoom)
+- [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
 - [SSimDownscaler](#shaders-ssimdownscaler)
 - [DPID](#shaders-dpid)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [Shader list and custom files](#shaders-shader-list-and-custom-files)
 
 ---
 
@@ -38,7 +41,7 @@ Bundled shaders are optional processing stages. Start with All Off and enable on
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [shader catalog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/ShaderCatalog.h), [menu host](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsHost.cpp).
+**Implementation sources:** [shader catalog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ShaderCatalog.h), [menu host](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsHost.cpp).
 
 </details>
 
@@ -63,21 +66,11 @@ Adaptive contrast-based sharpening applied after image scaling. It can improve t
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/AMD_CAS_scl_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/AMD_CAS_scl_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-amd-cas-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes AMD CAS in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Adaptive contrast-based sharpening applied after image scaling. It can improve the impression of fine detail on a mildly soft image, but can also accentuate grain, ringing and compression. The bundled shader is a CAS-derived implementation; the name does not require an AMD GPU.
-
-**Example:** Try it by itself on small lettering in a soft movie, then compare it with built-in Adaptive Sharpen instead of leaving both strong sharpening stages enabled.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-amd-cas-strength-str"></a>
 
@@ -95,15 +88,13 @@ Controls the amount of contrast-adaptive sharpening. CAS adapts its response to 
 
 ### Chain Position
 
-**Default:** 1. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets AMD CAS’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move AMD CAS by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-finedehalo"></a>
 
@@ -114,21 +105,11 @@ Tries to reduce light/dark outlines around edges, using edge masks and a dehaloe
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/FineDehalo_lite_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/FineDehalo_lite_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-finedehalo-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes FineDehalo in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Tries to reduce light/dark outlines around edges, using edge masks and a dehaloed image. It is for halos already visible in the input/processing chain, not general blur reduction. Excessive settings can remove thin real features.
-
-**Example:** Use a tree branch or face against a bright sky with a visible outline. Compare the corrected picture and its debug masks; check that hair and narrow dark lines remain intact.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-finedehalo-horizontal-radius-rx"></a>
 
@@ -266,15 +247,13 @@ Replaces normal output with intermediate information: 0 is the picture; 1 shows 
 
 ### Chain Position
 
-**Default:** 2. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets FineDehalo’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move FineDehalo by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-anti-ringing"></a>
 
@@ -285,21 +264,11 @@ Limits overshoot introduced by image enlargement. It operates at a scaling hook,
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/kantiring_ms_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/kantiring_ms_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-anti-ringing-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Anti-Ringing in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Limits overshoot introduced by image enlargement. It operates at a scaling hook, so its usefulness depends on actual enlargement and the selected reconstruction filter. It does not replace every other anti-ringing control automatically.
-
-**Example:** Enlarge black text on white with a sharp scaler. Enable this shader alone and inspect whether the bright/dark fringes shrink without making strokes too soft.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-anti-ringing-sample-taps-tap"></a>
 
@@ -329,15 +298,13 @@ Blends the anti-ringing correction into the image. Higher values constrain overs
 
 ### Chain Position
 
-**Default:** 3. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Anti-Ringing’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Anti-Ringing by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-pixelclipper"></a>
 
@@ -348,21 +315,11 @@ Uses bounds derived from nearby source samples to constrain values after scaling
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/PixelClipper_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/PixelClipper_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-pixelclipper-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes PixelClipper in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Uses bounds derived from nearby source samples to constrain values after scaling. Separate controls address image enlargement, chroma reconstruction and reduction paths. It is intended to limit scaling overshoot, not to detect HDR scene peaks.
-
-**Example:** Use an upscaled line pattern with colored edges. Enable the shader and compare the image and chroma limits individually.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>
 
@@ -428,15 +385,13 @@ Controls the clipping correction for image reduction. It constrains scaling over
 
 ### Chain Position
 
-**Default:** 4. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets PixelClipper’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move PixelClipper by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-krigbilateral"></a>
 
@@ -447,35 +402,23 @@ Reconstructs lower-resolution color information using the higher-resolution brig
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/KrigBilateral.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/KrigBilateral.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-krigbilateral-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes KrigBilateral in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Reconstructs lower-resolution color information using the higher-resolution brightness image as a guide. This is useful for subsampled YUV sources whose colored edges are softer than their luminance edges. It does not reconstruct missing source luma detail.
-
-**Example:** Use red lettering on a gray background in a 4:2:0 source. Compare this shader with the ordinary Plane Upscaler. An RGB input may not activate the required chroma hook.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-krigbilateral-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 5. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets KrigBilateral’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move KrigBilateral by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-cfl-prediction"></a>
 
@@ -486,21 +429,11 @@ Predicts/reconstructs chroma using relationships between luma and color in the s
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/CfL_Prediction_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/CfL_Prediction_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-cfl-prediction-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes CfL Prediction in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Predicts/reconstructs chroma using relationships between luma and color in the source. It can improve color-edge structure in subsampled YUV, with a risk of transferring unsuitable luma structure into chroma. Its parameters are not general color-grading sliders.
-
-**Example:** Compare it with KrigBilateral on a chroma test pattern, one shader at a time, checking both sharp boundaries and smooth colored regions.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>
 
@@ -554,15 +487,13 @@ Controls how strongly a brightness mismatch reduces reference weight. Higher val
 
 ### Chain Position
 
-**Default:** 6. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets CfL Prediction’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move CfL Prediction by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-nlmeans"></a>
 
@@ -573,21 +504,11 @@ Reduces luminance noise by comparing similar image neighborhoods rather than mer
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/nlmeans_luma_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/nlmeans_luma_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-nlmeans-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes NLMeans in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Reduces luminance noise by comparing similar image neighborhoods rather than merely blurring every pixel equally. It can preserve some repeated structure, but can be expensive and can remove film grain or make detail look synthetic.
-
-**Example:** Use a visibly noisy dark wall and compare moving footage, not only a paused frame. Check whether the noise reduction is worth any lost texture in skin and fabric.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-nlmeans-reference-mode-ref"></a>
 
@@ -605,15 +526,13 @@ Selects the bundled shader’s internal reference/guide mode. 0 uses its baselin
 
 ### Chain Position
 
-**Default:** 7. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets NLMeans’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move NLMeans by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-bilateral-denoise"></a>
 
@@ -624,21 +543,11 @@ Separates and filters image structure using spatial proximity and brightness sim
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/kBFDN_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/kBFDN_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-bilateral-denoise-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Bilateral Denoise in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Separates and filters image structure using spatial proximity and brightness similarity. The bundled implementation processes luma/high-frequency detail, with separate distance and range controls. It aims to smooth noise without averaging freely across strong edges.
-
-**Example:** Use a grainy wall next to a sharp object boundary. Increase one sigma slightly and check whether noise decreases while the boundary stays defined.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-bilateral-denoise-sample-taps-tap"></a>
 
@@ -680,15 +589,13 @@ Range/intensity similarity width. Higher values let samples with larger brightne
 
 ### Chain Position
 
-**Default:** 8. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Bilateral Denoise’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Bilateral Denoise by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-chroma-denoise"></a>
 
@@ -699,21 +606,11 @@ Reduces noise in the color channels. It targets colored speckles/blotches rather
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/kCCD_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/kCCD_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-chroma-denoise-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Chroma Denoise in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Reduces noise in the color channels. It targets colored speckles/blotches rather than all brightness grain. Strong filtering can smear fine color boundaries even when the luma still looks sharp.
-
-**Example:** Use a dark scene with obvious red/blue speckles. Compare off/on while watching a colored object’s outline.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-chroma-denoise-threshold-thr"></a>
 
@@ -731,15 +628,13 @@ Controls the chroma-noise threshold in the shader’s 0–255 convention. It is 
 
 ### Chain Position
 
-**Default:** 9. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Chroma Denoise’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Chroma Denoise by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-hdeband"></a>
 
@@ -750,21 +645,11 @@ A separate shader-based debander that searches directional pixel runs and combin
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/hdeband_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/hdeband_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-hdeband-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes hdeband in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A separate shader-based debander that searches directional pixel runs and combines suitable samples with Gaussian weights. It is an alternative to built-in Debanding, not a mandatory second pass. Several abbreviated parameters are explained directly from the bundled shader because the UI does not expand them.
-
-**Example:** Use a banded sky and start with the shader defaults. Compare it against built-in Debanding with only one of the two enabled.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-hdeband-s-s"></a>
 
@@ -878,15 +763,13 @@ Sets how much adjacent sample variation can still count as a flat run. A larger 
 
 ### Chain Position
 
-**Default:** 10. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets hdeband’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move hdeband by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-neo-f3kdb"></a>
 
@@ -897,21 +780,11 @@ A shader adaptation inspired by f3kdb/neo-f3kdb debanding. It compares several n
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/neo_f3kdb_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/neo_f3kdb_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-neo-f3kdb-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes neo-f3kdb in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A shader adaptation inspired by f3kdb/neo-f3kdb debanding. It compares several nearby references against average, maximum and opposite-pair tests before blending, with optional gradient-aware threshold adaptation and grain. Parameter scales belong to this port, not necessarily to an AviSynth plugin with a similar name.
-
-**Example:** Use a smooth wall with visible bands. Start at defaults and increase only one threshold slightly, checking whether fine facial texture remains intact.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-neo-f3kdb-range-range"></a>
 
@@ -1025,15 +898,13 @@ Tolerance used when comparing gradient directions for the adaptive boost. It is 
 
 ### Chain Position
 
-**Default:** 11. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets neo-f3kdb’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move neo-f3kdb by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-guided-detail-enhance"></a>
 
@@ -1044,21 +915,11 @@ Uses a guided-filter style separation of broad structure and local detail to enh
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/Fast_Guided_enh_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/Fast_Guided_enh_rgb_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-guided-detail-enhance-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Guided Detail Enhance in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Uses a guided-filter style separation of broad structure and local detail to enhance texture/contrast. The radius, regularization and subsampling affect that separation; Strength controls how much of the enhancement is blended back.
-
-**Example:** Try it on brickwork or fine fabric. A useful result should improve texture without making pores harsh or adding obvious halos around silhouettes.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-guided-detail-enhance-radius-rad"></a>
 
@@ -1112,15 +973,13 @@ Controls how much extracted detail is added back. Higher values can emphasize te
 
 ### Chain Position
 
-**Default:** 12. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Guided Detail Enhance’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Guided Detail Enhance by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-clarity"></a>
 
@@ -1131,21 +990,11 @@ Adds a local-contrast look using blurred structure, tonal weighting and a select
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/eq_clarity_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/eq_clarity_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-clarity-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Clarity in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Adds a local-contrast look using blurred structure, tonal weighting and a selected blend mode. It can make an image look more three-dimensional or punchy, but is a creative processing effect rather than a neutral calibration tool.
-
-**Example:** Compare the default with a lower strength on a landscape. Inspect skies and faces as well as rocks, since strong clarity can make smooth areas look dirty.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-clarity-radius-rad"></a>
 
@@ -1259,15 +1108,13 @@ Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediat
 
 ### Chain Position
 
-**Default:** 13. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Clarity’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Clarity by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-fsrcnnx-2x"></a>
 
@@ -1278,35 +1125,23 @@ A neural luma-upscaling shader using a trained 2× reconstruction stage. It can 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/FSRCNNX_x2_8_0_4_1.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/FSRCNNX_x2_8_0_4_1.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-fsrcnnx-2x-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes FSRCNNX 2x in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A neural luma-upscaling shader using a trained 2× reconstruction stage. It can provide a more detailed-looking enlargement than a simple interpolator. Its hook conditions decide when enlargement is sufficient to run, so the 2x name is not a promise that it activates for every window size.
-
-**Example:** Compare a 720p or 1080p source at a sufficiently large output size with the shader off/on, keeping other neural upscalers off. Inspect texture and newly invented-looking lines.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 14. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets FSRCNNX 2x’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move FSRCNNX 2x by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-aiupscale-photo-2x"></a>
 
@@ -1317,21 +1152,11 @@ A photo-oriented neural enlargement shader with an optional sharpen variant. It 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/AiUpscale_Fast_2x_Photo_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/AiUpscale_Fast_2x_Photo_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-aiupscale-photo-2x-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes AiUpscale Photo 2x in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A photo-oriented neural enlargement shader with an optional sharpen variant. It is intended for natural-image upscaling; it is separate from NVIDIA’s driver-based Super Resolution. Internal model reconstruction cannot guarantee recovery of the original high-resolution image.
-
-**Example:** Use a photo-like movie scene at a larger output size and compare it with a normal scaler before enabling additional sharpening.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>
 
@@ -1349,54 +1174,42 @@ Selects the shader’s additional sharpening variant. It is a binary option, not
 
 ### Chain Position
 
-**Default:** 15. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets AiUpscale Photo 2x’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move AiUpscale Photo 2x by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-ravu-zoom"></a>
 
-## RAVU Zoom
+<a id="shaders-ravu-zoom-ar-r2"></a>
+
+## RAVU Zoom AR R2
 
 An adaptive image-enlargement shader from the RAVU family, with anti-ringing behavior in this bundled variant. Its purpose is reconstruction during scaling rather than denoising or changing HDR metadata.
 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/ravu_zoom_ar_r2.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/ravu_zoom_ar_r2.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-ravu-zoom-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes RAVU Zoom in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. An adaptive image-enlargement shader from the RAVU family, with anti-ringing behavior in this bundled variant. Its purpose is reconstruction during scaling rather than denoising or changing HDR metadata.
-
-**Example:** Compare it with lanczos during enlargement on diagonal lines, hair and text. Keep the same output dimensions while comparing.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-ravu-zoom-chain-position"></a>
+
+
+<a id="shaders-ravu-zoom-ar-r2-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 16. **Type:** selection.
+Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
 
-Sets RAVU Zoom’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
 
-Available positions: **1–21**. The displayed positions start at 1.
-
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move RAVU Zoom by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
 
 <a id="shaders-anime4k-cnn-2x-m"></a>
 
@@ -1407,35 +1220,23 @@ A medium CNN-based 2× upscaling stage intended for 2D animation. It is one spec
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/Anime4K_Upscale_CNN_x2_M.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/Anime4K_Upscale_CNN_x2_M.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-anime4k-cnn-2x-m-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes Anime4K CNN 2x M in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A medium CNN-based 2× upscaling stage intended for 2D animation. It is one specific bundled Anime4K shader, not the entire collection of Anime4K restoration/upscaling pipelines. It can strengthen drawn lines and change texture.
-
-**Example:** Use a clean anime scene with thin line art and flat gradients. Compare the line shape and subtitle outlines, not only apparent sharpness.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 17. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets Anime4K CNN 2x M’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move Anime4K CNN 2x M by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-artcnn-c4f16"></a>
 
@@ -1446,35 +1247,23 @@ An anime-oriented convolutional neural upscaler. The model variant trades GPU wo
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/ArtCNN_C4F16.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/ArtCNN_C4F16.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-artcnn-c4f16-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes ArtCNN C4F16 in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. An anime-oriented convolutional neural upscaler. The model variant trades GPU work and reconstruction behavior. Initial shader compilation can take noticeably longer than ordinary scaling; steady playback cost is a separate question.
-
-**Example:** Try it on animation at an enlarged output, allow the first compilation to finish, and compare fine line art with a non-neural scaler.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-artcnn-c4f16-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 18. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets ArtCNN C4F16’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move ArtCNN C4F16 by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-cunny-2x12-ds"></a>
 
@@ -1485,35 +1274,23 @@ A convolutional neural 2× upscaler with denoising in this bundled DS variant. I
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/CuNNy_2x12_DS.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/CuNNy_2x12_DS.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-cunny-2x12-ds-enabled"></a>
 
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes CuNNy 2x12 DS in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. A convolutional neural 2× upscaler with denoising in this bundled DS variant. It targets animation-like material and can alter both detail and grain/noise. It is not a universal replacement for every image scaler.
-
-**Example:** Compare it on a slightly noisy animation source, then on a clean source. Check whether denoising is helpful or removes intentional texture.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
-
 <a id="shaders-cunny-2x12-ds-chain-position"></a>
 
 ### Chain Position
 
-**Default:** 19. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets CuNNy 2x12 DS’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move CuNNy 2x12 DS by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-ssimdownscaler"></a>
 
@@ -1524,21 +1301,11 @@ Refines an image-reduction result using local structural statistics. It is relev
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/SSimDownscaler_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/SSimDownscaler_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-ssimdownscaler-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes SSimDownscaler in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Refines an image-reduction result using local structural statistics. It is relevant when the source is larger than the output. It works around the scaling stage rather than serving as a generic sharpen-everything toggle.
-
-**Example:** Show a 4K source in a 1080p video area and compare thin lines and textures. At enlargement or 1:1 size, the required downscaling conditions may not be met.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-ssimdownscaler-threshold-thr"></a>
 
@@ -1568,15 +1335,13 @@ Adjusts the oversharpening-related term in the structural correction and the thr
 
 ### Chain Position
 
-**Default:** 20. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets SSimDownscaler’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move SSimDownscaler by one position, inspect the result, then restore the original order.
-
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-dpid"></a>
 
@@ -1587,21 +1352,11 @@ Detail-preserving image downscaling. It weights samples according to their diffe
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/DPID_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
+**Implementation source:** [bundled shader](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Shaders/PlayKit/DPID_RT.glsl). **Context:** [PlayKit shader documentation](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL).
 
 </details>
 
 <a id="shaders-dpid-enabled"></a>
-
-### Enabled
-
-**Default:** Off. **Type:** On/Off switch.
-
-Includes DPID in the shader chain when its required hook/input/scale conditions are met. Switching it off retains its parameter values, so it can be compared without rebuilding its configuration. Detail-preserving image downscaling. It weights samples according to their difference from a local reference, aiming to retain structures that simple averaging may lose. Strong weighting can alter the appearance rather than merely reproduce a smaller original.
-
-**Example:** Reduce a detailed 4K image to 1080p and compare normal downscaling with DPID. Watch whether thin objects remain visible and whether contrast becomes exaggerated.
-
-**Keep in mind:** An enabled switch is not proof that every hook runs on every source. Input-stage and output-stage hooks remain distinct. The separate Reset Shader action restores that shader’s values; it is not the same as merely switching Enabled off.
 
 <a id="shaders-dpid-lbd-lbd"></a>
 
@@ -1619,15 +1374,71 @@ Exponent controlling how strongly sample differences affect the detail-preservin
 
 ### Chain Position
 
-**Default:** 21. **Type:** selection.
+**Type:** position among the enabled shaders; the choices depend on the active chain.
 
-Sets DPID’s stored position in the bundled shader order. Moving it shifts intervening entries, rather than replacing another shader. The renderer/library still execute hooks at their declared stages, so a CHROMA or POSTKERNEL hook cannot be moved to an arbitrary new processing stage just by changing this number.
+Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
 
-Available positions: **1–21**. The displayed positions start at 1.
+**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
-**Example:** If two compatible detail filters visibly interact, compare their order with only those two enabled. Move DPID by one position, inspect the result, then restore the original order.
+**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
-**Keep in mind:** Number 1 is the first stored position. Stage constraints still apply. Reset Shader intentionally keeps the overall chain order; the individual Chain Position reset can restore the full default order.
+
+<a id="shaders-ravu-zoom-r3"></a>
+
+## RAVU Zoom R3
+
+An R3 image-enlargement variant in the RAVU family.
+
+Compare it with the AR R2 variant at the same output size. Judge diagonal edges, fine lines, ringing and GPU time. More model work does not guarantee a preferable picture on every source.
+
+
+
+<a id="shaders-ravu-zoom-r3-chain-position"></a>
+
+### Chain Position
+
+Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
+
+**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
+
+
+
+<a id="shaders-ravu-zoom-ar-r3"></a>
+
+## RAVU Zoom AR R3
+
+The R3 image-enlargement variant with anti-ringing.
+
+Compare it with the AR R2 variant at the same output size. Judge diagonal edges, fine lines, ringing and GPU time. More model work does not guarantee a preferable picture on every source.
+
+
+
+<a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
+
+### Chain Position
+
+Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
+
+**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
+
+
+
+<a id="shaders-shader-list-and-custom-files"></a>
+
+## Shader list and custom files
+
+The list is alphabetical. Switch shaders on and off in the list; the parameter panel no longer contains a second Enabled switch. All Off is a comparison baseline. Reset Shader resets the selected shader's parameters, while Chain Position controls enabled-chain order.
+
+## Adding your own shaders
+
+Place mpv-format **.glsl** or **.hook** files in **shaders\Custom** beside FrankyRenderer.ax. They appear on the Shaders page with supported exposed parameters. Shader packs with an mpv **input.conf**, such as Anime4K packs, can provide one entry per mode: unpack the whole archive and retain its relative paths.
+
+The package uses **shaders\PlayKit** for bundled shaders and **shaders\Custom** for your own. Bundled files you do not need can be removed from PlayKit and then leave the list. Keep a backup so you can restore them; a future package update may supply bundled files again.
+
+Only files and parameters the renderer can parse are exposed. Adding a file does not guarantee that its hook conditions apply to the current video. Boolean shader parameters are shown as switches. Custom shader inventories depend on your files, so there is no fixed complete list in this guide.
+
+**Example:** Add one shader or one complete pack, reopen the menu, enable one entry and compare it alone. If the first use pauses playback for compilation, allow it to finish before judging playback performance. Multiple upscalers, denoisers and sharpeners can compound both GPU cost and visual changes.
+
 
 ---
 

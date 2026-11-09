@@ -1,35 +1,36 @@
 Welcome to the **FrankyRenderer settings guide**.
 
-Choose the same category you see on the left side of the renderer’s menu. Each setting has a plain-English explanation, its default, available options or range, and a practical example.
+This guide was reviewed against the current development menu on **9 November 2026**. Recent additions are available in [Nightly builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest); an older stable release may have fewer settings. Source links target the development tree and can advance after this review.
 
-**New to the settings?** Start with [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) for display profiles, backups, reset buttons and basic terms.
+Start with [Using the menu](Using-the-menu), then open the page for the topic you need. Detailed explanations include defaults, available choices or ranges and practical comparisons. Files, profiles and compatible processing routes can affect what your menu shows.
 
-## Settings categories
+## Settings and usage
 
-| Menu category | What you will find |
+| Current menu / topic | Guide |
 | --- | --- |
-| [General](https://github.com/mryx007/FrankyRenderer/wiki/General) | Output precision, analysis and backgrounds |
-| [Processing](https://github.com/mryx007/FrankyRenderer/wiki/Processing) | Debanding, sharpening, deinterlacing and dithering |
-| [Scaling](https://github.com/mryx007/FrankyRenderer/wiki/Scaling) | Spatial filters, Smooth Motion, RTX VSR and custom filters |
-| [Black Bars / Zoom](https://github.com/mryx007/FrankyRenderer/wiki/Black-Bars-and-Zoom) | Bar detection, cropping and zoom |
-| [Color Adjustment](https://github.com/mryx007/FrankyRenderer/wiki/Color-Adjustment) | Brightness, contrast, saturation, gamma and white balance |
-| [HDR & Color Mapping](https://github.com/mryx007/FrankyRenderer/wiki/HDR-and-Color-Mapping) | HDR output, tone mapping, peak detection and gamut mapping |
-| [Color Management](https://github.com/mryx007/FrankyRenderer/wiki/Color-Management) | ICC profiles and 3D LUTs |
-| [Shaders](https://github.com/mryx007/FrankyRenderer/wiki/Shaders) | The bundled shader chain and every exposed parameter |
+| General: output, display modes, analysis, diagnostics, Background and Themes | [General](General) |
+| Processing: Image Cleanup and Deinterlacing & Dithering | [Processing](Processing) |
+| Processing: Black Bars / Zoom | [Black Bars and Zoom](Black-Bars-and-Zoom) |
+| Scaling: filters, Smooth Motion, RTX VSR and Custom Filter Role | [Scaling](Scaling) |
+| Color: Picture Controls | [Color Adjustment](Color-Adjustment) |
+| Color: Calibration, ICC and 3D LUTs | [Color Management](Color-Management) |
+| HDR: output/peak detection, tone/gamut mapping and Tone Controls | [HDR and Color Mapping](HDR-and-Color-Mapping) |
+| Shaders: alphabetical list, enabled-chain order and custom shader files | [Shaders](Shaders) |
+| Profiles: display baselines, folder matching and overrides | [Profiles](Profiles) |
+| Shortcuts: settings and renderer actions | [Shortcuts](Shortcuts) |
+| Statistics, RTX failures and diagnostic reports | [Troubleshooting](Troubleshooting) |
 
-## How to use this guide
+## Start with a controlled comparison
 
-- Start from the defaults and change one setting at a time.
-- Compare the same short scene before and after, both paused and moving.
-- Check the active display profile. Settings for another screen do not necessarily apply to the video’s current output.
-- Use **Ctrl+J** to check the processing path and timing. The statistics do not replace a calibrated picture measurement.
+- Keep a backup and change one setting at a time.
+- Check the selected display and profile before editing.
+- Compare the same scene both paused and moving.
+- Use Ctrl+J to confirm the path and whether timing problems continue to accumulate.
 
-Advanced settings explain available controls; they are not a recommendation to enable everything. A control may have no effect when its processing path is bypassed.
+Advanced options describe available controls; they are not an instruction to enable every effect. A higher value or more expensive filter is not automatically preferable. The guide is not a claim that every combination was visually tested on every player, GPU or display.
 
-## Coverage and references
+## Players and references
 
-This edition documents **8 categories, 52 groups and 292 controls** from the menu snapshot reviewed on **31 October 2026**. It includes conditional Custom controls and all exposed bundled shader parameters. Later builds can differ; stored display profiles can differ from the listed defaults.
+Use a compatible 64-bit player. MPC-BE and supported PotPlayer builds can select the native renderer. MPC-HC support is available from **2.8.5.14**, under Options > Playback > Output; older versions may not list it.
 
-[Sources and implementation references](https://github.com/mryx007/FrankyRenderer/wiki/Sources) explain the documentation’s basis. Controls without an upstream user description are marked *Implementation-based* where appropriate.
-
-[Main project](https://github.com/mryx007/FrankyRenderer) · [Downloads](https://github.com/mryx007/FrankyRenderer/releases) · [Report a bug](https://github.com/mryx007/FrankyRenderer/issues)
+[Sources](Sources) explains the code/documentation basis. [Stable downloads](https://github.com/mryx007/FrankyRenderer/releases/latest) · [Nightly downloads](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) · [Report a bug](https://github.com/mryx007/FrankyRenderer/issues)

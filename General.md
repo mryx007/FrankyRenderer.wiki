@@ -2,11 +2,16 @@
 
 Output precision, analysis and backgrounds.
 
+**Current menu location:** General.
+
 **On this page**
 
 - [Output](#general-output)
 - [Image Analysis](#general-image-analysis)
 - [Background & Transparency](#general-background-transparency)
+- [Display Mode](#general-display-mode)
+- [Diagnostics](#general-diagnostics)
+- [Themes](#general-themes)
 
 ---
 
@@ -19,7 +24,7 @@ These settings concern output precision, presentation buffering, analysis overla
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp).
 
 </details>
 
@@ -84,7 +89,7 @@ Limits how much GPU/presentation work can be buffered ahead. A longer queue can 
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp).
 
 </details>
 
@@ -100,6 +105,18 @@ Enables the renderer’s picture-analysis overlay: a luminance waveform, brightn
 
 **Keep in mind:** The waveform preserves horizontal image position; the histogram counts brightness levels; the parade separates red, green and blue. False color uses a legend: blue can simply mean a dark/low-luminance area. Temporal mixing can make before and after refer to different mixtures. SDR nit values are nominal.
 
+
+<a id="general-image-analysis-statistics-in-video-area"></a>
+
+### Statistics in Video Area
+
+**Default:** Off. **Type:** On/Off switch.
+
+Places the Ctrl+J statistics and analysis overlays at the edge of the active picture instead of using the surrounding black bars.
+
+**Example:** Enable this if the counters are hard to see in letterboxing; disable it to keep more of the picture unobstructed.
+
+
 <a id="general-background-transparency"></a>
 
 ## Background & Transparency
@@ -107,7 +124,7 @@ Enables the renderer’s picture-analysis overlay: a luminance waveform, brightn
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/Backend.cpp).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp).
 
 </details>
 
@@ -282,6 +299,98 @@ Sets the size/repeat scale of the transparency checkerboard in output pixels. Sm
 **Example:** With Blend Against Tiles enabled, compare 16 with 64. The larger value makes the checkerboard easier to see at a distance.
 
 **Keep in mind:** If no transparent region is visible, there is nothing for the checkerboard to show.
+
+
+
+<a id="general-display-mode"></a>
+
+## Display Mode
+
+<a id="general-display-mode-switch-display-mode-in-fullscreen"></a>
+
+### Switch Display Mode in Fullscreen
+
+**Default:** Off. **Type:** On/Off switch.
+
+Chooses a suitable display mode from Allowed Modes for fullscreen playback. The original mode is restored when playback stops or fullscreen ends. The list belongs to the selected display.
+
+**Example:** On a TV, allow the supported 23.976/24 Hz and 50/60 Hz modes you actually want to use, then compare a film in fullscreen.
+
+**Keep in mind:** Only enter modes supported by your display and connection. Refresh-rate switching and switching Windows HDR are separate settings.
+
+
+
+<a id="general-display-mode-allowed-modes"></a>
+
+### Allowed Modes
+
+**Type:** text field.
+
+Lists the display modes that automatic fullscreen switching may select. Examples are 2160p23, 2160p24, 2160p50 and 2160p60; use the resolution appropriate for your display.
+
+**Example:** Use a short list such as 2160p23, 2160p24, 2160p50, 2160p60 on a compatible 4K TV.
+
+**Keep in mind:** The field does not create display modes that the graphics driver or display cannot provide.
+
+
+
+<a id="general-display-mode-pause-after-switching-seconds"></a>
+
+### Pause After Switching (seconds)
+
+**Default:** 2. **Editable range:** 0–10.
+
+Allows the display time to resynchronise after a fullscreen mode change before playback continues.
+
+**Example:** If the TV stays black briefly after switching, try the default 2 seconds before increasing the delay.
+
+
+
+<a id="general-diagnostics"></a>
+
+## Diagnostics
+
+<a id="general-diagnostics-diagnostic-log"></a>
+
+### Diagnostic Log
+
+**Default:** Off. **Type:** On/Off switch.
+
+Arms diagnostic logging for the next player start. Restart the player, reproduce the issue, then use Save Report. Logging covers that player session and is not left enabled for subsequent starts.
+
+**Example:** For a seek-related black screen, enable the log, restart MPC-BE, open the affected file and reproduce the seek once.
+
+**Keep in mind:** Ordinary playback does not continuously record this diagnostic log. Review the saved report before posting it publicly.
+
+
+
+<a id="general-diagnostics-save-report"></a>
+
+### Save Report
+
+**Type:** action; no persistent numerical value.
+
+Saves a diagnostic text report on the desktop. It combines renderer settings, system/player information and the available session log. If the desktop cannot be used, a save dialog offers another location.
+
+**Example:** After reproducing a bug with Diagnostic Log armed, save the report and attach the text file to your issue.
+
+**Keep in mind:** The report can contain file paths, display names and settings. Remove private information before sharing it.
+
+
+
+<a id="general-themes"></a>
+
+## Themes
+
+Themes is the General page's appearance tab. It affects the settings window, not video colour processing.
+
+- **Theme:** Indigo, Graphite, Midnight, Ocean or Light.
+- **Accent Color:** Violet, Blue, Teal, Green, Orange, Pink or Windows. The Windows choice follows the system accent.
+- **Language:** Automatic follows Windows; English remains the fallback for untranslated text. Included languages depend on the build's completed catalogues.
+
+**Example:** Select Light and Blue to change the menu's background and selection colour without changing the movie.
+
+These are menu preferences. They are not display calibration settings or a way to change the image's white balance.
 
 
 ---

@@ -2,9 +2,12 @@
 
 Bar detection, cropping and zoom.
 
+**Current menu location:** Processing > Black Bars / Zoom.
+
 **On this page**
 
 - [Detection & Zoom](#black-bars-zoom-detection-zoom)
+- [Detection and changing aspect ratios](#black-bars-zoom-detection-and-changing-aspect-ratios)
 
 ---
 
@@ -17,7 +20,7 @@ These controls detect bars encoded inside the video. They do not recover picture
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/UI/Direct2DSettingsModel.h), [renderer settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Settings/Settings.cpp).
+**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer settings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/Settings.cpp).
 
 </details>
 
@@ -59,16 +62,6 @@ Temporarily preserves/restores a bar area when visible content is found there. T
 
 <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a>
 
-### Keep a Stable Zoom
-
-**Default:** Off. **Type:** On/Off switch.
-
-Favors a stable/common zoom instead of constantly resizing the active image when detected picture boundaries change. This can make variable-aspect-ratio material less distracting.
-
-**Example:** Use a film that alternates between wide and taller scenes. Compare whether frequent framing changes are more distracting than retaining a steadier fit.
-
-**Keep in mind:** There can be a trade-off between stable framing and filling the available screen. Check that useful picture content remains visible.
-
 <a id="black-bars-zoom-detection-zoom-zoom-mode"></a>
 
 ### Zoom Mode
@@ -106,6 +99,18 @@ Sets how long a new bar layout must persist before it is accepted as stable. Lon
 **Example:** Compare 2 seconds with 0.5 on a scene transition. The shorter setting reacts faster but may also follow temporary dark areas.
 
 **Keep in mind:** A visible delay after starting a movie can be intentional detection stability rather than a playback fault.
+
+
+
+<a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
+
+## Detection and changing aspect ratios
+
+The current menu puts these controls under **Processing > Black Bars / Zoom**. Detection works on bars encoded inside the frame; player-added borders are separate.
+
+The former **Keep a Stable Zoom** control has been removed. An opening logo without bars could otherwise prevent correct bar detection for the rest of a film. Use the remaining detection, crop, zoom and subtitle-protection controls for changing aspect ratios.
+
+**Example:** Compare the opening logo and the main feature before changing thresholds. A bar detector should not crop a dark scene merely because part of it looks black.
 
 
 ---

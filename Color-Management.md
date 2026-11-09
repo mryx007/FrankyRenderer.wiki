@@ -2,10 +2,13 @@
 
 ICC profiles and 3D LUTs.
 
+**Current menu location:** Color > Calibration.
+
 **On this page**
 
 - [ICC Profile](#color-management-icc-profile)
 - [3D LUT](#color-management-3d-lut)
+- [Display](#color-management-display)
 
 ---
 
@@ -18,7 +21,7 @@ Use files made for the actual display mode and signal chain. This backend applie
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [profile/LUT implementation](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/ColorManagement.cpp). **Further reading:** [Microsoft: rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents).
+**Implementation sources:** [profile/LUT implementation](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/ColorManagement.cpp). **Further reading:** [Microsoft: rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents).
 
 </details>
 
@@ -67,7 +70,7 @@ Chooses how the profile’s conversion handles colors near or outside the displa
 <details>
 <summary>Sources and implementation references</summary>
 
-**Implementation sources:** [profile/LUT implementation](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Renderer/ColorManagement.cpp). **Further reading:** [Microsoft: rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents).
+**Implementation sources:** [profile/LUT implementation](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/ColorManagement.cpp). **Further reading:** [Microsoft: rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents).
 
 </details>
 
@@ -108,6 +111,72 @@ Determines where and in which RGB representation a manually typed LUT is applied
 **Example:** For a standard SDR display calibration LUT, begin with Default. Only select Normalized if the LUT author explicitly says the table expects linear-light values; select Conversion only when the table was built to perform the complete relevant conversion.
 
 **Keep in mind:** Choosing a different type cannot repair a LUT built for the wrong color spaces. The manual Conversion choice can bypass controls elsewhere because the LUT itself takes responsibility for that conversion.
+
+
+
+<a id="color-management-display"></a>
+
+## Display
+
+<a id="color-management-display-display-gamut"></a>
+
+### Display Gamut
+
+**Default:** BT.709. **Type:** selection.
+
+Describes the display's gamut for renderer colour conversion. Supported choices include standard video gamuts, BT.2020 and P3 variants. Mapping into the correct display gamut can prevent SDR colours from appearing oversaturated on a wide-gamut display.
+
+**Available options:** **BT.709**, **SMPTE C**, **EBU / PAL**, **BT.2020**, **DCI-P3 (DCI white)**, **P3-D65 (Display P3)**.
+
+**Example:** Use the gamut your display mode actually targets. A P3-capable panel in an sRGB/BT.709 emulation mode should not automatically be described as native P3.
+
+**Keep in mind:** Avoid guessing from the panel specification. This is display calibration, not a saturation enhancer.
+
+
+
+<a id="color-management-display-display-gamma"></a>
+
+### Display Gamma
+
+**Default:** Auto. **Type:** selection.
+
+Describes how the display decodes the SDR signal. The menu includes Auto, gamma values from 1.80 to 2.80 and BT.1886. It is used for display calibration, including HDR-to-SDR tone mapping.
+
+**Available options:** **Auto**, **1.80**, **1.85**, **1.90**, **1.95**, **2.00**, **2.05**, **2.10**, **2.15**, **2.20**, **2.25**, **2.30**, **2.35**, **2.40**, **2.45**, **2.50**, **2.55**, **2.60**, **2.65**, **2.70**, **2.75**, **2.80**, **BT.1886**.
+
+**Example:** Start with Auto; for a measured SDR display mode, enter the matching gamma and compare a grayscale pattern.
+
+**Keep in mind:** Display Gamma describes the output display. SDR Gamma Processing is the separate choice that changes SDR's intended appearance.
+
+
+
+<a id="color-management-display-display-contrast"></a>
+
+### Display Contrast
+
+**Default:** 0. **Editable range:** 0–1e+06.
+
+Supplies the display contrast ratio used by the BT.1886 calibration curve. The black level affects the shape of that curve.
+
+**Example:** Use a measured contrast ratio when selecting BT.1886 rather than an advertising figure.
+
+**Keep in mind:** It is not the picture Contrast adjustment and is relevant to the calibration path that uses this value.
+
+
+
+<a id="color-management-display-sdr-gamma-processing"></a>
+
+### SDR Gamma Processing
+
+**Default:** Off. **Type:** selection.
+
+Optionally gives SDR material a chosen gamma appearance on the calibrated display. Off retains the ordinary SDR processing route.
+
+**Available options:** **Off**, **1.80**, **1.85**, **1.90**, **1.95**, **2.00**, **2.05**, **2.10**, **2.15**, **2.20**, **2.25**, **2.30**, **2.35**, **2.40**, **2.45**, **2.50**, **2.55**, **2.60**, **2.65**, **2.70**, **2.75**, **2.80**.
+
+**Example:** Compare a familiar SDR scene with the control off and with an intentional gamma choice, while keeping Display Gamma accurate.
+
+**Keep in mind:** Use a grayscale pattern as well as a film; changing gamma can hide near-black detail even when the picture appears more contrasty.
 
 
 ---

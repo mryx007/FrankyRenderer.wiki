@@ -1,18 +1,32 @@
-[Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
+[Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
-The exact visible-control inventory was exported from the current local menu model with default settings. Each documented control has its own explanation and practical example. This is a documentation/code review; it does not claim that all parameter combinations were visually tested on every player, GPU or display.
+## Review scope
 
-Renderer-specific facts primarily come from the linked snapshot, its bundled shader sources and its local libplacebo headers. The following independent project documentation was also consulted for terminology, algorithm context and intended use. A shader family’s upstream description does not override the bundled variant’s actual parameters.
+Reviewed **9 November 2026** against the current local development source, the menu host and an isolated export of BuildD2DPages with default settings. The exported base model contains **287 controls** after filtering hidden entries; the menu host additionally builds Themes, the custom-role selector, Profiles and Shortcuts. Installed custom shaders and profile/display choices are dynamic. This is not a claim that 287 is the fixed visible-control count of every installation.
 
-- [libplacebo options](https://libplacebo.org/options/): names, filter roles, processing concepts and tuning families.
-- [libplacebo v7.387.0 public headers](https://github.com/haasn/libplacebo/tree/v7.387.0/src/include/libplacebo): detailed parameter semantics, supported modes and units. This is the upstream reference; renderer integration can override settings.
-- [mpv manual](https://mpv.io/manual/master/): additional context for temporal interpolation, scaling, dithering and color processing. mpv configuration syntax and its whole-player behavior are not FrankyRenderer menu features.
-- [NVIDIA RTX Video FAQ](https://nvidia.custhelp.com/app/answers/detail/a_id/5448): driver/app requirements and RTX Video context.
-- [Microsoft: ICC rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents): intent terminology, distinct from libplacebo gamut-function selection.
-- [AMD FidelityFX CAS](https://gpuopen.com/fidelityfx-cas/): contrast-adaptive sharpening background.
-- [PlayKit shader guide](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL) and [bundled source manifest](https://github.com/mryx007/FrankyRenderer-Nightly/blob/ef470c973675d04eda21f89fde078d3d2d8e4c89/src/Shaders/PlayKit/sources.json): provenance and shader families. The manifest pins the imported source revision.
-- [hdeband upstream shader](https://github.com/AN3223/dotfiles/blob/master/.config/mpv/shaders/hdeband.glsl): algorithm implementation context; FrankyRenderer uses its bundled variant.
-- [neo_f3kdb project](https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb): debanding family background; the bundled GLSL port is the authority for the menu parameters here.
-- [FSRCNNX](https://github.com/igv/FSRCNN-TensorFlow), [RAVU](https://github.com/bjin/mpv-prescalers), [Anime4K](https://github.com/bloc97/Anime4K), [ArtCNN](https://github.com/Artoriuz/ArtCNN), [CuNNy](https://github.com/funnyplanter/CuNNy): model/upscaler families and intended content.
+The previous 31 October inventory had 292 controls across the old layout. It is historical, not a statement of current completeness. Detailed explanations retained from that guide were reconciled with added/removed controls and current menu grouping. Current source links point to the development branch; they may change after this review. Features absent from an older stable build can require a Nightly build.
 
-Descriptions are explanatory prose, not copied upstream documentation. Examples are practical comparison exercises written for this guide, not measured recommendations for your display. Where a menu range is broader than a library function’s useful mathematical domain, the individual entry explains the relevant restriction.
+## Implementation references
+
+- [Menu controls and default bindings](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h)
+- [Visible page grouping, numbers, profiles and shader list](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsHost.cpp)
+- [Available choices](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/SettingsChoices.h)
+- [Settings defaults and validation](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/Settings.h)
+- [Folder profile matching and inheritance](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/ContentProfiles.h)
+- [RTX input/output, initialization validation and failure detail](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/RtxVideoProcessor.h)
+- [RTX frame reuse, metadata and independent HDR/VSR fallback](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/RtxScaling.h)
+- [Rendering, display output and statistics](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp)
+- [Custom shader discovery](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Settings/CustomShaders.h)
+- [Diagnostic report contents](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/DiagnosticReport.h)
+
+## External terminology and algorithm references
+
+- [libplacebo options](https://libplacebo.org/options/) and [public headers](https://github.com/haasn/libplacebo/tree/master/src/include/libplacebo): processing/filter concepts and parameter definitions. FrankyRenderer's bundled revision and integration take precedence over unrelated upstream defaults.
+- [mpv manual](https://mpv.io/manual/master/): temporal filters, dithering and shader concepts. mpv commands are not automatically FrankyRenderer menu settings.
+- [NVIDIA RTX Video FAQ](https://nvidia.custhelp.com/app/answers/detail/a_id/5448): driver/app requirements. Driver-dependent activation must be distinguished from accepting a renderer request.
+- [Microsoft ICC rendering intents](https://learn.microsoft.com/en-us/windows/win32/wcs/rendering-intents): intent terminology, distinct from libplacebo gamut mapping.
+- [AMD FidelityFX CAS](https://gpuopen.com/fidelityfx-cas/): contrast-adaptive sharpening context.
+- [PlayKit shader guide](https://github.com/hooke007/mpv_PlayKit/wiki/4_GLSL) and the renderer's bundled source manifest: provenance and the particular variants shipped in the package.
+- [FSRCNNX](https://github.com/igv/FSRCNN-TensorFlow), [RAVU](https://github.com/bjin/mpv-prescalers), [Anime4K](https://github.com/bloc97/Anime4K), [ArtCNN](https://github.com/Artoriuz/ArtCNN) and [CuNNy](https://github.com/funnyplanter/CuNNy): upstream shader/model families.
+
+Explanations and examples are written for this guide. Code review, an automated check and a real-player test are different levels of evidence; none alone guarantees every source/filter/GPU combination. Use [Troubleshooting](Troubleshooting) for a reproducible report.
