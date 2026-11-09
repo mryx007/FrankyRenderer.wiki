@@ -6,19 +6,19 @@ Start with [Using the menu](Using-the-menu), then open the page for the topic yo
 
 ## Settings and usage
 
-| Current menu / topic | Guide |
+| Guide | Current menu / topic |
 | --- | --- |
-| General: output, display modes, analysis, diagnostics, Background and Themes | [General](General) |
-| Processing: Image Cleanup and Deinterlacing & Dithering | [Processing](Processing) |
-| Processing: Black Bars / Zoom | [Black Bars and Zoom](Black-Bars-and-Zoom) |
-| Scaling: filters, Smooth Motion, RTX VSR and Custom Filter Role | [Scaling](Scaling) |
-| Color: Picture Controls | [Color Adjustment](Color-Adjustment) |
-| Color: Calibration, ICC and 3D LUTs | [Color Management](Color-Management) |
-| HDR: output/peak detection, tone/gamut mapping and Tone Controls | [HDR and Color Mapping](HDR-and-Color-Mapping) |
-| Shaders: alphabetical list, enabled-chain order and custom shader files | [Shaders](Shaders) |
-| Profiles: display baselines, folder matching and overrides | [Profiles](Profiles) |
-| Shortcuts: settings and renderer actions | [Shortcuts](Shortcuts) |
-| Statistics, RTX failures and diagnostic reports | [Troubleshooting](Troubleshooting) |
+| [General](General) | General: output, display modes, analysis, diagnostics, Background and Themes |
+| [Processing](Processing) | Processing: Image Cleanup and Deinterlacing & Dithering |
+| [Black Bars and Zoom](Black-Bars-and-Zoom) | Processing: Black Bars / Zoom |
+| [Scaling](Scaling) | Scaling: filters, Smooth Motion, RTX VSR and Custom Filter Role |
+| [Color Adjustment](Color-Adjustment) | Color: Picture Controls |
+| [Color Management](Color-Management) | Color: Calibration, ICC and 3D LUTs |
+| [HDR and Color Mapping](HDR-and-Color-Mapping) | HDR: output/peak detection, tone/gamut mapping and Tone Controls |
+| [Shaders](Shaders) | Shaders: alphabetical list, enabled-chain order and custom shader files |
+| [Profiles](Profiles) | Profiles: display baselines, folder matching and overrides |
+| [Shortcuts](Shortcuts) | Shortcuts: settings and renderer actions |
+| [Troubleshooting](Troubleshooting) | Statistics, RTX failures and diagnostic reports |
 
 ## Start with a controlled comparison
 
