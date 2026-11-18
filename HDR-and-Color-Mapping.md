@@ -40,9 +40,9 @@
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Tone Mapping Function** | Controls how bright areas fit into the target brightness range. The [guide below](#choosing-a-tone-mapping-function) shows when to choose each curve. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Gamut Mapping Function** | Fits source colors into the range the output display can reproduce. |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**HDR Target Peak (0 = Auto)** | Sets the peak brightness used by HDR tone mapping. 0 uses the value reported by Windows. The display’s own brightness setting is separate. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | Optionally manages Windows HDR during playback and restores the previous state afterwards. Do Not Change leaves Windows as it is. |
-| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. |
-| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | When off, Profiles 7 and 8 use their compatible HDR10 or HLG base layer. Profile 5 continues to use Dolby Vision processing. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Switch Windows HDR** | **Do Not Change** leaves Windows HDR as set. The Turn On modes can enable it for HDR playback. The Turn On/Off modes can also disable it for SDR. The fullscreen variants only turn it on in fullscreen. The original state is restored after playback. |
+| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | **On** requests SDR-to-HDR conversion from the NVIDIA driver. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. **Off** skips this driver conversion. |
+| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Use Dolby Vision** | **On** processes Dolby Vision. **Off** plays the compatible HDR10 or HLG base layer of Profiles 7 and 8. Profile 5 uses Dolby Vision in both states. |
 
 <a id="choosing-a-tone-mapping-function"></a>
 
@@ -76,9 +76,9 @@ Smoothing and scene thresholds control how quickly the measured peak reacts to b
 
 | Setting | What it does |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Show Clipping** | Enables a diagnostic indication of values that fall outside the target mapping range. It helps investigate which parts of the processed image may need compression or clipping rather than trying to judge everything from a normal-looking picture. |
-| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Enable Peak Detection** | Measures brightness statistics from the video so tone mapping can respond to the actual scene rather than relying only on a single maximum for the whole title. It can help when static metadata is missing or unrepresentative. |
-| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Allow Delayed Peak Detection** | Allows the brightness measurement to be used up to one frame later. This can reduce synchronization overhead, but the previous measurement may be wrong for the first frame after a strong scene cut. |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Show Clipping** | **On** marks pixels outside the brightness or color range as a diagnostic overlay. **Off** shows the normal picture. |
+| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Enable Peak Detection** | **On** lets the renderer measure scene brightness for tone mapping. **Off** skips measurement and uses the available metadata. |
+| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Allow Delayed Peak Detection** | **On** lets the measurement arrive one frame late. That can reduce GPU waiting but briefly use the old brightness after a hard cut. **Off** uses the current frame’s measurement. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Smoothing Period** | Smooths frame-to-frame changes in measured brightness so small variations do not continually change tone mapping. The library expresses its smoothing period in frames/filter terms, not seconds and not a fixed waiting delay. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Scene Threshold Low** | Sets the lower boundary at which a difference between current and averaged brightness begins to disable peak-measurement smoothing. The units are percentage points in PQ encoding, not a percentage of ordinary RGB pixel values. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Scene Threshold High** | Sets the upper boundary of the smooth transition into fast scene-change response. Above this brightness difference, the normal smoothing is bypassed more fully. |
@@ -142,7 +142,7 @@ The knee is where the curve changes shape. Spline and the adaptive ST 2094 curve
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-intensity-size"></a>**Gamut LUT Intensity Size** | Sets the resolution of the internal gamut-mapping lookup table along its brightness/intensity axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. |
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-chroma-size"></a>**Gamut LUT Chroma Size** | Sets the resolution of the internal gamut-mapping lookup table along its color intensity/chroma axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. |
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-hue-size"></a>**Gamut LUT Hue Size** | Sets the resolution of the internal gamut-mapping lookup table along its hue/color angle axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. |
-| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Tricubic Gamut Interpolation** | Uses a higher-order interpolation method between internal gamut-LUT samples. It can improve the smoothness of the table approximation but costs additional GPU work. |
+| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Tricubic Gamut Interpolation** | **On** uses a more detailed calculation between color LUT entries. This can smooth color transitions at extra GPU cost. **Off** uses the simpler calculation. |
 | <a id="hdr-color-mapping-mapping-lut-quality-tone-mapping-lut-size"></a>**Tone Mapping LUT Size** | Sets the number of samples in the internal one-dimensional tone-curve lookup table. A larger table can represent a curve more finely, but can increase setup work. |
 
 <a id="hdr-color-mapping-mapping-visualization"></a>
@@ -153,8 +153,8 @@ Use these overlays to check the mapping. Switch them off for normal playback.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**Force Tone Mapping LUT** | Forces use of an internal lookup table even for tone curves that could otherwise be evaluated directly. This is mainly useful when comparing implementations or investigating LUT precision. |
-| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**Visualize Mapping LUT** | Draws libplacebo’s technical mapping visualization over the picture. It is intended to inspect mapping geometry, not to show a simple good/bad rating for the movie. |
+| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**Force Tone Mapping LUT** | **On** uses a lookup table (LUT) even for simple tone curves. **Off** allows direct calculation where possible. Use this to compare the two calculation paths. |
+| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**Visualize Mapping LUT** | **On** overlays a graph of the brightness and color mapping. **Off** hides the graph. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualization Left** | Sets the left edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualization Top** | Sets the top edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualization Right** | Sets the right edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. |
@@ -168,8 +168,8 @@ Use these overlays to check the mapping. Switch them off for normal playback.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverse Tone Mapping** | Exposes libplacebo’s permission for a supporting curve to expand a lower brightness range into a higher one. It is not a separate SDR-to-HDR output mode in this renderer. |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Gamut Expansion** | Allows supported mapping to expand colors into a wider output gamut. It can make a narrower-gamut source use more of the display’s color range, but the additional saturation is a rendering choice rather than newly recovered source color. |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverse Tone Mapping** | **On** allows compatible curves to expand brightness into a larger output range. **Off** disables that expansion. |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Gamut Expansion** | **On** allows a compatible method to stretch colors into a wider gamut. **Off** disables that expansion. |
 | <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Tone Mapping Metadata** | Controls which available metadata/statistics are used for tone mapping. Auto keeps renderer selection; None suppresses that metadata source; HDR10 selects static mastering/content-light information; HDR10+ selects available dynamic information; CIE Y uses applicable luminance statistics. |
 
 <a id="hdr-color-mapping-shadows"></a>

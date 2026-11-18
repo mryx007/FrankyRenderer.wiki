@@ -47,7 +47,7 @@ Die Verarbeitungsstufe legt fest, wann ein Shader greift. Manche wirken nur beim
 
 ### Automatische Reihenfolge
 
-Ordnet geeignete Shader innerhalb ihrer Verarbeitungsstufe. Schalte die Option aus, um die Position aktiver Shader manuell zu ändern.
+Bei **Ein** sortiert FrankyRenderer geeignete Shader innerhalb ihrer Verarbeitungsstufe. Bei **Aus** kannst du die Position aktiver Shader manuell festlegen.
 
 <a id="shaders-amd-cas"></a>
 
@@ -118,8 +118,8 @@ Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlicht
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Wählt, wie groß der abgetastete Bereich für die Begrenzung beim Skalieren des Bildes ist. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Wählt, wie groß der abgetastete Bereich für die Begrenzung beim Skalieren der Farbebene ist. |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Bildkanten. Bei **Ein** prüft er zwölf. Das erfasst eine größere Umgebung und braucht mehr GPU-Zeit. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Bei **Aus** prüft PixelClipper vier Abtastpunkte für Farbkanten. Bei **Ein** prüft er zwölf. Das kostet mehr GPU-Zeit. |
 | <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Begrenzung beim Hochskalieren (CLIP_scale)** | Begrenzt Ausreißer beim Vergrößern. Stärkere Begrenzung kann Säume entfernen und feine Konturen glätten. |
 | <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chromabegrenzung (CLIP_cscale)** | Begrenzt Farbsäume beim Vergrößern der Farbebene. Zu viel kann farbige Kanten weicher machen. |
 | <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Begrenzung beim Herunterskalieren (CLIP_dscale)** | Begrenzt Ausreißer an Kanten beim Verkleinern. Zu viel schwächt feine Konturen ab. |
@@ -169,7 +169,7 @@ Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Te
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Wechselt zwischen der Grundmethode und einer zusätzlichen internen Referenzberechnung für den Rauschfilter. |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Bei **Aus** nutzt NLMeans seine Grundmethode. Bei **Ein** rechnet der Rauschfilter mit einer zusätzlichen internen Referenz. |
 
 <a id="shaders-nlmeans-chain-position"></a>
 
@@ -226,7 +226,7 @@ Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 | <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | Höher erlaubt mehr Suchschritte nach außen. Das kann breitere Stufen glätten und kostet mehr GPU-Zeit. |
 | <a id="shaders-hdeband-sparsity-sparsity"></a>**Abtastlücken (SPARSITY)** | Höher setzt die Abtastpunkte weiter auseinander. Der Filter erreicht damit einen größeren Bereich. |
 | <a id="shaders-hdeband-directions-directions"></a>**Richtungen (DIRECTIONS)** | Mehr Richtungen prüfen Verläufe gleichmäßiger, brauchen aber mehr GPU-Zeit. |
-| <a id="shaders-hdeband-run-start-run-start"></a>**Startwert der Folge (RUN_START)** | Bestimmt, wie die ersten Abtastpunkte bei der Suche nach einem gleichmäßigen Verlauf bewertet werden. |
+| <a id="shaders-hdeband-run-start-run-start"></a>**Startwert der Folge (RUN_START)** | Bei **Ein** startet die Suche mit der Annahme, dass ein gleichmäßiger Verlauf vorliegt. Bei **Aus** prüft der Shader den Verlauf von den ersten Abtastpunkten an. |
 | <a id="shaders-hdeband-tolerance-tolerance"></a>**Toleranz (TOLERANCE)** | Höher erkennt auch unruhigere Verläufe als glatt. Zu viel kann Textur mitglätten. |
 
 <a id="shaders-hdeband-chain-position"></a>
@@ -245,11 +245,11 @@ Alternative zur Reduktion von Banding mit optionalem Korn.
 | --- | --- |
 | <a id="shaders-neo-f3kdb-range-range"></a>**Bereich (RANGE)** | Höher sucht weiter entfernt nach Vergleichspixeln. Das kann breite Stufen glätten, aber auch über echte Kanten hinweg greifen. |
 | <a id="shaders-neo-f3kdb-grain-grain"></a>**Körnung (GRAIN)** | Fügt feine künstliche Körnung hinzu, die verbliebene Farbstufen kaschiert. |
-| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | Passt die Glättung an die Richtung und Stärke des örtlichen Farbverlaufs an. |
+| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | Bei **Ein** passt der Shader seine Schwellen an den örtlichen Farbverlauf an. Bei **Aus** gelten die eingestellten Schwellen direkt. |
 | <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Mittlerer Schwellenwert (THR_AVG)** | Höher glättet auch größere Abweichungen von der Umgebung. Feine Texturen können dabei verloren gehen. |
 | <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximaler Schwellenwert (THR_MAX)** | Begrenzt, wie stark ein einzelner Nachbar abweichen darf, bevor er bei der Glättung ausgeschlossen wird. |
 | <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Zentraler Schwellenwert (THR_MID)** | Prüft Nachbarn paarweise. Das hilft, echte Kanten von gleichmäßigen Verläufen zu unterscheiden. |
-| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Kombinierter Schwellenwert (THR_ALL)** | Verwendet den Durchschnittsschwellenwert auch für die Maximum- und Paarprüfung. |
+| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Kombinierter Schwellenwert (THR_ALL)** | Bei **Ein** übernimmt die Maximum- und Paarprüfung den Durchschnittsschwellenwert. Bei **Aus** gilt für jede Prüfung ihr eigener Schwellenwert. |
 | <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | Bestimmt bei aktivem GRAD, wie stark passende Farbverläufe die Glättung erleichtern. |
 | <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | Bestimmt bei aktivem GRAD, wie ähnlich die Richtungen zweier Verläufe für die Zusatzkorrektur sein müssen. |
 
@@ -322,7 +322,7 @@ Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Schaltet zusätzliche Schärfung beim Hochskalieren ein. Lass sie aus, wenn Haut oder Schrift zu hart wirkt. |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Bei **Ein** schärft der Shader beim Hochskalieren zusätzlich. Schrift oder Haut kann dadurch härter wirken. Bei **Aus** bleibt es bei der normalen Hochskalierung. |
 
 <a id="shaders-aiupscale-photo-2x-chain-position"></a>
 
@@ -391,7 +391,7 @@ Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
-| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die Stärke der Korrektur in Rot und Blau. 0 zeigt wieder das normal skalierte Bild. |
+| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Bei **Ein** zeigt die Diagnoseansicht die Korrektur in Rot und Blau. Bei **Aus** erscheint das normal skalierte Video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 

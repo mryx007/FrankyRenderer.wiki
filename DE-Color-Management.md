@@ -19,7 +19,7 @@ Ein ICC-Profil beschreibt die Farbwiedergabe des Displays. Wenn mehrere aktive K
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-icc-profile-icc-profile-file"></a>**ICC-Profildatei** | Vor dem Aktivieren der ICC-Korrektur das ICC- oder ICM-Farbprofil des Bildschirms auswählen. |
-| <a id="color-management-icc-profile-enable-icc-profile"></a>**ICC-Profil aktivieren** | Wendet die Farbkorrektur aus dem ausgewählten Anzeigeprofil an. |
+| <a id="color-management-icc-profile-enable-icc-profile"></a>**ICC-Profil aktivieren** | Bei **Ein** korrigiert ein gültiges ICC-Profil die Farben bei SDR-Ausgabe. Bei **Aus** läuft die Ausgabe ohne diese ICC-Korrektur. |
 | <a id="color-management-icc-profile-icc-rendering-intent"></a>**ICC-Wiedergabeabsicht** | Legt fest, wie das ICC-Profil Farben in den Farbumfang des Bildschirms überführt. |
 
 <a id="color-management-3d-lut"></a>
@@ -31,9 +31,9 @@ Eine 3D-LUT ersetzt Eingabefarben durch andere Farben. Bei **LUT aus dem Videoor
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="color-management-3d-lut-lut-file"></a>**LUT-Datei** | Vor dem Aktivieren der LUT-Verarbeitung eine 3D-LUT-Datei im Format .cube auswählen. |
-| <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | Wendet die ausgewählte 3D-LUT in dem Verarbeitungsschritt an, den der LUT-Typ festlegt. |
+| <a id="color-management-3d-lut-enable-3d-lut"></a>**3D-LUT aktivieren** | Bei **Ein** wirkt die 3D-LUT an der Stelle, die der LUT-Typ festlegt. Bei **Aus** bleibt die 3D-LUT wirkungslos. |
 | <a id="color-management-3d-lut-lut-type"></a>**LUT-Typ** | Standard behält die SDR-Kalibrier-LUT. Normalisiert nutzt lineares RGB; Konvertierung ersetzt Farbumrechnung, Tone Mapping und ICC. Muss zur LUT passen. |
-| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | Nutzt eine .cube-Datei neben dem Video: zuerst eine mit dem Namen des Videos, sonst die einzige im Ordner. Andernfalls die LUT oben. |
+| <a id="color-management-3d-lut-lut-from-video-folder"></a>**LUT aus dem Videoordner** | Bei **Ein** sucht FrankyRenderer neben dem Video zuerst eine gleichnamige .cube-Datei, sonst eine einzelne .cube-Datei im Ordner. Bei **Aus** oder ohne eindeutigen Treffer gilt die gewählte LUT-Datei. **3D-LUT aktivieren** muss eingeschaltet sein. |
 
 <a id="color-management-display"></a>
 

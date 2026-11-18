@@ -18,9 +18,9 @@ Passe den Bildausschnitt an und halte eingebrannte Untertitel sichtbar.
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |
-| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | Analysiert decodierte Pixel, um Balken zu finden, die Teil des Videos sind. |
-| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | Entfernt erkannte Balken aus dem aktiven Bild, bevor es eingepasst oder vergrößert wird. |
-| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Stellt Balken vorübergehend wieder her, wenn sie sichtbaren Inhalt enthalten. |
+| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | Bei **Ein** sucht der Renderer nach Balken im Videobild. Bei **Aus** bleibt die automatische Balkenerkennung aus. |
+| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | Bei **Ein** schneidet der Renderer erkannte Balken ab. Bei **Aus** dient die Erkennung nur zur Bestimmung des Bildbereichs. Die automatische Beschneidung braucht die Balkenerkennung. |
+| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Bei **Ein** kann der Renderer erkannte eingebrannte Untertitel aus ausgeblendeten Balken wieder anzeigen. Bei **Aus** wird ausgeblendeter Text in diesen Balken nicht wieder eingeblendet. |
 | <a id="black-bars-zoom-detection-zoom-keep-a-stable-zoom"></a><a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. |
 | <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Höher erkennt auch dunkelgraue Balken, kann aber dunkle Bildteile für Balken halten. |
 | <a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Erkennungsstabilisierung (Sekunden)** | Länger wartet nach Änderungen des Ausschnitts ab. Kürzer reagiert schneller auf wechselnde Formate. |

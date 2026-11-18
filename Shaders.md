@@ -47,7 +47,7 @@ The processing stage determines when a shader runs. Some run only when enlarging
 
 ### Automatic Order
 
-Orders compatible shaders within their processing stage. Turn it off to set enabled shader positions manually.
+**On** orders compatible shaders within their processing stage. **Off** lets you choose the positions of enabled shaders manually.
 
 <a id="shaders-amd-cas"></a>
 
@@ -118,8 +118,8 @@ Limits local pixel overshoot. Check fine edges and highlights.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | Selects the sample neighborhood used to derive clipping limits: 0 uses the basic four-tap variant, while 1 selects the extended twelve-tap variant in this shader. This concerns the limit estimator, not the encoded chroma format. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Chroma Sampling Mode (TAPS_cscale)** | Selects the sample neighborhood used to derive clipping limits: 0 uses the basic four-tap variant, while 1 selects the extended twelve-tap variant in this shader. This concerns the limit estimator, not the encoded chroma format. |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Image Sampling Mode (TAPS_scale)** | **Off** uses four samples to estimate image-edge limits. **On** uses twelve to cover a larger area at extra GPU cost. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Chroma Sampling Mode (TAPS_cscale)** | **Off** uses four samples to estimate color-edge limits. **On** uses twelve and costs more GPU time. |
 | <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Upscaling Limit (CLIP_scale)** | Controls the clipping correction for image enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
 | <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chroma Limit (CLIP_cscale)** | Controls the clipping correction for chroma enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. |
 | <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Downscaling Limit (CLIP_dscale)** | Controls the clipping correction for image reduction. It constrains scaling overshoot relative to a sampled local neighborhood. |
@@ -169,7 +169,7 @@ Reduces noise using similar image areas. Check whether grain and fine textures s
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Reference Mode (REF)** | Selects the bundled shader’s internal reference/guide mode. 0 uses its baseline route; 1 enables an additional reference computation used by the denoiser. It does not load a clean comparison image or a second video. |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Reference Mode (REF)** | **Off** uses the basic NLMeans method. **On** adds an internal reference calculation to guide denoising. |
 
 <a id="shaders-nlmeans-chain-position"></a>
 
@@ -226,7 +226,7 @@ Smooths steps in gradients. Check dark transitions and film grain.
 | <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | Controls how many outward search steps the shader can take. Sparsity changes the spacing of those steps, so this number is not by itself the maximum physical distance in pixels. |
 | <a id="shaders-hdeband-sparsity-sparsity"></a>**SPARSITY (SPARSITY)** | Controls gaps between successive reference positions. Larger values cover a wider area with the same number of search steps, rather than adding more densely spaced samples. |
 | <a id="shaders-hdeband-directions-directions"></a>**DIRECTIONS (DIRECTIONS)** | Selects how many search directions are used. The shader has up to eight cardinal/diagonal directions. |
-| <a id="shaders-hdeband-run-start-run-start"></a>**RUN START (RUN_START)** | Chooses the initial state of the directional run detector. It affects how the first search samples are treated. |
+| <a id="shaders-hdeband-run-start-run-start"></a>**RUN START (RUN_START)** | **On** starts the search by assuming a smooth run. **Off** makes the shader establish it from the first samples. |
 | <a id="shaders-hdeband-tolerance-tolerance"></a>**TOLERANCE (TOLERANCE)** | Sets how much adjacent sample variation can still count as a flat run. A larger tolerance accepts more small variation, potentially treating texture or noise as part of a band. |
 
 <a id="shaders-hdeband-chain-position"></a>
@@ -245,11 +245,11 @@ Another way to reduce banding, with optional grain.
 | --- | --- |
 | <a id="shaders-neo-f3kdb-range-range"></a>**RANGE (RANGE)** | Sets the spatial reach of randomly chosen reference samples. Larger ranges can address broader band structures but may cross real image boundaries. |
 | <a id="shaders-neo-f3kdb-grain-grain"></a>**Grain (GRAIN)** | Adds synthetic grain as part of this shader. It can disguise remaining gradient steps, but it also changes a clean image and is not restored original film texture. |
-| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | Enables gradient-aware adjustment of the acceptance thresholds. It uses local gradient relationships to change how readily samples are accepted. |
+| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | **On** adapts the thresholds to the local gradient. **Off** uses the configured thresholds directly. |
 | <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Average Threshold (THR_AVG)** | Threshold for the difference between the center and the averaged references. Larger thresholds admit more differences, increasing correction and the risk of smoothing texture. |
 | <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximum Threshold (THR_MAX)** | Threshold involving the most different reference sample. It helps prevent a very different neighbor from contributing to the correction. |
 | <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Middle Threshold (THR_MID)** | Threshold for a paired-reference/second-difference test. It helps distinguish a smooth local relationship from a structure that should be preserved. |
-| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Combined Threshold (THR_ALL)** | Uses Average Threshold for the maximum and middle tests too. It links their numerical thresholds; it does not simply enable all tests or add their values together. |
+| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Combined Threshold (THR_ALL)** | **On** uses Average Threshold for the maximum and paired checks too. **Off** gives each check its own threshold. |
 | <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | Multiplier for the gradient-aware threshold boost. With gradient adaptation active, it changes how permissive the shader becomes where gradients meet its consistency test. |
 | <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | Tolerance used when comparing gradient directions for the adaptive boost. It is an internal normalized comparison, not an angle entered in degrees. |
 
@@ -322,7 +322,7 @@ The [chain order](#shaders-chain-controls-automatic-order) sets where the enable
 
 | Setting | What it does |
 | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | Selects the shader’s additional sharpening variant. It is a binary option, not the main 2× scale factor or a continuously variable sharpness setting. |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Sharpen (SHARP)** | **On** adds sharpening during upscaling. Text or skin can look harsher. **Off** uses the normal upscaling variant. |
 
 <a id="shaders-aiupscale-photo-2x-chain-position"></a>
 
@@ -391,7 +391,7 @@ Uses local image detail when reducing size. Try Mitchell as a starting point. Ov
 | Setting | What it does |
 | --- | --- |
 | <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Oversharp (THR)** | Adjusts the oversharpening-related term in the structural correction and the threshold used by its debug view. It is not a generic noise threshold. |
-| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | 0 shows the processed image. 1 highlights regions according to the shader’s correction factor: red and blue distinguish the two sides of its threshold. The colors are algorithm diagnostics, not measured image quality scores. |
+| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Debug View (DEBUG)** | **On** shows the correction in red and blue for diagnostics. **Off** shows the normally scaled video. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 

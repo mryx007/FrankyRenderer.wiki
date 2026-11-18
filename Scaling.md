@@ -42,7 +42,7 @@ Use the **actual video area**. A small window on a 4K screen can still shrink th
 | More GPU headroom; looking for a crisper enlargement | **ewa_lanczossharp** against **lanczos** | Whether useful fine structure improves, or noise and outlines merely become stronger. |
 | Low-power GPU, or expensive processing already enabled | **bilinear** or **bicubic** | Whether playback stays smooth and the extra softness is acceptable. |
 | Grainy, compressed or already over-sharpened material | **bicubic** against **lanczos** | Whether the sharper choice emphasizes grain, block edges or existing halos. A scaler is not a denoiser. |
-| 4K → 1080p reduction | **mitchell** against **lanczos** | Roof tiles, railings and patterned clothing during motion. Keep downscale anti-aliasing enabled. |
+| 4K → 1080p reduction | **mitchell** against **lanczos** | Watch roof tiles and railings during motion. Leave **Skip Downscale Anti-Aliasing** set to **Off**. |
 | Deliberately pixelated artwork or old game recordings | **nearest** or **oversample** | Whether you want hard pixel blocks or slightly blended block boundaries. |
 | Chroma quality comparison on an ordinary 4:2:0 movie | **auto**, then **ewa_lanczos** | Colored edges and fine red/blue detail. **bilinear** is a useful low-cost comparison. |
 
@@ -214,9 +214,9 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**Plane Downscaler (Chroma / Alpha)** | Selects filtering for chroma or alpha planes when those planes must be reduced in resolution. It is distinct from shrinking the complete picture, and its visibility depends on the source/output plane layout and processing path. |
 | <a id="scaling-filters-frame-mixer"></a>**Frame Mixer** | Selects Smooth Motion's temporal filter. It blends existing source pictures across time; it does not generate motion-compensated or AI intermediate frames. |
 | <a id="scaling-filters-global-anti-ringing"></a>**Global Anti-Ringing** | Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one. |
-| <a id="scaling-filters-enable-smooth-motion"></a>**Enable Smooth Motion** | Enables temporal frame mixing to make source timestamps fit the display refresh cadence more smoothly. It can reduce uneven presentation caused by a mismatch between movie fps and display Hz, at the cost of possible blended contours. |
+| <a id="scaling-filters-enable-smooth-motion"></a>**Enable Smooth Motion** | **On** blends neighboring frames to reduce judder from a frame-rate mismatch. Moving edges can show double contours. **Off** presents unmixed frames. |
 | <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Skip Downscale Anti-Aliasing** | **Off (default)** keeps anti-aliasing enabled when shrinking the picture. **On** skips it to save GPU time. Fine lines and patterns can then shimmer or show jagged edges. |
-| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Preserve Frame Mixer Cache** | Controls a libplacebo caching trade-off for temporally mixed frames. Keeping cached mixer-related results can avoid repeated processing, while also retaining GPU resources. |
+| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Preserve Frame Mixer Cache** | **Off (default)** recalculates mixed frames after size or setting changes. **On** briefly reuses old frames. Resizing can look smoother with a short drop in sharpness. |
 | <a id="scaling-filters-present-in-advance"></a>**Present in Advance** | Controls how many display refreshes ahead Smooth Motion may hand pictures to the display. More advance can absorb rendering spikes but adds latency. |
 | <a id="scaling-filters-oversample-threshold"></a>**Oversample Threshold** | Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend. |
 
@@ -226,7 +226,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | Requests NVIDIA’s driver-based AI video upscaling for supported input on compatible NVIDIA hardware. Super Resolution must also be enabled in the NVIDIA app/control panel; its driver quality is selected there. |
+| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | **On** requests AI upscaling from the NVIDIA driver when enlarging video. Super Resolution must also be enabled in the NVIDIA app. **Off** uses the normal scaling filter. |
 
 <a id="scaling-custom-image-upscaler"></a>
 
@@ -234,7 +234,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
 | <a id="scaling-custom-image-upscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
 | <a id="scaling-custom-image-upscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
@@ -247,7 +247,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
 | <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
 | <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation. |
+| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-image-downscaler"></a>
 
@@ -255,7 +255,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Enable Custom Settings** | Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. |
+| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-image-downscaler-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
 | <a id="scaling-custom-image-downscaler-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
 | <a id="scaling-custom-image-downscaler-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
@@ -268,7 +268,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
 | <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
 | <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation. |
+| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
 
@@ -276,7 +276,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
@@ -289,7 +289,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
 
@@ -297,7 +297,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Starting Filter** | Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
@@ -310,7 +310,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | **On** weights nearby pixels in both directions together (EWA). **Off** filters horizontally and vertically in separate passes. **Inherit Starting Filter** uses the preset’s method. |
 
 <a id="scaling-custom-frame-mixer"></a>
 
@@ -318,7 +318,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 
 | Setting | What it does |
 | --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. |
+| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Enable Custom Settings** | **On** lets you adjust the selected starting filter. **Off** switches back to the starting filter itself. |
 | <a id="scaling-custom-frame-mixer-starting-filter"></a>**Starting Filter** | Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset. |
 | <a id="scaling-custom-frame-mixer-kernel"></a>**Kernel** | Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. |
 | <a id="scaling-custom-frame-mixer-window"></a>**Window** | Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. |
@@ -331,7 +331,7 @@ Smooth Motion blends neighboring frames. It can smooth camera pans and introduce
 | <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Kernel Parameter 2** | Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. |
 | <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Window Parameter 1** | Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper. |
 | <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Window Parameter 2** | Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters. |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation. |
+| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | This choice is disabled for the frame mixer. It remains one-dimensional and blends frames over time. |
 
 ---
 

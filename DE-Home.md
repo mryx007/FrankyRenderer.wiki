@@ -25,7 +25,7 @@ Stand **18. November 2026**. Die Anleitung orientiert sich am Entwicklungsstand.
 ## Neu und aktualisiert
 
 - Mit der [vertikalen Bildposition](DE-Black-Bars-and-Zoom#black-bars-zoom-detection-zoom-vertical-image-position) rückst du das Bild an den oberen oder unteren Rand. Erkannte eingebrannte Untertitel können bei aktivem Schutz in abgeschnittenen Balken sichtbar bleiben.
-- [Dolby Vision verwenden](DE-HDR-and-Color-Mapping#hdr-color-mapping-hdr-output-use-dolby-vision) lässt sich für die Wiedergabe der HDR10- oder HLG-Basisschicht von Profil 7 und 8 ausschalten.
+- [Dolby Vision verwenden](DE-HDR-and-Color-Mapping#hdr-color-mapping-hdr-output-use-dolby-vision) spielt Profile 7 und 8 bei **Aus** über die HDR10- oder HLG-Basisschicht ab.
 - [LUT aus dem Videoordner](DE-Color-Management#color-management-3d-lut-lut-from-video-folder) wählt passend zum Video eine .cube-Datei.
 - [Darstellung und Statistik](DE-General#general-themes), [automatische Shader-Reihenfolge und SSimDownscaler_AR](DE-Shaders#shaders-chain-controls-automatic-order), [Sicherung der Einstellungen](DE-Profiles#einstellungen-sichern-und-wiederherstellen) und [Strg+J-Anzeigen](DE-Troubleshooting#renderzeit-und-bildaussetzer) sind ebenfalls aktualisiert.
 

@@ -19,7 +19,7 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 
 | Setting | What it does |
 | --- | --- |
-| <a id="processing-debanding-debanding"></a>**Debanding** | Enables the built-in gradient-cleanup stage. Banding means visible contour-like steps in a smooth transition, such as a blue sky or a dark wall. |
+| <a id="processing-debanding-debanding"></a>**Debanding** | **On** smooths visible steps in gradients such as skies. Strong settings can soften texture. **Off** skips this smoothing. |
 | <a id="processing-debanding-iterations"></a>**Iterations** | Controls how many debanding passes are used. Additional passes can attack stronger or broader contouring, but increase processing work and can soften small details. |
 | <a id="processing-debanding-threshold"></a>**Threshold** | Raise it to smooth stronger gradient steps. Too high can blur real color boundaries or fine textures. |
 | <a id="processing-debanding-radius"></a>**Radius** | Raise it to include more distant pixels. This can smooth wider bands and soften fine structures. |
@@ -31,7 +31,7 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 
 | Setting | What it does |
 | --- | --- |
-| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | Enables the renderer’s adaptive sharpening stage. It increases local separation around suitable detail instead of simply increasing global contrast. |
+| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | **On** makes edges and details clearer. Too much strength can emphasize noise and halos. **Off** skips this sharpening step. |
 | <a id="processing-adaptive-sharpen-strength"></a>**Strength** | Sets the amount of built-in adaptive sharpening. Zero removes the sharpening effect. |
 
 <a id="processing-deinterlacing"></a>
@@ -49,8 +49,8 @@ Debanding helps with visible steps in skies. [Dithering](#processing-dithering) 
 
 | Setting | What it does |
 | --- | --- |
-| <a id="processing-dithering-algorithm"></a>**Algorithm** | Blue Noise hides gradient steps with a fine pattern. Ordered Dithering can show a regular grid. Error diffusion needs more GPU time and can fall back to Blue Noise at high resolutions. |
-| <a id="processing-dithering-change-dither-for-every-frame"></a>**Change Dither for Every Frame** | Changes the dither pattern over time instead of keeping it fixed. This can make a static pattern less visible, but may make fine noise appear to shimmer, particularly with intentionally low dither bit depths. |
+| <a id="processing-dithering-algorithm"></a>**Algorithm** | Blue Noise masks gradient steps with a fine pattern. Ordered Dithering can show a grid. Error diffusion uses more GPU time and can fall back to Blue Noise at high resolutions. **Off** skips dithering. |
+| <a id="processing-dithering-change-dither-for-every-frame"></a>**Change Dither for Every Frame** | **On** changes the pattern every frame. This hides a fixed pattern and can cause shimmer. **Off** keeps the pattern fixed. Available with Blue Noise, Ordered and Random Dithering. |
 
 ---
 

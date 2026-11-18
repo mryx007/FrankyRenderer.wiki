@@ -34,7 +34,7 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | Enables the renderer’s picture-analysis overlay: a luminance waveform, brightness histogram, RGB parade, false-color before/after previews and a gray ramp. Before and after refer to the renderer’s color-mapping stages. |
+| <a id="general-image-analysis-image-analysis"></a>**Image Analysis** | **On** shows analysis overlays such as a waveform, histogram or false color over the video. **Off** hides the analysis overlay. |
 | <a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Statistics Text Size (%)** | Scales the Ctrl+J statistics text for this display. 100% uses the automatic size. |
 
 <a id="general-background-transparency"></a>
@@ -48,8 +48,8 @@ The Ctrl+J statistics and image analysis appear directly over the video.
 | <a id="general-background-transparency-background-blue"></a>**Background Blue** | Sets the blue component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. |
 | <a id="general-background-transparency-background-transparency"></a>**Background Transparency** | Sets the alpha/transparency of the rendered background. Zero is opaque and one is fully transparent. |
 | <a id="general-background-transparency-corner-rounding"></a>**Corner Rounding** | Rounds the corners of the rendered image. Increasing the value removes a larger curved area at each corner and exposes the background or transparent region there. |
-| <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | Allows uncovered parts of the output texture to be left uncleared instead of being filled predictably. It can avoid some clearing work, but parts not overwritten by the current video may retain old or undefined pixels. |
-| <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | Composites transparent image regions over a checkerboard. It is a visual aid for seeing transparency, similar to the checkerboard in an image editor. |
+| <a id="general-background-transparency-skip-target-clearing"></a>**Skip Target Clearing** | **Off (default)** clears the background around the video. **On** skips clearing, so old pixels can remain around the edges. |
+| <a id="general-background-transparency-blend-against-tiles"></a>**Blend Against Tiles** | **On** shows a checkerboard behind transparent parts of the picture. **Off (default)** uses the normal background. |
 | <a id="general-background-transparency-light-tile-red"></a>**Light Tile Red** | Sets the red channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
 | <a id="general-background-transparency-light-tile-green"></a>**Light Tile Green** | Sets the green channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
 | <a id="general-background-transparency-light-tile-blue"></a>**Light Tile Blue** | Sets the blue channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. |
@@ -66,7 +66,7 @@ Use only modes your display supports over its current connection. Leaving fullsc
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Switch Display Mode in Fullscreen** | Chooses a suitable display mode from Allowed Modes for fullscreen playback. The original mode is restored when playback stops or fullscreen ends. |
+| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Switch Display Mode in Fullscreen** | **On** uses a suitable mode from Allowed Modes in fullscreen and restores the previous mode afterwards. **Off** keeps the current display mode. |
 | <a id="general-display-mode-allowed-modes"></a>**Allowed Modes** | Lists the display modes that automatic fullscreen switching may select. Examples are 2160p23, 2160p24, 2160p50 and 2160p60; use the resolution appropriate for your display. |
 | <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause After Switching (seconds)** | Allows the display time to resynchronise after a fullscreen mode change before playback continues. |
 
@@ -76,7 +76,7 @@ Use only modes your display supports over its current connection. Leaving fullsc
 
 | Setting | What it does |
 | --- | --- |
-| <a id="general-diagnostics-diagnostic-log"></a>**Diagnostic Log** | Arms diagnostic logging for the next player start. Restart the player, reproduce the issue, then use Save Report. |
+| <a id="general-diagnostics-diagnostic-log"></a>**Diagnostic Log** | **On** logs the next player start for troubleshooting, then resets to Off. **Off** leaves the next player start unlogged. |
 | <a id="general-diagnostics-save-report"></a>**Save Report** | Saves a diagnostic text report on the desktop. It combines renderer settings, system/player information and the available session log. |
 
 <a id="general-themes"></a>
@@ -86,7 +86,7 @@ Use only modes your display supports over its current connection. Leaving fullsc
 - **Theme** Choose Indigo, Graphite, Midnight, Ocean or Light.
 - **Accent Color** Choose a color or use the Windows system accent.
 - **Language** Auto follows Windows. Available languages depend on the build.
-- **Remember Last Page** Reopens the last page, tab and scroll position.
+- **Remember Last Page** With **On**, the menu reopens at the last page, tab and scroll position. With **Off**, it opens the start view.
 
 ---
 

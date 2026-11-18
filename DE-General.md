@@ -34,7 +34,7 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Wellenform, Histogramm, RGB-Parade, Falschfarben und Grauverlauf, vor oder nach der Farbumrechnung, ohne Untertitel. |
+| <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Bei **Ein** zeigt die Bildanalyse Messbilder wie Wellenform, Histogramm oder Falschfarben über dem Video. **Aus** blendet diese Anzeige aus. |
 | <a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Textgröße der Statistik (%)** | Größe der Ctrl+J-Statistik. 100 ist die automatische Größe. |
 
 <a id="general-background-transparency"></a>
@@ -48,8 +48,8 @@ Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
 | <a id="general-background-transparency-background-blue"></a>**Hintergrund: Blau** | Blauanteil für unbedeckte Ränder und transparente Pixel. |
 | <a id="general-background-transparency-background-transparency"></a>**Hintergrundtransparenz** | 0 ist undurchsichtig, 1 ist transparent. Ändert den gerenderten Alphawert, nicht die Transparenz des Desktops oder Fensters in Windows. |
 | <a id="general-background-transparency-corner-rounding"></a>**Eckenrundung** | Relative Rundung der Videoecken. 0 behält rechteckige Ecken bei, 1 wendet die maximale Rundung an. |
-| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | Lässt das Löschen der Ränder um das Bild aus. Dort können alte Pixel stehen bleiben. |
-| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | Stellt transparente Bildbereiche vor einem Schachbrettmuster dar. Die Musterfarben verändern keine undurchsichtigen Videobereiche. |
+| <a id="general-background-transparency-skip-target-clearing"></a>**Löschen der Ausgabefläche überspringen** | Bei **Aus (Standard)** wird der Hintergrund um das Video neu gezeichnet. Bei **Ein** können alte Bildreste in den Rändern stehen bleiben. |
+| <a id="general-background-transparency-blend-against-tiles"></a>**Schachbretthintergrund verwenden** | Bei **Ein** siehst du in transparenten Bildbereichen ein Schachbrett. Bei **Aus (Standard)** erscheint dort der normale Hintergrund. |
 | <a id="general-background-transparency-light-tile-red"></a>**Helle Felder: Rot** | Rotanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
 | <a id="general-background-transparency-light-tile-green"></a>**Helle Felder: Grün** | Grünanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
 | <a id="general-background-transparency-light-tile-blue"></a>**Helle Felder: Blau** | Blauanteil der hellen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
@@ -66,7 +66,7 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | Nimmt den Modus aus der Liste, dessen Bildwiederholrate das kleinste ganze Vielfache der Bildrate ist. Nur für dieses Display. |
+| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | Bei **Ein** wählt FrankyRenderer im Vollbild einen passenden Modus aus „Zulässige Modi“ und stellt ihn danach zurück. Bei **Aus** bleibt der aktuelle Anzeigemodus aktiv. |
 | <a id="general-display-mode-allowed-modes"></a>**Zulässige Modi** | Durch Kommas getrennt, z. B. 2160p23. Nur 23 behält die Auflösung bei. 23, 29 und 59 stehen für 23,976, 29,97 und 59,94 Hz. |
 | <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause nach dem Wechsel (Sekunden)** | Pausiert die Wiedergabe, während sich der Bildschirm nach einem Moduswechsel neu synchronisiert. |
 
@@ -76,7 +76,7 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="general-diagnostics-diagnostic-log"></a>**Diagnoseprotokoll** | Zeichnet den nächsten Start des Players für einen Fehlerbericht auf und schaltet sich danach selbst aus. |
+| <a id="general-diagnostics-diagnostic-log"></a>**Diagnoseprotokoll** | Bei **Ein** wird der nächste Playerstart für die Fehlersuche protokolliert. Danach schaltet sich die Aufzeichnung selbst aus. Bei **Aus** startet der Player ohne diese Aufzeichnung. |
 | <a id="general-diagnostics-save-report"></a>**Bericht speichern** | Speichert einen Bericht für eine Fehlermeldung auf dem Desktop. |
 
 <a id="general-themes"></a>
@@ -86,7 +86,7 @@ Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstütz
 - **Thema** Indigo, Graphite, Midnight, Ocean oder Light.
 - **Akzentfarbe** Wähle eine Farbe oder übernimm mit Windows den Systemakzent.
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
-- **Letzte Seite merken** Standardmäßig aus. Merkt sich die Seite, Registerkarte und Scrollposition des Einstellungsfensters.
+- **Letzte Seite merken** Bei **Ein** kehrt das Menü zur letzten Seite, Registerkarte und Scrollposition zurück. Bei **Aus** öffnet es die Startansicht.
 
 ---
 

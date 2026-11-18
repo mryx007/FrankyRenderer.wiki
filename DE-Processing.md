@@ -19,7 +19,7 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-debanding-debanding"></a>**Debanding** | Verringert sichtbare Abstufungen in weichen Farbverläufen. Zu starke Einstellungen können feine Details entfernen. |
+| <a id="processing-debanding-debanding"></a>**Debanding** | Bei **Ein** glättet Debanding sichtbare Stufen in Verläufen, etwa im Himmel. Zu hohe Stärke kann Texturen verwischen. **Aus** überspringt diese Glättung. |
 | <a id="processing-debanding-iterations"></a>**Durchläufe** | Mehr Durchläufe entfernen stärkere Farbabstufungen, können aber Details verlieren lassen. |
 | <a id="processing-debanding-threshold"></a>**Schwellenwert** | Höher glättet auch deutlichere Stufen. Zu hoch kann gewollte Farbgrenzen oder feine Texturen verwischen. |
 | <a id="processing-debanding-radius"></a>**Radius** | Höher bezieht weiter entfernte Bildpunkte ein. Das hilft bei breiten Stufen, kann aber feine Strukturen glätten. |
@@ -31,7 +31,7 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | Adaptives Nachschärfen mit integrierter Unterdrückung von Artefakten durch Ringing anwenden. |
+| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Kanten und Details verstärken** | Bei **Ein** werden Konturen und Details deutlicher. Zu hohe Stärke kann Rauschen und Säume betonen. **Aus** überspringt diesen Schärfungsschritt. |
 | <a id="processing-adaptive-sharpen-strength"></a>**Stärke** | Stärke des adaptiven Nachschärfens. 0 deaktiviert den Schärfungseffekt. |
 
 <a id="processing-deinterlacing"></a>
@@ -49,8 +49,8 @@ Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-ditheri
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="processing-dithering-algorithm"></a>**Algorithmus** | Blaues Rauschen kaschiert Farbstufen mit einem feinen Muster. Geordnetes Dithering kann ein regelmäßiges Raster zeigen. Fehlerdiffusion braucht mehr GPU-Zeit und kann bei hoher Auflösung auf blaues Rauschen zurückfallen. |
-| <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | Verändert das Dithermuster mit der Zeit, statt ein festes Muster beizubehalten. |
+| <a id="processing-dithering-algorithm"></a>**Algorithmus** | Blaues Rauschen kaschiert Farbstufen mit einem feinen Muster. Geordnetes Dithering kann ein Raster zeigen. Fehlerdiffusion braucht mehr GPU-Zeit und kann bei großen Bildern auf blaues Rauschen zurückfallen. **Aus** überspringt Dithering. |
+| <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | Bei **Ein** wechselt das Muster je Bild. Das kaschiert ein festes Raster, kann aber flimmern. Bei **Aus** bleibt das Muster fest. Verfügbar bei blauem Rauschen, geordnetem und zufälligem Dithering. |
 
 ---
 

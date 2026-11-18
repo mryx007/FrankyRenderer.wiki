@@ -42,7 +42,7 @@ Entscheidend ist die Größe des **Videobilds**. Ein kleines Fenster auf einem 4
 | Mehr Schärfe beim Vergrößern | **ewa_lanczossharp** gegen **lanczos** | Werden Details klarer oder treten nur Rauschen und Säume stärker hervor? |
 | Wenig GPU-Leistung | **bilinear** oder **bicubic** | Läuft es flüssiger? Ist das Bild noch scharf genug? |
 | Körniges oder stark komprimiertes Video | **bicubic** gegen **lanczos** | Treten Körnung, Blockkanten oder Säume weniger hervor? |
-| 4K auf 1080p verkleinern | **mitchell** gegen **lanczos** | Flimmern Ziegel, Gitter oder gestreifte Kleidung in Bewegung? |
+| 4K auf 1080p verkleinern | **mitchell** gegen **lanczos** | Flimmern Ziegel oder Gitter in Bewegung? Lass „Kantenglättung beim Herunterskalieren überspringen“ auf **Aus**. |
 | Pixelgrafik oder alte Spielaufnahmen | **nearest** oder **oversample** | Sollen Pixelkanten hart bleiben oder etwas weicher werden? |
 | Farbkanten bei 4:2:0 | **auto**, dann **ewa_lanczos** | Sieht rote oder blaue Schrift sauberer aus? **bilinear** braucht weniger GPU-Leistung. |
 
@@ -214,9 +214,9 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-filters-plane-downscaler-chroma-alpha"></a>**Verkleinerung der Ebenen (Chroma / Alpha)** | Filtert die Ebenen für Chroma oder Alpha beim Verringern ihrer Auflösung. |
 | <a id="scaling-filters-frame-mixer"></a>**Bildmischer** | Bestimmt bei Smooth Motion, wie benachbarte Videobilder gemischt werden. Mehr Mischung kann Bewegungen gleichmäßiger machen und zugleich sichtbare Doppelkonturen erzeugen. |
 | <a id="scaling-filters-global-anti-ringing"></a>**Globale Unterdrückung von Ringing** | Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher wirken lassen. |
-| <a id="scaling-filters-enable-smooth-motion"></a>**Smooth Motion aktivieren** | Mischt Videobilder, um Ruckeln bei unterschiedlichen Video- und Bildschirmbildraten zu verringern. |
+| <a id="scaling-filters-enable-smooth-motion"></a>**Smooth Motion aktivieren** | Bei **Ein** mischt der Renderer benachbarte Bilder. Das kann Ruckeln bei unpassender Bildrate verringern, aber Doppelkonturen erzeugen. Bei **Aus** bleiben die Bilder ungemischt. |
 | <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Kantenglättung beim Herunterskalieren überspringen** | Bei **Aus (Standard)** bleibt die Kantenglättung beim Verkleinern aktiv. Bei **Ein** wird sie übersprungen, um GPU-Zeit zu sparen. Feine Linien und Muster können dann flimmern oder Treppenkanten zeigen. |
-| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Zwischenspeicher des Bildmischers beibehalten** | Verwendet gemischte Bilder nach Größen- oder Einstellungsänderungen weiter. Glattere Übergänge, kurz aber ältere Qualität. |
+| <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Zwischenspeicher des Bildmischers beibehalten** | Bei **Aus (Standard)** berechnet der Bildmischer nach Änderungen die Bilder neu. Bei **Ein** nutzt er alte Bilder kurz weiter. Größenwechsel wirken flüssiger, können aber kurz unschärfer sein. |
 | <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Bilder, die vorab an das Display gehen. Mehr fängt Renderspitzen ab, erhöht aber die Latenz. Automatisch erhöht nur nach verspäteten Bildern. |
 | <a id="scaling-filters-oversample-threshold"></a>**Schwellenwert für Oversampling** | Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer. |
 
@@ -226,7 +226,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | Fordert NVIDIA-Hochskalierung an, wenn das Videobild vergrößert wird. Vergleiche Schrift und feine Texturen mit dem normalen Skalierungsfilter. Super Resolution muss in der NVIDIA App aktiv sein. |
+| <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>**RTX Video Super Resolution** | Bei **Ein** fordert FrankyRenderer beim Vergrößern KI-Skalierung vom NVIDIA-Treiber an. Super Resolution muss auch in der NVIDIA-App aktiv sein. Bei **Aus** greift der normale Skalierungsfilter. |
 
 <a id="scaling-custom-image-upscaler"></a>
 
@@ -234,7 +234,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Benutzerdefinierte Filtereinstellungen auf Grundlage des Ausgangsfilters verwenden. |
+| <a id="scaling-custom-image-upscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-image-upscaler-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
 | <a id="scaling-custom-image-upscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
 | <a id="scaling-custom-image-upscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
@@ -247,7 +247,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-image-upscaler-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter filterspezifischer Parameter. Nur verfügbar, wenn der ausgewählte Filterkern ihn unterstützt. |
 | <a id="scaling-custom-image-upscaler-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-image-upscaler-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
-| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+| <a id="scaling-custom-image-upscaler-polar-ewa"></a>**Polar (EWA)** | Bei **Ein** werden benachbarte Pixel in zwei Richtungen gemeinsam gewichtet (EWA). Bei **Aus** filtert der Renderer waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
 
 <a id="scaling-custom-image-downscaler"></a>
 
@@ -255,7 +255,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Benutzerdefinierte Filtereinstellungen auf Grundlage des Ausgangsfilters verwenden. |
+| <a id="scaling-custom-image-downscaler-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-image-downscaler-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
 | <a id="scaling-custom-image-downscaler-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
 | <a id="scaling-custom-image-downscaler-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
@@ -268,7 +268,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-image-downscaler-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter filterspezifischer Parameter. Nur verfügbar, wenn der ausgewählte Filterkern ihn unterstützt. |
 | <a id="scaling-custom-image-downscaler-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-image-downscaler-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
-| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+| <a id="scaling-custom-image-downscaler-polar-ewa"></a>**Polar (EWA)** | Bei **Ein** werden benachbarte Pixel in zwei Richtungen gemeinsam gewichtet (EWA). Bei **Aus** filtert der Renderer waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha"></a>
 
@@ -276,7 +276,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Benutzerdefinierte Filtereinstellungen auf Grundlage des Ausgangsfilters verwenden. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
@@ -289,7 +289,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter filterspezifischer Parameter. Nur verfügbar, wenn der ausgewählte Filterkern ihn unterstützt. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
-| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+| <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Bei **Ein** werden benachbarte Pixel in zwei Richtungen gemeinsam gewichtet (EWA). Bei **Aus** filtert der Renderer waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha"></a>
 
@@ -297,7 +297,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Benutzerdefinierte Filtereinstellungen auf Grundlage des Ausgangsfilters verwenden. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
@@ -310,7 +310,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter filterspezifischer Parameter. Nur verfügbar, wenn der ausgewählte Filterkern ihn unterstützt. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
-| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+| <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>**Polar (EWA)** | Bei **Ein** werden benachbarte Pixel in zwei Richtungen gemeinsam gewichtet (EWA). Bei **Aus** filtert der Renderer waagerecht und senkrecht getrennt. **Ausgangsfilter übernehmen** folgt der Vorlage. |
 
 <a id="scaling-custom-frame-mixer"></a>
 
@@ -318,7 +318,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Benutzerdefinierte Filtereinstellungen auf Grundlage des Ausgangsfilters verwenden. |
+| <a id="scaling-custom-frame-mixer-enable-custom-settings"></a>**Benutzerdefinierte Einstellungen aktivieren** | Bei **Ein** kannst du den gewählten Ausgangsfilter anpassen. Bei **Aus** kommt der Ausgangsfilter wieder direkt zum Einsatz. |
 | <a id="scaling-custom-frame-mixer-starting-filter"></a>**Ausgangsfilter** | Basisvorlage für diesen benutzerdefinierten Filter. Ihre Werte werden übernommen, bis ein Parameter geändert wird. |
 | <a id="scaling-custom-frame-mixer-kernel"></a>**Filterkern** | Rekonstruktionsfunktion. Automatisch übernimmt den Filterkern des Ausgangsfilters. |
 | <a id="scaling-custom-frame-mixer-window"></a>**Fensterfunktion** | Auf den Filterkern angewendete Fensterfunktion. Automatisch übernimmt sie; Keine entfernt sie. |
@@ -331,7 +331,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-frame-mixer-kernel-parameter-2"></a>**Filterkernparameter 2** | Zweiter filterspezifischer Parameter. Nur verfügbar, wenn der ausgewählte Filterkern ihn unterstützt. |
 | <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
-| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+| <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Beim Bildmischer ist diese Auswahl ausgegraut. Er bleibt eindimensional und mischt Bilder über die Zeit. |
 
 ---
 

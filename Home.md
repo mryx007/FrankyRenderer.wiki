@@ -25,7 +25,7 @@ This guide was reviewed against the current development menu on **18 November 20
 ## Recent changes
 
 - [Vertical Image Position](Black-Bars-and-Zoom#black-bars-zoom-detection-zoom-vertical-image-position) aligns the active picture and keeps detected burned-in subtitles visible in cropped bars with subtitle protection enabled.
-- [Use Dolby Vision](HDR-and-Color-Mapping#hdr-color-mapping-hdr-output-use-dolby-vision) lets compatible Profile 7/8 sources use their base layer.
+- [Use Dolby Vision](HDR-and-Color-Mapping#hdr-color-mapping-hdr-output-use-dolby-vision) uses the HDR10 or HLG base layer of Profiles 7 and 8 when set to **Off**.
 - [LUT from Video Folder](Color-Management#color-management-3d-lut-lut-from-video-folder) selects a .cube file alongside the video.
 - [Appearance and statistics](General#general-themes), [shader order and SSimDownscaler_AR](Shaders#shaders-chain-controls-automatic-order), [settings backups](Profiles#settings-backup-and-restore) and [Ctrl+J timing](Troubleshooting#rendering-time-and-drops) have updated instructions.
 

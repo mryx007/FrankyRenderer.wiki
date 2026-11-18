@@ -40,9 +40,9 @@ Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-K
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Überführt die Quellfarben in den unterstützten Farbumfang des Ausgabebildschirms. |
 | <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Schaltet Windows-HDR für die Wiedergabe ein oder aus und stellt es danach wieder her. |
-| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | KI-Umwandlung von SDR in HDR durch den NVIDIA-Treiber. Braucht Windows-HDR, eine RTX-GPU und aktiviertes RTX Video HDR in der NVIDIA App. |
-| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Aus spielt Dolby Vision Profil 7 und 8 als HDR10 oder HLG ab. Profil 5 nutzt immer Dolby Vision. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Bei **Nicht ändern** bleibt Windows HDR wie eingestellt. Die Einschaltmodi können es bei HDR-Wiedergabe aktivieren. Die Ein-/Ausschaltmodi können es bei SDR auch abschalten. Vollbildvarianten schalten HDR erst im Vollbild ein. Nach der Wiedergabe wird der ursprüngliche Zustand wiederhergestellt. |
+| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Bei **Ein** fordert der Renderer SDR-zu-HDR-Umwandlung vom NVIDIA-Treiber an. Dafür müssen Windows HDR und RTX Video HDR in der NVIDIA-App aktiv sein. Bei **Aus** entfällt diese Umwandlung durch den Treiber. |
+| <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Bei **Ein** verarbeitet FrankyRenderer Dolby Vision. Bei **Aus** spielen Profile 7 und 8 ihre kompatible HDR10- oder HLG-Basisschicht ab. Profil 5 nutzt bei beiden Stellungen Dolby Vision. |
 
 <a id="choosing-a-tone-mapping-function"></a>
 
@@ -76,9 +76,9 @@ Die Glättung und Szenenschwellen bestimmen, wie schnell die geschätzte Spitzen
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Hebt Werte außerhalb des Zielbereichs hervor, um die Umrechnungseinstellungen zu beurteilen. |
-| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Misst die Szenenhelligkeit, um das Tone Mapping für HDR an das Video anzupassen. |
-| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | Verwendet eine verzögerte Helligkeitsmessung, um den Synchronisierungsaufwand zu verringern. |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Bei **Ein** markiert eine Diagnoseanzeige auffällige Pixel außerhalb des verarbeiteten Helligkeits- oder Farbbereichs. Bei **Aus** siehst du das normale Bild. |
+| <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Bei **Ein** kann der Renderer die Szenenhelligkeit für das Tone Mapping messen. Bei **Aus** entfällt die Messung. Dann richtet sich das Mapping nach den verfügbaren Metadaten. |
+| <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | Bei **Ein** darf die Messung ein Bild später einfließen. Das kann GPU-Wartezeit sparen, aber nach einem harten Schnitt kurz die alte Helligkeit verwenden. Bei **Aus** gilt die Messung für das aktuelle Bild. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Glättungszeitraum** | Glättet die Messwerte der Spitzenhelligkeit über die Zeit. Höhere Werte verlangsamen die Anpassung. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Untere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Messung schneller reagiert. Niedriger reagiert schon auf kleinere Änderungen. Höher glättet mehr. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Obere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Glättung ganz aussetzt. Niedriger übernimmt die neue Helligkeit schon bei kleineren Szenensprüngen sofort. |
@@ -142,7 +142,7 @@ Der Knickpunkt legt fest, um welche Helligkeit die Kurve ihren Verlauf ändert. 
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-intensity-size"></a>**LUT für den Farbumfang: Auflösung der Intensitätsachse** | Interne Auflösung der LUT für den Farbumfang entlang der Intensitätsachse. 0 verwendet die Vorgabe der Bibliothek. |
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-chroma-size"></a>**LUT für den Farbumfang: Auflösung der Chromaachse** | Interne Auflösung der LUT für den Farbumfang entlang der Chromaachse. 0 verwendet die Vorgabe der Bibliothek. |
 | <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-hue-size"></a>**LUT für den Farbumfang: Auflösung der Farbtonachse** | Interne Auflösung der LUT für den Farbumfang entlang der Farbtonachse. 0 verwendet die Vorgabe der Bibliothek. |
-| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Trikubische Interpolation des Farbumfangs** | Verwendet trikubische Interpolation für die interne LUT für den Farbumfang. Benötigt zusätzliche GPU-Rechenleistung. |
+| <a id="hdr-color-mapping-mapping-lut-quality-tricubic-gamut-interpolation"></a>**Trikubische Interpolation des Farbumfangs** | Bei **Ein** werden Farbwerte zwischen den Einträgen der LUT aufwendiger berechnet. Das kann Farbübergänge glatter machen, kostet aber GPU-Zeit. **Aus** verwendet die einfachere Berechnung. |
 | <a id="hdr-color-mapping-mapping-lut-quality-tone-mapping-lut-size"></a>**Größe der LUT für Tone Mapping** | Interne Auflösung der LUT für die Tonwertkurve. 0 verwendet die Vorgabe der Bibliothek. |
 
 <a id="hdr-color-mapping-mapping-visualization"></a>
@@ -153,8 +153,8 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**LUT für Tone Mapping erzwingen** | Verwendet auch für direkt berechenbare Tonwertkurven eine Nachschlagetabelle. |
-| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**LUT für die Farbumrechnung visualisieren** | Legt eine Diagnosevisualisierung über das Video. |
+| <a id="hdr-color-mapping-mapping-visualization-force-tone-mapping-lut"></a>**LUT für Tone Mapping erzwingen** | Bei **Ein** rechnet auch eine einfache Helligkeitskurve über eine Wertetabelle (LUT). Bei **Aus** dürfen einfache Kurven direkt berechnet werden. Die Option dient dem Vergleich der Rechenwege. |
+| <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>**LUT für die Farbumrechnung visualisieren** | Bei **Ein** liegt eine Grafik zur Helligkeits- und Farbzuordnung über dem Video. Bei **Aus** bleibt das Video frei von dieser Anzeige. |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-left"></a>**Visualisierung: Links** | Linker Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>**Visualisierung: Oben** | Oberer Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
 | <a id="hdr-color-mapping-mapping-visualization-visualization-right"></a>**Visualisierung: Rechts** | Rechter Rand der Visualisierung in normalisierten Ausgabekoordinaten (0 bis 1). |
@@ -168,8 +168,8 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
-| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | Erlaubt die Erweiterung der Helligkeit von SDR auf HDR. Benötigt eine unterstützte Tonwertkurve. |
-| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | Erlaubt die Erweiterung auf einen größeren Bildschirmfarbumfang. |
+| <a id="hdr-color-mapping-expansion-metadata-inverse-tone-mapping"></a>**Inverses Tone Mapping** | Bei **Ein** dürfen geeignete Kurven den Helligkeitsumfang erweitern, wenn der Ausgabebereich größer ist. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
+| <a id="hdr-color-mapping-expansion-metadata-gamut-expansion"></a>**Farbumfangserweiterung** | Bei **Ein** darf eine geeignete Methode die Farben in einen größeren Farbumfang strecken. Bei **Aus** bleibt diese Erweiterung deaktiviert. |
 | <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>**Metadaten für Tone Mapping** | Standard behält die automatische Auswahl der Metadaten für Dolby Vision und HDR10+ bei. Eine manuelle Auswahl überschreibt sie. |
 
 <a id="hdr-color-mapping-shadows"></a>
