@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Processing)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 Debanding, sharpening, deinterlacing and dithering.

@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-General)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 Output precision, analysis and backgrounds.
@@ -11,7 +13,7 @@ Output precision, analysis and backgrounds.
 - [Background & Transparency](#general-background-transparency)
 - [Display Mode](#general-display-mode)
 - [Diagnostics](#general-diagnostics)
-- [Themes](#general-themes)
+- [Appearance](#general-themes)
 
 ---
 
@@ -108,14 +110,13 @@ Enables the renderer’s picture-analysis overlay: a luminance waveform, brightn
 
 <a id="general-image-analysis-statistics-in-video-area"></a>
 
-### Statistics in Video Area
+<a id="general-image-analysis-statistics-text-size"></a>
 
-**Default:** Off. **Type:** On/Off switch.
+### Statistics Text Size (%)
 
-Places the Ctrl+J statistics and analysis overlays at the edge of the active picture instead of using the surrounding black bars.
+**Default** 100%. **Range** 50–200%. The value scales the automatic Ctrl+J text size and is stored per display.
 
-**Example:** Enable this if the counters are hard to see in letterboxing; disable it to keep more of the picture unobstructed.
-
+Statistics and image-analysis overlays now appear on the picture. The former Statistics in Video Area setting has been removed.
 
 <a id="general-background-transparency"></a>
 
@@ -380,12 +381,13 @@ Saves a diagnostic text report on the desktop. It combines renderer settings, sy
 
 <a id="general-themes"></a>
 
-## Themes
+## Appearance
 
-Themes is the General page's appearance tab. It affects the settings window, not video colour processing.
+Open **General > Appearance** to change the settings window's presentation.
 
 - **Theme:** Indigo, Graphite, Midnight, Ocean or Light.
 - **Accent Color:** Violet, Blue, Teal, Green, Orange, Pink or Windows. The Windows choice follows the system accent.
+- **Remember Last Page:** Off by default. Enable it to reopen the settings window at the last page, tab and scroll position.
 - **Language:** Automatic follows Windows; English remains the fallback for untranslated text. Included languages depend on the build's completed catalogues.
 
 **Example:** Select Light and Blue to change the menu's background and selection colour without changing the movie.

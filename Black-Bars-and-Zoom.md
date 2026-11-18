@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Black-Bars-and-Zoom)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 Bar detection, cropping and zoom.
@@ -24,13 +26,21 @@ These controls detect bars encoded inside the video. They do not recover picture
 
 </details>
 
+<a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>
+
+### Vertical Image Position
+
+**Default** Center. **Options** Center, Bottom and Top.
+
+Moves the active picture vertically within the video area while preserving scale. Center retains the player's normal positioning. Bottom and Top align the active picture to the corresponding edge when it fits vertically. Enable Detect Hardcoded Black Bars to identify the active picture in videos with encoded bars. When Protect Burned-in Subtitles is enabled, detected text in a cropped or off-screen bar can be shown at its original screen edge, above or below the picture.
+
 <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>
 
 ### Detect Hardcoded Black Bars
 
 **Default:** Off. **Type:** On/Off switch.
 
-Analyzes decoded image pixels to find bars that are encoded inside the video. These are different from the empty borders a player adds when it fits a movie into a screen. Detection describes the active picture rectangle.
+Analyzes decoded image pixels to find bars that are encoded inside the video. These are different from the empty borders a player adds when it fits a movie into a screen. Detection describes the active picture rectangle. It looks for top and bottom bars and limits the crop to the shallower side when judging the two edges so a dark area on one side does not enlarge the crop.
 
 **Example:** Play a widescreen film whose decoded frame includes black stripes above and below the scene. Enable detection and check whether the active image is identified after the stability delay.
 
@@ -54,7 +64,7 @@ Uses the detected active rectangle instead of keeping encoded black margins as p
 
 **Default:** On. **Type:** On/Off switch.
 
-Temporarily preserves/restores a bar area when visible content is found there. This protects subtitles that are physically part of the decoded picture, rather than separate subtitle overlays.
+Preserves or restores bar content that looks like burned-in subtitles. When the new image position crops or moves a subtitle bar off-screen, the renderer can redraw the detected bar at the relevant top or bottom screen edge. This protects subtitles that are physically part of the decoded picture, rather than separate subtitle overlays.
 
 **Example:** In a film with hardcoded captions in the lower black stripe, enable protection and check a captioned moment before committing to aggressive cropping.
 
@@ -94,7 +104,7 @@ Sets how dark pixels must be to qualify as a detected bar, expressed as a percen
 
 **Default:** 2. **Editable range:** 0–10. **Type:** decimal value.
 
-Sets how long a new bar layout must persist before it is accepted as stable. Longer values reduce zoom changes caused by fades or short dark shots; shorter values react faster to genuine aspect-ratio changes.
+Sets how long a new crop must persist before it is accepted as stable. The detector ignores small changes around half a percent of image height. Its separate checks for a larger picture or possible text also filter out brief changes. Longer values reduce zoom changes caused by fades or short dark shots; shorter values react faster to genuine aspect-ratio changes.
 
 **Example:** Compare 2 seconds with 0.5 on a scene transition. The shorter setting reacts faster but may also follow temporary dark areas.
 

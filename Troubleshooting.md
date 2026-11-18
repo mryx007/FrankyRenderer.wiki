@@ -1,8 +1,10 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Troubleshooting)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
 ## Check the active path with Ctrl+J
 
-Statistics are grouped into Display, Video, Processing and Performance. Check the actual source pixel format, dimensions, HDR metadata, active profile and transfer path before comparing settings.
+Statistics are grouped into Display, Video, Processing and Performance. Check the actual source pixel format, dimensions, HDR metadata, active profile and transfer path before comparing settings. The overlay also identifies the renderer's GPU and shows the source gamma and output gamma where applicable.
 
 - **CPU memory → GPU upload** means the renderer receives CPU pixels and uploads them. **D3D11 texture (GPU direct)** means it receives a GPU texture. The decoder and upstream filters determine this route.
 - **RTX Video** distinguishes HDR/VSR requests, prepared or decoder pictures, NVIDIA-app-off states and failures. **Image: native size** means no enlargement is needed. HDR conversion can still run at native size.
@@ -10,11 +12,11 @@ Statistics are grouped into Display, Video, Processing and Performance. Check th
 
 ## Rendering time and drops
 
-Render is the current CPU/GPU time; Render peak 5s records recent worst timings. CPU and GPU peaks need not come from the same picture and should not be added as if they did. A short spike can be absorbed by the display queue. The current budget follows the active presentation cadence: Smooth Motion can require a picture for every display refresh.
+**Render** shows recent average render time. **Present** and **Queue** describe presentation and pending work. The render budget follows the display refresh interval when Smooth Motion is active or the source is faster than the display.
 
-**Example:** At 120 Hz, one refresh is about 8.33 ms. A 20 ms GPU spike can miss a refresh even when the usual render time is only 1–2 ms. The cause is not established by a percentage alone: inspect CPU peak work and whether the drop/repeat counts actually rise.
+For a 120 fps video on a 60 Hz display without Smooth Motion, the renderer shows one frame per refresh. Ctrl+J reports the displayed rate. Frames omitted to match the display are excluded from the drop count. Watch whether drops continue to rise after resetting the statistics.
 
-Present includes the CPU call into presentation and can block while work is queued; it is not another GPU-render measurement. Queue reports pending work against the configured limit. Repeated counts mean extra refreshes, rather than counting every expected repetition when a low-frame-rate film is shown on a faster display. Counters accumulate until reset; a nonzero total does not prove an issue is still happening now. Yellow and red mark problems; normal values are white. A peak can be reported as absorbed by queue.
+**Clock** shows the audio-clock deviation and the estimated interval between repeats or drops caused by drift. The reading takes time to settle and starts over after a seek, playback restart, clock step or a change to Smooth Motion.
 
 ## RTX VSR works but RTX Video HDR does not
 

@@ -1,0 +1,21 @@
+[English](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · **Deutsch**
+
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+
+## Einstellungen finden und ändern
+
+Die Seitenleiste führt zu **Allgemein, Verarbeitung, Skalierung, Farbe, HDR, Shader, Profile und Tastenkürzel**. Schwarze Balken und Zoom stehen unter **Verarbeitung**. Unter **Farbe** findest du Bildregler und Kalibrierung. Die Regler für Schatten, Mitteltöne und Lichter stehen unter **HDR**.
+
+- **Suche.** Strg+F setzt den Fokus ins Suchfeld. Leere die Suche, um zur normalen Seitenansicht zurückzukehren.
+- **Zahlenfelder.** Tippe einen Wert ein oder benutze Minus und Plus. Enter, Tab oder das Verlassen des Felds übernimmt den Wert. Escape stellt den vorherigen Wert wieder her. Der zulässige Bereich steht neben der Einstellung.
+- **Zurücksetzen.** Der runde Pfeil setzt einen Wert zurück. Die Seitenaktion betrifft die aktuelle Seite. Beim Standardprofil betrifft das vollständige Zurücksetzen die gewählte Anzeige. In einem Inhaltsprofil entfernt es dessen Überschreibungen. Beim Shader betrifft es dessen Parameter.
+- **Qualität.** Probiere Schnell, Standard oder Hohe Qualität. Die PC-Messung berücksichtigt die GPU, aktive Shader, adaptive Schärfung und Smooth Motion. Nach Änderungen zeigt die Auswahl Benutzerdefiniert. Eigene Werte bleiben beim Ausprobieren der Vorgaben abrufbar.
+- **Profile.** Die Auswahl neben Qualität legt fest, welches [Profil](DE-Profiles) du bearbeitest. Das Standardprofil gehört zur ausgewählten Anzeige. Ordnerprofile übernehmen Werte, die sie selbst nicht überschreiben.
+- **Darstellung.** Unter **Allgemein > Darstellung** stellst du Thema, Akzentfarbe und Sprache ein. **Letzte Seite merken** stellt beim Öffnen auch Registerkarte und Scrollposition wieder her.
+- **Live-Vorschau.** Der Player bleibt bedienbar. OK übernimmt die Änderungen. Abbrechen stellt auch bearbeitete Profile wieder her. Beim Öffnen einer anderen Videodatei oder Schließen des Players schließt sich das Menü.
+- **Sicherung.** Import und Export stehen auf der Seite [Profile](DE-Profiles#einstellungen-sichern-und-wiederherstellen). Die INI sichert Anzeigeeinstellungen, Inhaltsprofile und benutzerdefinierte Qualitätseinstellungen.
+- **Ausgegraute Optionen.** Manche Einstellungen hängen von einer anderen Schaltfläche, einem Filter oder dem Verarbeitungsweg ab. Wähle bei eigenen Filtern zuerst die Rolle.
+
+## Begriffe
+
+**Luminanz** bezeichnet Helligkeit und wird bei HDR in Nits angegeben. **Chroma** trägt die Farbinformation. **Farbraum** bezeichnet den darstellbaren Farbumfang. Tone Mapping passt den Helligkeitsumfang an, Gamut Mapping den Farbumfang. **Ringing** zeigt sich als Saum an Kanten. **Banding** sind sichtbare Stufen in Verläufen. Debanding glättet vorhandene Stufen, Dithering kaschiert Rundungsstufen bei der Ausgabe.

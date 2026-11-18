@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Using-the-menu)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
 ## Finding settings in the current menu
@@ -9,22 +11,22 @@ The sidebar has **General, Processing, Scaling, Color, HDR, Shaders, Profiles an
 - **Reset controls:** the circular arrow restores one setting. Reset Page affects the current page. On Default, Reset All restores the selected display's settings; when editing a content profile it removes that profile's overrides so it matches Default again. Reset Shader restores the selected shader's parameters. Check the confirmation before a broad reset.
 - **Quality:** Fast, Default and High Quality are starting points. Measure this PC tests the current display/GPU workload, including active shaders, sharpening and Smooth Motion. Measured identifies a measured selection; changing a setting makes it Custom. Custom retains your own settings while trying presets.
 - **Profile:** the selector beside Quality chooses the settings you edit. Default is the selected display's baseline. Folder-based profiles inherit settings they do not override; see [Profiles](Profiles).
-- **Appearance and language:** General > Themes changes the settings window's theme, accent and language. These preferences do not grade the video.
+- **Appearance and language:** General > Appearance changes the settings window's theme, accent and language. Remember Last Page also restores the last tab and scroll position. These preferences do not grade the video.
 - **Live preview:** the player remains usable while the menu is open. OK accepts renderer changes; Cancel restores the original settings and profile edits. The menu closes when another file is opened or the player closes.
 - **Window size:** the menu can be resized and retains its chosen size. The search and reset controls stay in the top area.
-- **Import / Export:** use an INI backup for renderer/display settings. ICC profiles, LUTs and custom shader files remain external files; keep them with your backup. A legacy single-profile backup applies to the selected display. Folder-based content profiles are explained separately on [Profiles](Profiles).
+- **Import / Export:** a Settings.ini backup includes display settings, content profiles and Custom quality. Import replaces the current settings. Keep external files separately. See [settings backup and restore](Profiles#settings-backup-and-restore).
 - **Unavailable controls** need the relevant switch, filter or processing route. For Custom Filters choose the **Role** first; only that role's settings are shown.
 
 ## Current page map
 
 | Sidebar | Tabs / topics |
 | --- | --- |
-| General | Output, display modes, analysis and diagnostics; Background; Themes |
+| General | Output, display modes, analysis and diagnostics; Background; Appearance |
 | Processing | Image Cleanup; Deinterlacing & Dithering; Black Bars / Zoom |
 | Scaling | Filters; Custom Filters and their Role selector |
 | Color | Picture Controls; Calibration |
 | HDR | Output & Peak Detection; Tone Mapping; Gamut Mapping; Tone Controls |
-| Shaders | Alphabetical list, enabled-chain position and each shader's parameters |
+| Shaders | Alphabetical list, automatic or manual order and each shader's parameters |
 | Profiles | Default/display baselines, folder matching and overrides |
 | Shortcuts | Key assignments for settings and renderer actions |
 

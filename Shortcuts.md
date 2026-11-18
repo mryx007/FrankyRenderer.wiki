@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Shortcuts)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
 ## Assign a key

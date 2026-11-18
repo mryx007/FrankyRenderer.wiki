@@ -1,10 +1,10 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Sources)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
 ## Review scope
 
-Reviewed **9 November 2026** against the current local development source, the menu host and an isolated export of BuildD2DPages with default settings. The exported base model contains **287 controls** after filtering hidden entries; the menu host additionally builds Themes, the custom-role selector, Profiles and Shortcuts. Installed custom shaders and profile/display choices are dynamic. This is not a claim that 287 is the fixed visible-control count of every installation.
-
-The previous 31 October inventory had 292 controls across the old layout. It is historical, not a statement of current completeness. Detailed explanations retained from that guide were reconciled with added/removed controls and current menu grouping. Current source links point to the development branch; they may change after this review. Features absent from an older stable build can require a Nightly build.
+Reviewed **18 November 2026** against the development settings model, menu host and implementation. Installed shaders, displays and profiles affect which controls appear. The [Nightly changelog](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/docs/nightly-changelog.md) tracks changes between builds.
 
 ## Implementation references
 

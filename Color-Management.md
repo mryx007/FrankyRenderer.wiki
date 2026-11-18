@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Color-Management)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 ICC profiles and 3D LUTs.
@@ -113,6 +115,14 @@ Determines where and in which RGB representation a manually typed LUT is applied
 **Keep in mind:** Choosing a different type cannot repair a LUT built for the wrong color spaces. The manual Conversion choice can bypass controls elsewhere because the LUT itself takes responsibility for that conversion.
 
 
+
+<a id="color-management-3d-lut-lut-from-video-folder"></a>
+
+### LUT from Video Folder
+
+**Default** Off. With **Enable 3D LUT** on, FrankyRenderer first checks for a .cube file with the same base name as the video. If there is no match, it uses a .cube file only when exactly one exists in the video folder. Otherwise it uses the configured LUT File.
+
+For Movie.mkv, Movie.cube takes precedence over other LUTs in the same folder. Set **LUT Type** for the intended role of the selected LUT.
 
 <a id="color-management-display"></a>
 

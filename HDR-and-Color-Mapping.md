@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-HDR-and-Color-Mapping)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 HDR output, tone mapping, peak detection and gamut mapping.
@@ -51,16 +53,6 @@ Chooses the HDR output route. Passthrough HDR to Display preserves HDR for the d
 
 <a id="hdr-color-mapping-hdr-output-clipping-protection"></a>
 
-### Clipping Protection
-
-**Default:** Off. **Type:** On/Off switch.
-
-Enables automatic highlight handling in the HDR-to-SDR processing path. The backend uses peak information and an appropriate tone-mapping path rather than simply applying a fixed brightness subtraction to the whole movie. It normally selects Spline for protection, with authored dynamic metadata able to influence the actual mapping path.
-
-**Example:** In HDR-to-SDR mode, compare a bright window or reflective metal with this switch off/on. Look for recovered structure in the brightest area, while checking whether the whole scene’s balance changes.
-
-**Keep in mind:** It is bypassed in pure HDR passthrough. It is not a guarantee that no source detail was already clipped, and it is not an independent screen measurement. The selected Tone Mapping Function may be superseded while protection is active.
-
 <a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>
 
 ### SDR Target Brightness (nits)
@@ -99,7 +91,7 @@ Selects the mathematical curve used when source luminance must be fitted into th
 
 **Example:** Start with Auto or Spline. Compare the same HDR shot with a face in shadow and a bright window, then decide whether preserving highlight texture or midtone contrast matters more for that material.
 
-**Keep in mind:** A curve’s dedicated constants affect only that curve or compatible curve families. HDR passthrough bypasses compression, and Clipping Protection or authored dynamic metadata can determine a different actual curve.
+**Keep in mind:** A curve’s dedicated constants affect only that curve or compatible curve families. HDR passthrough bypasses compression, and authored dynamic metadata can influence curve selection and operation.
 
 <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>
 
@@ -128,17 +120,6 @@ Selects how colors outside the output display’s representable color range are 
 **Keep in mind:** A very saturated result is not automatically a more accurate result. A suitable target color space/profile is needed for meaningful mapping.
 
 <a id="hdr-color-mapping-hdr-output-show-clipping"></a>
-
-### Show Clipping
-
-**Default:** Off. **Type:** On/Off switch.
-
-Enables a diagnostic indication of values that fall outside the target mapping range. It helps investigate which parts of the processed image may need compression or clipping rather than trying to judge everything from a normal-looking picture.
-
-**Example:** Turn it on briefly for a bright HDR-to-SDR scene and compare the marked areas while changing the tone curve. Turn it off before normal viewing.
-
-**Keep in mind:** The overlay is based on renderer values and target assumptions. It is not a sensor reading of what the panel physically clips, and pure passthrough bypasses this mapping diagnostic.
-
 
 <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>
 
@@ -183,6 +164,12 @@ Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR an
 **Keep in mind:** VSR remains available if the HDR request or validation fails. A failure line names the operation and code; white-validation failures can also show attempts and the sampled white value. The renderer checks initialization with complete NV12/P010 pictures and distinct warm-up frame numbers.
 
 
+<a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>
+
+### Use Dolby Vision
+
+**Default** On. Turn it off to play Dolby Vision Profile 7 or 8 using the compatible HDR10 or HLG base layer. Profile 5 continues to use Dolby Vision processing. The selected HDR output mode still determines the output route. Check the Dolby Vision line in Ctrl+J to see the playback path.
+
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
 ## HDR Peak Detection
@@ -204,7 +191,7 @@ Measures brightness statistics from the video so tone mapping can respond to the
 
 **Example:** Compare a dark indoor scene followed by a bright outdoor scene. With peak-aware mapping, the renderer can use different brightness information for those scenes.
 
-**Keep in mind:** Authored Dolby Vision/HDR10+ information can take priority in the renderer. Peak detection is bypassed during pure HDR passthrough, and Clipping Protection can explicitly request the peak-detection stage.
+**Keep in mind:** Authored Dolby Vision/HDR10+ information can take priority in the renderer. Peak detection is bypassed during pure HDR passthrough.
 
 <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>
 
@@ -277,6 +264,19 @@ Smoothly excludes values below a very low PQ-encoded brightness threshold from t
 **Example:** Use a mostly black shot with a dim object. Compare the default 1 with 0 and watch whether the mapping becomes unstable or excessively dark.
 
 **Keep in mind:** The unit is PQ percent, not a direct nit value or the TV’s black-level setting. This affects measurement, not black-bar cropping.
+
+<a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a>
+
+### Show Clipping
+
+**Default:** Off. **Type:** On/Off switch.
+
+Enables a diagnostic indication of values that fall outside the target mapping range. It helps investigate which parts of the processed image may need compression or clipping rather than trying to judge everything from a normal-looking picture.
+
+**Example:** Turn it on briefly for a bright HDR-to-SDR scene and compare the marked areas while changing the tone curve. Turn it off before normal viewing.
+
+**Keep in mind:** The overlay is based on renderer values and target assumptions. It is not a sensor reading of what the panel physically clips, and pure passthrough bypasses this mapping diagnostic.
+
 
 <a id="hdr-color-mapping-tone-mapping-knee"></a>
 
@@ -370,7 +370,7 @@ Adjusts how strongly Spline changes its slope in response to scene characteristi
 
 **Example:** With Spline active, compare 1.5 and 1.2 on two scenes with different average brightness. Inspect whether highlight compression and midtones remain natural.
 
-**Keep in mind:** Only tune this while the actual mapping path uses Spline; Auto/Clipping Protection/dynamic metadata can affect which curve is in use.
+**Keep in mind:** Only tune this while the actual mapping path uses Spline; Automatic selection and dynamic metadata can affect which curve is in use.
 
 <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>
 

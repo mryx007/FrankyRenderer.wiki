@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Scaling)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 Spatial filters, Smooth Motion, RTX VSR and custom filters.
@@ -106,7 +108,7 @@ This is not a “maximum fidelity” preset. For Image Upscaler it leaves basic 
 <details>
 <summary>custom — build your own filter</summary>
 
-Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter. **For example:** only after choosing lanczos for a reason, compare a small radius adjustment. Beginners can leave this mode alone.
+Custom is an editing mode, not an automatically superior algorithm. Start from a known preset and change one supported parameter. **For example:** after choosing lanczos as a starting point, compare a small radius adjustment. Beginners can leave this mode alone.
 
 </details>
 
@@ -521,7 +523,7 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
-**Available options:** **auto**, **none**, **nearest**, **bilinear**, **oversample**, **bicubic**, **gaussian**, **catmull_rom**, **lanczos**, **ewa_lanczos**, **ewa_lanczossharp**, **ewa_lanczos4sharpest**.
+**Available options:** **auto**, **nearest**, **bilinear**, **oversample**, **bicubic**, **gaussian**, **catmull_rom**, **lanczos**, **ewa_lanczos**, **ewa_lanczossharp**, **ewa_lanczos4sharpest**.
 
 **Example:** Choose lanczos as the starting point, then change Radius if supported. Unchanged fields continue to use the preset’s values.
 
@@ -533,9 +535,9 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 **Default:** auto. **Type:** selection.
 
-Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. None removes an explicit kernel choice where the library permits it. The long list contains building blocks, not a list of equally sensible presets.
+Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
-**Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
+**Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
 
 **Reading the function list:** These are mathematical building blocks. A complete preset supplies compatible choices and parameters; selecting an unfamiliar name does not reproduce a known high-quality preset by itself.
 
@@ -595,7 +597,7 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 **Example:** Compare Clamp 0 and 0.5 on white lettering against black. If outlines shrink but fine strokes also soften, you are seeing the intended trade-off.
 
-**Keep in mind:** This is not RGB range clipping and is unrelated to HDR Clipping Protection.
+**Keep in mind:** This setting changes the custom filter's response during reconstruction.
 
 <a id="scaling-custom-image-upscaler-blur"></a>
 
@@ -726,7 +728,7 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
-**Available options:** **auto**, **none**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
+**Available options:** **auto**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
 
 **Example:** Choose lanczos as the starting point, then change Radius if supported. Unchanged fields continue to use the preset’s values.
 
@@ -738,9 +740,9 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 **Default:** auto. **Type:** selection.
 
-Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. None removes an explicit kernel choice where the library permits it. The long list contains building blocks, not a list of equally sensible presets.
+Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
-**Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
+**Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
 
 **Example:** Keep Auto while learning Custom controls. For a controlled experiment, select a cubic family and compare it with a sinc-based starting preset on a line pattern.
 
@@ -782,7 +784,7 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 **Example:** Compare Clamp 0 and 0.5 on white lettering against black. If outlines shrink but fine strokes also soften, you are seeing the intended trade-off.
 
-**Keep in mind:** This is not RGB range clipping and is unrelated to HDR Clipping Protection.
+**Keep in mind:** This setting changes the custom filter's response during reconstruction.
 
 <a id="scaling-custom-image-downscaler-blur"></a>
 
@@ -913,7 +915,7 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
-**Available options:** **auto**, **none**, **nearest**, **bilinear**, **oversample**, **bicubic**, **gaussian**, **catmull_rom**, **lanczos**, **ewa_lanczos**, **ewa_lanczossharp**, **ewa_lanczos4sharpest**.
+**Available options:** **auto**, **nearest**, **bilinear**, **oversample**, **bicubic**, **gaussian**, **catmull_rom**, **lanczos**, **ewa_lanczos**, **ewa_lanczossharp**, **ewa_lanczos4sharpest**.
 
 **Example:** Choose lanczos as the starting point, then change Radius if supported. Unchanged fields continue to use the preset’s values.
 
@@ -925,9 +927,9 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 **Default:** auto. **Type:** selection.
 
-Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. None removes an explicit kernel choice where the library permits it. The long list contains building blocks, not a list of equally sensible presets.
+Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
-**Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
+**Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
 
 **Example:** Keep Auto while learning Custom controls. For a controlled experiment, select a cubic family and compare it with a sinc-based starting preset on a line pattern.
 
@@ -969,7 +971,7 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 **Example:** Compare Clamp 0 and 0.5 on white lettering against black. If outlines shrink but fine strokes also soften, you are seeing the intended trade-off.
 
-**Keep in mind:** This is not RGB range clipping and is unrelated to HDR Clipping Protection.
+**Keep in mind:** This setting changes the custom filter's response during reconstruction.
 
 <a id="scaling-custom-plane-upscaler-chroma-alpha-blur"></a>
 
@@ -1100,7 +1102,7 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
-**Available options:** **auto**, **none**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
+**Available options:** **auto**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
 
 **Example:** Choose lanczos as the starting point, then change Radius if supported. Unchanged fields continue to use the preset’s values.
 
@@ -1112,9 +1114,9 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 **Default:** auto. **Type:** selection.
 
-Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. None removes an explicit kernel choice where the library permits it. The long list contains building blocks, not a list of equally sensible presets.
+Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
-**Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
+**Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
 
 **Example:** Keep Auto while learning Custom controls. For a controlled experiment, select a cubic family and compare it with a sinc-based starting preset on a line pattern.
 
@@ -1156,7 +1158,7 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 **Example:** Compare Clamp 0 and 0.5 on white lettering against black. If outlines shrink but fine strokes also soften, you are seeing the intended trade-off.
 
-**Keep in mind:** This is not RGB range clipping and is unrelated to HDR Clipping Protection.
+**Keep in mind:** This setting changes the custom filter's response during reconstruction.
 
 <a id="scaling-custom-plane-downscaler-chroma-alpha-blur"></a>
 
@@ -1287,7 +1289,7 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 
 Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset.
 
-**Available options:** **auto**, **none**, **oversample**, **hermite**, **linear**, **cubic**, **mitchell_clamp**.
+**Available options:** **auto**, **oversample**, **hermite**, **linear**, **cubic**, **mitchell_clamp**.
 
 **Example:** Choose a known temporal preset first, enable Custom Settings and change one supported parameter.
 
@@ -1299,9 +1301,9 @@ Selects the temporal preset from which the custom Frame Mixer settings start. Pa
 
 **Default:** auto. **Type:** selection.
 
-Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. None removes an explicit kernel choice where the library permits it. The long list contains building blocks, not a list of equally sensible presets.
+Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
-**Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
+**Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
 
 **Example:** Keep Auto while learning Custom controls. For a controlled experiment, select a cubic family and compare it with a sinc-based starting preset on a line pattern.
 
@@ -1343,7 +1345,7 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 **Example:** Compare Clamp 0 and 0.5 on white lettering against black. If outlines shrink but fine strokes also soften, you are seeing the intended trade-off.
 
-**Keep in mind:** This is not RGB range clipping and is unrelated to HDR Clipping Protection.
+**Keep in mind:** This setting changes the custom filter's response during reconstruction.
 
 <a id="scaling-custom-frame-mixer-blur"></a>
 

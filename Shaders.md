@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Shaders)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
 The bundled shader chain and every exposed parameter.
@@ -25,6 +27,7 @@ The bundled shader chain and every exposed parameter.
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
 - [SSimDownscaler](#shaders-ssimdownscaler)
+- [SSimDownscaler_AR](#shaders-ssimdownscaler-ar)
 - [DPID](#shaders-dpid)
 - [RAVU Zoom R3](#shaders-ravu-zoom-r3)
 - [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
@@ -56,6 +59,12 @@ Turns off the whole bundled shader chain while retaining stored parameter overri
 **Example:** After trying several shaders, click All Off and compare the same shot. Built-in Debanding, Adaptive Sharpen and other renderer settings can still be active.
 
 **Keep in mind:** To identify one shader’s effect, re-enable shaders individually rather than restoring a complicated chain all at once.
+
+<a id="shaders-chain-controls-automatic-order"></a>
+
+### Automatic Order
+
+**Default** On. The renderer orders compatible shaders within each stage. Stages still determine when shaders run, such as cleanup, scaling or sharpening. Turn Automatic Order off to choose Chain Position manually where the control is available. Positions count only enabled shaders.
 
 <a id="shaders-amd-cas"></a>
 
@@ -1309,7 +1318,9 @@ Refines an image-reduction result using local structural statistics. It is relev
 
 <a id="shaders-ssimdownscaler-threshold-thr"></a>
 
-### Threshold (THR)
+<a id="shaders-ssimdownscaler-oversharp-thr"></a>
+
+### Oversharp (THR)
 
 **Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
@@ -1342,6 +1353,12 @@ Sets this shader's position among the shaders currently switched on. It is not t
 **Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
 
 **Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
+
+<a id="shaders-ssimdownscaler-ar"></a>
+
+## SSimDownscaler_AR
+
+The anti-ringing variant of SSimDownscaler is supplied in **shaders\Custom**. It limits overshoot near hard edges during reduction. Set its edge protection with [Global Anti-Ringing](Scaling#scaling-filters-global-anti-ringing). Compare both variants on high-contrast outlines at the same reduction ratio. The separate Oversharp (THR) setting controls added sharpening.
 
 <a id="shaders-dpid"></a>
 
@@ -1427,7 +1444,7 @@ Selects this shader's position among the enabled effects. The available position
 
 ## Shader list and custom files
 
-The list is alphabetical. Switch shaders on and off in the list; the parameter panel no longer contains a second Enabled switch. All Off is a comparison baseline. Reset Shader resets the selected shader's parameters, while Chain Position controls enabled-chain order.
+The list is alphabetical. Switch shaders on and off in the list; the parameter panel no longer contains a second Enabled switch. All Off is a comparison baseline. Reset Shader resets the selected shader's parameters, while Chain Position controls enabled-chain order when manual ordering is available. If a shader takes time to compile, playback continues and Ctrl+J can show the shader as preparing.
 
 ## Adding your own shaders
 
@@ -1437,7 +1454,7 @@ The package uses **shaders\PlayKit** for bundled shaders and **shaders\Custom** 
 
 Only files and parameters the renderer can parse are exposed. Adding a file does not guarantee that its hook conditions apply to the current video. Boolean shader parameters are shown as switches. Custom shader inventories depend on your files, so there is no fixed complete list in this guide.
 
-**Example:** Add one shader or one complete pack, reopen the menu, enable one entry and compare it alone. If the first use pauses playback for compilation, allow it to finish before judging playback performance. Multiple upscalers, denoisers and sharpeners can compound both GPU cost and visual changes.
+**Example:** Add one shader or one complete pack, reopen the menu, enable one entry and compare it alone. If Ctrl+J shows the shader is preparing, wait for compilation to finish before comparing the image. Multiple upscalers, denoisers and sharpeners can compound both GPU cost and visual changes.
 
 
 ---

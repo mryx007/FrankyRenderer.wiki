@@ -1,3 +1,5 @@
+**English** · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Profiles)
+
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Troubleshooting](https://github.com/mryx007/FrankyRenderer/wiki/Troubleshooting)
 
 ## Default settings and display selection
@@ -24,4 +26,10 @@ A profile remembers its overrides, folder rules and applicable displays. When De
 
 Cancel restores profile settings, names, folders, display restrictions and profiles added or removed during that menu session. Accept changes with OK. External shader, LUT and ICC files are not embedded into a settings backup.
 
-Profiles are stored as separate content-profile files under **%APPDATA%\FrankyRenderer\Profiles**. Keep them as well as an exported display-settings INI when backing up a setup. Do not assume that copying only FrankyRenderer.ax transfers your settings or folder rules.
+## Settings backup and restore
+
+FrankyRenderer creates **%APPDATA%\FrankyRenderer\Settings.ini** automatically on the first settings change. The file includes display settings, folder profiles and Custom quality settings. On **Profiles**, use **Open Folder** to find it, **Export** to save a copy and **Import** to replace the current settings with a saved copy.
+
+The package also includes **Backup Settings.cmd** and **Import Settings.cmd**. They write or read Settings.ini in the installation folder. Export a backup of the current setup before importing another one. Keep your external ICC profiles, LUTs and custom shaders with the backup.
+
+The compiled shader cache is stored separately under **%LOCALAPPDATA%\FrankyRenderer\Cache**. The uninstaller deletes it when you choose to remove settings.
