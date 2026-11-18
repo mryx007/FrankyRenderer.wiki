@@ -4,11 +4,12 @@ Willkommen im **FrankyRenderer-Einstellungsleitfaden**.
 
 Stand **18. November 2026**. Die Anleitung orientiert sich am Entwicklungsstand. Neuere Optionen sind in den [Nightly-Builds](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) verfügbar.
 
+[Menü bedienen](DE-Using-the-menu) zeigt, wo du Einstellungen findest und zurücksetzt.
+
 ## Einstellungen und Bedienung
 
-| Seite | Thema |
+| Leitfaden | Thema |
 | --- | --- |
-| [Menü bedienen](DE-Using-the-menu) | Einstellungen finden, ändern und zurücksetzen |
 | [Allgemein](DE-General) | Ausgabe, Bildanalyse, Anzeigemodus, Diagnose und Darstellung |
 | [Verarbeitung](DE-Processing) | Bildbereinigung, Deinterlacing und Dithering |
 | [Schwarze Balken und Zoom](DE-Black-Bars-and-Zoom) | Balkenerkennung, Zoom, vertikale Bildposition und eingebrannte Untertitel |
@@ -28,12 +29,12 @@ Stand **18. November 2026**. Die Anleitung orientiert sich am Entwicklungsstand.
 - [LUT aus dem Videoordner](DE-Color-Management#color-management-3d-lut-lut-from-video-folder) wählt passend zum Video eine .cube-Datei.
 - [Darstellung und Statistik](DE-General#general-themes), [automatische Shader-Reihenfolge und SSimDownscaler_AR](DE-Shaders#shaders-chain-controls-automatic-order), [Sicherung der Einstellungen](DE-Profiles#einstellungen-sichern-und-wiederherstellen) und [Strg+J-Anzeigen](DE-Troubleshooting#renderzeit-und-bildaussetzer) sind ebenfalls aktualisiert.
 
+Ändere eine Einstellung nach der anderen. Vergleiche dieselbe Szene und prüfe mit **Strg+J**, welche Verarbeitung läuft.
+
 ## Wiedergabe und Vergleich
 
 Wähle FrankyRenderer in **MPC-BE ab 1.9.3**, **PotPlayer ab 261030 Beta (64 Bit)** mit nativer Unterstützung oder **MPC-HC ab 2.8.5.14** unter **Optionen > Wiedergabe > Ausgabe**.
 
 Beim Wechsel von 1.2.1 oder älter auf einen aktuellen Nightly führe Install.cmd einmal als Administrator aus. Das entfernt das alte Installationsskript und die alte Sicherung der Registrierung.
-
-Ändere eine Einstellung nach der anderen. Vergleiche dieselbe Szene und prüfe mit **Strg+J**, welche Verarbeitung läuft.
 
 [Quellen](DE-Sources) · [Stable-Download](https://github.com/mryx007/FrankyRenderer/releases/latest) · [Nightly-Download](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) · [Fehler melden](https://github.com/mryx007/FrankyRenderer/issues)

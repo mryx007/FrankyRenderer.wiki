@@ -9,6 +9,7 @@ HDR output, tone mapping, peak detection and gamut mapping.
 **On this page**
 
 - [HDR Output](#hdr-color-mapping-hdr-output)
+  - [Which tone mapping function should I choose?](#choosing-a-tone-mapping-function)
 - [HDR Peak Detection](#hdr-color-mapping-hdr-peak-detection)
 - [Tone Mapping Knee](#hdr-color-mapping-tone-mapping-knee)
 - [Tone Mapping Constants](#hdr-color-mapping-tone-mapping-constants)
@@ -24,7 +25,7 @@ HDR output, tone mapping, peak detection and gamut mapping.
 
 ---
 
-There are two HDR output modes: pass HDR to the display or tone map HDR to SDR. Brightness compression, color-gamut conversion and Dolby Vision processing are distinct parts of the pipeline. Advanced curve controls act only when the relevant path/function uses them.
+Pass HDR through, tone map to the display peak, or convert HDR to SDR. The advanced controls apply when the active output path uses them.
 
 <a id="hdr-color-mapping-hdr-output"></a>
 

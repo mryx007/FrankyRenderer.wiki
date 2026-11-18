@@ -1,19 +1,15 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/General) · **Deutsch**
 
-[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Quellen](DE-Sources)
 
-Hier stellst du die Ausgabe, die Bildanalyse, den Hintergrund und den Anzeigemodus ein.
-
-Die Strg+J-Statistik und die Bildanalyse erscheinen auf dem Bild.
-
-Für die automatische Umschaltung im Vollbild legst du die erlaubten Modi pro Anzeige fest. Verwende nur Modi, die der Bildschirm über den aktuellen Anschluss unterstützt. Für einen Fernseher sind beispielsweise 2160p23, 2160p24, 2160p50 und 2160p60 mögliche Einträge. Der ursprüngliche Modus wird nach dem Verlassen des Vollbilds oder dem Anhalten wiederhergestellt.
+Ausgabe, Bildanalyse, Hintergrund, Anzeigemodus und Darstellung des Menüs.
 
 **Auf dieser Seite**
 
 - [Ausgabe](#general-output)
 - [Bildanalyse](#general-image-analysis)
-- [Anzeigemodus](#general-display-mode)
 - [Hintergrund und Transparenz](#general-background-transparency)
+- [Anzeigemodus](#general-display-mode)
 - [Diagnose](#general-diagnostics)
 - [Darstellung](#general-themes)
 
@@ -34,20 +30,12 @@ Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pege
 
 ## Bildanalyse
 
+Die Strg+J-Statistik und die Bildanalyse erscheinen direkt im Video.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="general-image-analysis-image-analysis"></a>**Bildanalyse** | Wellenform, Histogramm, RGB-Parade, Falschfarben und Grauverlauf, vor oder nach der Farbumrechnung, ohne Untertitel. |
 | <a id="general-image-analysis-statistics-text-size"></a><a id="general-image-analysis-statistics-in-video-area"></a>**Textgröße der Statistik (%)** | Größe der Ctrl+J-Statistik. 100 ist die automatische Größe. |
-
-<a id="general-display-mode"></a>
-
-## Anzeigemodus
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | Nimmt den Modus aus der Liste, dessen Bildwiederholrate das kleinste ganze Vielfache der Bildrate ist. Nur für dieses Display. |
-| <a id="general-display-mode-allowed-modes"></a>**Zulässige Modi** | Durch Kommas getrennt, z. B. 2160p23. Nur 23 behält die Auflösung bei. 23, 29 und 59 stehen für 23,976, 29,97 und 59,94 Hz. |
-| <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause nach dem Wechsel (Sekunden)** | Pausiert die Wiedergabe, während sich der Bildschirm nach einem Moduswechsel neu synchronisiert. |
 
 <a id="general-background-transparency"></a>
 
@@ -70,6 +58,18 @@ Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pege
 | <a id="general-background-transparency-dark-tile-blue"></a>**Dunkle Felder: Blau** | Blauanteil der dunklen Schachbrettfelder. Wird mit dem Schachbretthintergrund verwendet. |
 | <a id="general-background-transparency-tile-size-pixels"></a>**Mustergröße (Pixel)** | Höher macht die einzelnen Felder im Schachbrettmuster größer. |
 
+<a id="general-display-mode"></a>
+
+## Anzeigemodus
+
+Verwende nur Modi, die dein Bildschirm über den aktuellen Anschluss unterstützt. Nach dem Vollbild oder Anhalten wird der ursprüngliche Modus wiederhergestellt.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="general-display-mode-switch-display-mode-in-fullscreen"></a>**Anzeigemodus im Vollbild wechseln** | Nimmt den Modus aus der Liste, dessen Bildwiederholrate das kleinste ganze Vielfache der Bildrate ist. Nur für dieses Display. |
+| <a id="general-display-mode-allowed-modes"></a>**Zulässige Modi** | Durch Kommas getrennt, z. B. 2160p23. Nur 23 behält die Auflösung bei. 23, 29 und 59 stehen für 23,976, 29,97 und 59,94 Hz. |
+| <a id="general-display-mode-pause-after-switching-seconds"></a>**Pause nach dem Wechsel (Sekunden)** | Pausiert die Wiedergabe, während sich der Bildschirm nach einem Moduswechsel neu synchronisiert. |
+
 <a id="general-diagnostics"></a>
 
 ## Diagnose
@@ -87,3 +87,7 @@ Prüfe RGB-Ausgabepegel und Eingangsbereich am Display gemeinsam. Bei einem Pege
 - **Akzentfarbe** Wähle eine Farbe oder übernimm mit Windows den Systemakzent.
 - **Sprache** Automatisch folgt der Windows-Anzeigesprache. Die verfügbaren Sprachen hängen vom Build ab.
 - **Letzte Seite merken** Standardmäßig aus. Merkt sich die Seite, Registerkarte und Scrollposition des Einstellungsfensters.
+
+---
+
+[← Startseite](DE-Home) · [Verarbeitung →](DE-Processing)

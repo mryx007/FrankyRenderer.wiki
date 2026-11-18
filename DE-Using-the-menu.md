@@ -13,8 +13,22 @@ Die Seitenleiste führt zu **Allgemein, Verarbeitung, Skalierung, Farbe, HDR, Sh
 - **Profile.** Die Auswahl neben Qualität legt fest, welches [Profil](DE-Profiles) du bearbeitest. Das Standardprofil gehört zur ausgewählten Anzeige. Ordnerprofile übernehmen Werte, die sie selbst nicht überschreiben.
 - **Darstellung.** Unter **Allgemein > Darstellung** stellst du Thema, Akzentfarbe und Sprache ein. **Letzte Seite merken** stellt beim Öffnen auch Registerkarte und Scrollposition wieder her.
 - **Live-Vorschau.** Der Player bleibt bedienbar. OK übernimmt die Änderungen. Abbrechen stellt auch bearbeitete Profile wieder her. Beim Öffnen einer anderen Videodatei oder Schließen des Players schließt sich das Menü.
+- **Fenstergröße.** Du kannst das Menü vergrößern oder verkleinern. FrankyRenderer merkt sich die Größe.
 - **Sicherung.** Import und Export stehen auf der Seite [Profile](DE-Profiles#einstellungen-sichern-und-wiederherstellen). Die INI sichert Anzeigeeinstellungen, Inhaltsprofile und benutzerdefinierte Qualitätseinstellungen.
 - **Ausgegraute Optionen.** Manche Einstellungen hängen von einer anderen Schaltfläche, einem Filter oder dem Verarbeitungsweg ab. Wähle bei eigenen Filtern zuerst die Rolle.
+
+## Menü im Überblick
+
+| Seitenleiste | Register und Themen |
+| --- | --- |
+| Allgemein | Ausgabe, Bildanalyse, Anzeige, Diagnose, Hintergrund und Darstellung |
+| Verarbeitung | Bildbereinigung, Deinterlacing, Dithering sowie schwarze Balken und Zoom |
+| Skalierung | Fertige Filter und eigene Filter nach Rolle |
+| Farbe | Bildregler und Kalibrierung |
+| HDR | Ausgabe, Spitzenerkennung, Tone Mapping, Gamut Mapping und Tonwertregler |
+| Shader | Shaderliste, Reihenfolge und Einstellungen je Shader |
+| Profile | Anzeigen, Ordnerregeln und Überschreibungen |
+| Tastenkürzel | Tasten für Einstellungen und Renderer-Aktionen |
 
 ## Begriffe
 

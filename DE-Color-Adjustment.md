@@ -1,10 +1,8 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/Color-Adjustment) · **Deutsch**
 
-[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Quellen](DE-Sources)
 
 **Menüpfad** Farbe > Bildregler.
-
-Die Regler verändern das wiedergegebene Bild. Prüfe Schwarz- und Weißdetails bei Änderungen an Helligkeit oder Kontrast. Gamma wirkt vor allem auf mittlere Helligkeiten. Für die Anpassung an Eigenschaften der Anzeige siehe [Farbmanagement](DE-Color-Management). Für getrennte HDR-Regler für Schatten, Mitteltöne und Lichter siehe [HDR und Farbzuordnung](DE-HDR-and-Color-Mapping#hdr-color-mapping-tone-controls).
 
 **Auf dieser Seite**
 
@@ -13,6 +11,8 @@ Die Regler verändern das wiedergegebene Bild. Prüfe Schwarz- und Weißdetails 
 <a id="color-adjustment-picture-controls"></a>
 
 ## Bildeinstellungen
+
+Achte bei Helligkeit und Kontrast auf Details in Schwarz und Weiß. Für getrennte HDR-Regler siehe [Tonwertregler](DE-HDR-and-Color-Mapping#hdr-color-mapping-tone-controls). Für das Display selbst siehe [Farbmanagement](DE-Color-Management).
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -23,3 +23,7 @@ Die Regler verändern das wiedergegebene Bild. Prüfe Schwarz- und Weißdetails 
 | <a id="color-adjustment-picture-controls-gamma"></a>**Gamma** | Hellt vor allem mittlere Töne auf oder dunkelt sie ab. Hilft etwa, wenn Gesichter zu dunkel wirken, Schwarz und Weiß aber schon passen. |
 | <a id="color-adjustment-picture-controls-hue-degrees"></a>**Farbton (Grad)** | Verschiebt Farben entlang des Farbkreises. Schon kleine Änderungen können Hauttöne sichtbar verfärben. |
 | <a id="color-adjustment-picture-controls-temperature-k"></a>**Farbtemperatur (K)** | Niedrigere Werte machen helle und neutrale Flächen wärmer. 6500 K lässt den Weißabgleich unverändert. |
+
+---
+
+[← Schwarze Balken / Zoom](DE-Black-Bars-and-Zoom) · [HDR und Farbzuordnung →](DE-HDR-and-Color-Mapping)

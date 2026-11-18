@@ -1,10 +1,8 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/Shaders) · **Deutsch**
 
-[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Quellen](DE-Sources)
 
-Aktiviere Shader in der alphabetischen Liste. Die Verarbeitungsstufe bestimmt, wann ein Shader zum Einsatz kommt. **Automatische Reihenfolge** sortiert geeignete Shader innerhalb der Stufen. Schalte sie aus, um bei verfügbaren Einträgen die **Position in der Kette** selbst festzulegen. Die Position zählt aktive Shader. **Alle aus** eignet sich für den Vergleich. **Shader zurücksetzen** stellt die Parameter des ausgewählten Shaders wieder her.
-
-Solange ein Shader im Hintergrund kompiliert, läuft das Video weiter. Den Zustand siehst du unter Strg+J. Manche Shader greifen nur beim Hoch- oder Herunterskalieren oder bei unterabgetasteten Farben. Vergleiche einzelne Effekte, etwa Rauschfilter und Schärfung, zuerst getrennt.
+Mitgelieferte und eigene Shader sowie ihre Reihenfolge.
 
 **Auf dieser Seite**
 
@@ -25,19 +23,21 @@ Solange ein Shader im Hintergrund kompiliert, läuft das Video weiter. Den Zusta
 - [FSRCNNX 2x](#shaders-fsrcnnx-2x)
 - [AiUpscale Photo 2x](#shaders-aiupscale-photo-2x)
 - [RAVU Zoom AR R2](#shaders-ravu-zoom-ar-r2)
-- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
-- [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
 - [Anime4K CNN 2x M](#shaders-anime4k-cnn-2x-m)
 - [ArtCNN C4F16](#shaders-artcnn-c4f16)
 - [CuNNy 2x12 DS](#shaders-cunny-2x12-ds)
 - [SSimDownscaler](#shaders-ssimdownscaler)
-- [DPID](#shaders-dpid)
 - [SSimDownscaler_AR](#shaders-ssimdownscaler-ar)
-- [Eigene Shader](#shaders-shader-list-and-custom-files)
+- [DPID](#shaders-dpid)
+- [RAVU Zoom R3](#shaders-ravu-zoom-r3)
+- [RAVU Zoom AR R3](#shaders-ravu-zoom-ar-r3)
+- [Shaderliste und eigene Dateien](#shaders-shader-list-and-custom-files)
 
 <a id="shaders-chain-controls"></a>
 
 ## Shaderkette
+
+Die Verarbeitungsstufe legt fest, wann ein Shader greift. Manche wirken nur beim Hoch- oder Herunterskalieren. Vergleiche einzelne Effekte zuerst getrennt.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -53,6 +53,8 @@ Ordnet geeignete Shader innerhalb ihrer Verarbeitungsstufe. Schalte die Option a
 
 ## AMD CAS
 
+<a id="shaders-amd-cas-enabled"></a>
+
 Kontrastadaptive Schärfung. Vergleiche feine Texturen und harte Konturen.
 
 | Einstellung | Was sie bewirkt |
@@ -66,6 +68,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-finedehalo"></a>
 
 ## FineDehalo
+
+<a id="shaders-finedehalo-enabled"></a>
 
 Reduziert Säume an Kanten. Prüfe helle Ränder an dunklen Objekten.
 
@@ -91,6 +95,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## Unterdrückung von Ringing
 
+<a id="shaders-anti-ringing-enabled"></a>
+
 Dämpft Überschwingen an Kanten nach der Skalierung.
 
 | Einstellung | Was sie bewirkt |
@@ -105,6 +111,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-pixelclipper"></a>
 
 ## PixelClipper
+
+<a id="shaders-pixelclipper-enabled"></a>
 
 Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlichter.
 
@@ -124,6 +132,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## KrigBilateral
 
+<a id="shaders-krigbilateral-enabled"></a>
+
 Kantenorientierte Rekonstruktion der Farbauflösung.
 
 <a id="shaders-krigbilateral-chain-position"></a>
@@ -133,6 +143,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-cfl-prediction"></a>
 
 ## CfL Prediction
+
+<a id="shaders-cfl-prediction-enabled"></a>
 
 Nutzt Helligkeitsinformationen, um Farbauflösung an Kanten zu rekonstruieren.
 
@@ -151,6 +163,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## NLMeans
 
+<a id="shaders-nlmeans-enabled"></a>
+
 Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Texturen erhalten bleiben.
 
 | Einstellung | Was sie bewirkt |
@@ -164,6 +178,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-bilateral-denoise"></a>
 
 ## Bilateral Denoise
+
+<a id="shaders-bilateral-denoise-enabled"></a>
 
 Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
 
@@ -181,6 +197,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## Chroma Denoise
 
+<a id="shaders-chroma-denoise-enabled"></a>
+
 Dämpft Farbrauschen. Prüfe besonders feine Farbübergänge.
 
 | Einstellung | Was sie bewirkt |
@@ -194,6 +212,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-hdeband"></a>
 
 ## hdeband
+
+<a id="shaders-hdeband-enabled"></a>
 
 Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
@@ -217,6 +237,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## neo-f3kdb
 
+<a id="shaders-neo-f3kdb-enabled"></a>
+
 Alternative zur Reduktion von Banding mit optionalem Korn.
 
 | Einstellung | Was sie bewirkt |
@@ -239,6 +261,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## Guided Detail Enhance
 
+<a id="shaders-guided-detail-enhance-enabled"></a>
+
 Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
 
 | Einstellung | Was sie bewirkt |
@@ -255,6 +279,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-clarity"></a>
 
 ## Clarity
+
+<a id="shaders-clarity-enabled"></a>
 
 Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
 
@@ -278,6 +304,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## FSRCNNX 2x
 
+<a id="shaders-fsrcnnx-2x-enabled"></a>
+
 Neuronaler Hochskalierer für eine zweifache Vergrößerung.
 
 <a id="shaders-fsrcnnx-2x-chain-position"></a>
@@ -287,6 +315,8 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 <a id="shaders-aiupscale-photo-2x"></a>
 
 ## AiUpscale Photo 2x
+
+<a id="shaders-aiupscale-photo-2x-enabled"></a>
 
 Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
 
@@ -302,9 +332,90 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 ## RAVU Zoom AR R2
 
+<a id="shaders-ravu-zoom-enabled"></a>
+
+<a id="shaders-ravu-zoom"></a>
+
 Hochskalierung mit Kantenbegrenzung. Prüfe feine Konturen und Halos.
 
 <a id="shaders-ravu-zoom-ar-r2-chain-position"></a>
+
+<a id="shaders-ravu-zoom-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-anime4k-cnn-2x-m"></a>
+
+## Anime4K CNN 2x M
+
+<a id="shaders-anime4k-cnn-2x-m-enabled"></a>
+
+Neuronale Hochskalierung für gezeichnete Inhalte.
+
+<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-artcnn-c4f16"></a>
+
+## ArtCNN C4F16
+
+<a id="shaders-artcnn-c4f16-enabled"></a>
+
+Neuronale Hochskalierung. Prüfe Linien, Farbkanten und GPU-Zeit.
+
+<a id="shaders-artcnn-c4f16-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-cunny-2x12-ds"></a>
+
+## CuNNy 2x12 DS
+
+<a id="shaders-cunny-2x12-ds-enabled"></a>
+
+Neuronaler Hochskalierer. Prüfe feine Linien und GPU-Zeit.
+
+<a id="shaders-cunny-2x12-ds-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-ssimdownscaler"></a>
+
+## SSimDownscaler
+
+<a id="shaders-ssimdownscaler-enabled"></a>
+
+Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als Ausgangspunkt. Überschärfung (THR) ergänzt die Schärfung.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
+| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die Stärke der Korrektur in Rot und Blau. 0 zeigt wieder das normal skalierte Bild. |
+
+<a id="shaders-ssimdownscaler-chain-position"></a>
+
+Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
+
+<a id="shaders-ssimdownscaler-ar"></a>
+
+## SSimDownscaler_AR
+
+Die mitgelieferte Variante von SSimDownscaler begrenzt Überschwingen an harten Kanten. Ihre Kantenbegrenzung verwendet [Globale Unterdrückung von Ringing](DE-Scaling#scaling-filters-global-anti-ringing). **Überschärfung (THR)** regelt die zusätzliche Schärfung. Vergleiche beide Varianten bei gleicher Ausgabegröße.
+
+<a id="shaders-dpid"></a>
+
+## DPID
+
+<a id="shaders-dpid-enabled"></a>
+
+Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
+
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
+
+<a id="shaders-dpid-chain-position"></a>
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
@@ -328,75 +439,20 @@ RAVU-Hochskalierung mit Radius 3 und Anti-Ringing.
 
 Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
 
-<a id="shaders-anime4k-cnn-2x-m"></a>
-
-## Anime4K CNN 2x M
-
-Neuronale Hochskalierung für gezeichnete Inhalte.
-
-<a id="shaders-anime4k-cnn-2x-m-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-artcnn-c4f16"></a>
-
-## ArtCNN C4F16
-
-Neuronale Hochskalierung. Prüfe Linien, Farbkanten und GPU-Zeit.
-
-<a id="shaders-artcnn-c4f16-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-cunny-2x12-ds"></a>
-
-## CuNNy 2x12 DS
-
-Neuronaler Hochskalierer. Prüfe feine Linien und GPU-Zeit.
-
-<a id="shaders-cunny-2x12-ds-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-ssimdownscaler"></a>
-
-## SSimDownscaler
-
-Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als Ausgangspunkt. Überschärfung (THR) ergänzt die Schärfung.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
-| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die Stärke der Korrektur in Rot und Blau. 0 zeigt wieder das normal skalierte Bild. |
-
-<a id="shaders-ssimdownscaler-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-dpid"></a>
-
-## DPID
-
-Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
-
-| Einstellung | Was sie bewirkt |
-| --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
-
-<a id="shaders-dpid-chain-position"></a>
-
-Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der aktive Shader innerhalb seiner Stufe angewendet wird.
-
-<a id="shaders-ssimdownscaler-ar"></a>
-
-## SSimDownscaler_AR
-
-Die mitgelieferte Variante von SSimDownscaler begrenzt Überschwingen an harten Kanten. Ihre Kantenbegrenzung verwendet [Globale Unterdrückung von Ringing](DE-Scaling#scaling-filters-global-anti-ringing). **Überschärfung (THR)** regelt die zusätzliche Schärfung. Vergleiche beide Varianten bei gleicher Ausgabegröße.
-
 <a id="shaders-shader-list-and-custom-files"></a>
 
-## Eigene Shader
+## Shaderliste und eigene Dateien
+
+<a id="eigene-shader"></a>
+
+Schalte Shader direkt in der Liste ein und aus. **Alle aus** hilft beim Vergleich. **Shader zurücksetzen** stellt die Werte des ausgewählten Shaders wieder her. Unter **Strg+J** siehst du, ob ein Shader noch vorbereitet wird.
+
+## Eigene Shader hinzufügen
 
 Lege mpv-kompatible **.glsl**- oder **.hook**-Dateien in **shaders\Custom** neben FrankyRenderer.ax ab. Shader-Pakete mit einer **input.conf** können eigene Einträge je Modus bereitstellen. Entpacke dafür das ganze Paket und erhalte den Verzeichnisaufbau. Der Renderer zeigt die erkannten Parameter an. Die Bedingungen des Shader-Hooks müssen zum Video und zur Verarbeitungsstufe passen.
 
 Die mitgelieferten PlayKit-Shader stehen in **shaders\PlayKit**. Wenn du einen davon aus dem Verzeichnis entfernst, verschwindet er aus der Liste. Ein Update kann mitgelieferte Dateien erneut ablegen.
+
+---
+
+[← Farbmanagement](DE-Color-Management) · [Quellen →](DE-Sources)

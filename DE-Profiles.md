@@ -18,6 +18,10 @@ Wähle auf der Seite **Profile** die Anzeige, deren Standardwerte du bearbeiten 
 
 Eine Datei ohne passende Regel verwendet das Standardprofil. Ein Ordnerprofil ohne Ordnerregel wird nicht automatisch angewendet. Für einen Anime-Ordner kannst du beispielsweise einen anderen Hochskalierer oder bestimmte Shader auswählen und die HDR-Ausgabe vom Standardprofil übernehmen.
 
+## Profile bearbeiten und sichern
+
+Prüfe vor Änderungen das Profil neben **Qualität**. Vererbte Werte folgen dem Standardprofil.
+
 **Abbrechen** stellt die Profilnamen, Ordner, Anzeigen und Werte vor der Bearbeitung wieder her. Es stellt auch gelöschte Profile wieder her und verwirft in der Sitzung neu angelegte Profile. **OK** übernimmt die Änderungen.
 
 ## Einstellungen sichern und wiederherstellen

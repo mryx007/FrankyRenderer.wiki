@@ -215,10 +215,10 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-filters-frame-mixer"></a>**Bildmischer** | Bestimmt bei Smooth Motion, wie benachbarte Videobilder gemischt werden. Mehr Mischung kann Bewegungen gleichmäßiger machen und zugleich sichtbare Doppelkonturen erzeugen. |
 | <a id="scaling-filters-global-anti-ringing"></a>**Globale Unterdrückung von Ringing** | Unterdrückt helle und dunkle Säume an kontrastreichen Kanten, etwa um weiße Schrift. Hohe Stärke kann Kanten weicher wirken lassen. |
 | <a id="scaling-filters-enable-smooth-motion"></a>**Smooth Motion aktivieren** | Mischt Videobilder, um Ruckeln bei unterschiedlichen Video- und Bildschirmbildraten zu verringern. |
-| <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Bilder, die vorab an das Display gehen. Mehr fängt Renderspitzen ab, erhöht aber die Latenz. Automatisch erhöht nur nach verspäteten Bildern. |
-| <a id="scaling-filters-oversample-threshold"></a>**Schwellenwert für Oversampling** | Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer. |
 | <a id="scaling-filters-skip-downscale-anti-aliasing"></a>**Kantenglättung beim Herunterskalieren überspringen** | Schnelleres Verkleinern ohne Kantenglättung. Kann Moiré und Treppenkanten erzeugen. |
 | <a id="scaling-filters-preserve-frame-mixer-cache"></a>**Zwischenspeicher des Bildmischers beibehalten** | Verwendet gemischte Bilder nach Größen- oder Einstellungsänderungen weiter. Glattere Übergänge, kurz aber ältere Qualität. |
+| <a id="scaling-filters-present-in-advance"></a>**Bilder im Voraus ausgeben** | Bilder, die vorab an das Display gehen. Mehr fängt Renderspitzen ab, erhöht aber die Latenz. Automatisch erhöht nur nach verspäteten Bildern. |
+| <a id="scaling-filters-oversample-threshold"></a>**Schwellenwert für Oversampling** | Zeigt ein ganzes Bild statt einer Mischung, wenn das andere weniger als diesen Anteil einer Bildwiederholung abdeckt. Weniger Doppelkanten; 0 mischt immer. |
 
 <a id="scaling-rtx-video-super-resolution"></a>
 
@@ -332,3 +332,7 @@ Bei **Benutzerdefiniert** übernimmst du einen Ausgangsfilter und passt ihn an. 
 | <a id="scaling-custom-frame-mixer-window-parameter-1"></a>**Fensterparameter 1** | Erster fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-frame-mixer-window-parameter-2"></a>**Fensterparameter 2** | Zweiter fensterspezifischer Parameter. Nur verfügbar, wenn die ausgewählte Fensterfunktion ihn unterstützt. |
 | <a id="scaling-custom-frame-mixer-polar-ewa"></a>**Polar (EWA)** | Einen zweidimensionalen EWA-Filter verwenden. Bildmischer bleiben immer eindimensional. |
+
+---
+
+[← Verarbeitung](DE-Processing) · [Schwarze Balken / Zoom →](DE-Black-Bars-and-Zoom)

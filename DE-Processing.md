@@ -1,10 +1,8 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/Processing) · **Deutsch**
 
-[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Quellen](DE-Sources)
 
-**Menüpfad** Verarbeitung > Bildbereinigung oder Deinterlacing und Dithering. Für Ausschnitt, Balkenerkennung und Untertitel siehe [Schwarze Balken und Zoom](DE-Black-Bars-and-Zoom).
-
-Bei sichtbaren Stufen im Himmel helfen [Debanding](#processing-debanding) oder [Dithering](#processing-dithering). Kammkanten bei Bewegung in alten TV-Aufnahmen sind ein Fall für [Deinterlacing](#processing-deinterlacing).
+**Menüpfad** Verarbeitung. Für den Bildausschnitt siehe [Schwarze Balken und Zoom](DE-Black-Bars-and-Zoom).
 
 **Auf dieser Seite**
 
@@ -16,6 +14,8 @@ Bei sichtbaren Stufen im Himmel helfen [Debanding](#processing-debanding) oder [
 <a id="processing-debanding"></a>
 
 ## Debanding
+
+Bei sichtbaren Stufen im Himmel hilft Debanding. [Dithering](#processing-dithering) hilft bei Stufen durch die Ausgabe.
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
@@ -51,3 +51,7 @@ Bei sichtbaren Stufen im Himmel helfen [Debanding](#processing-debanding) oder [
 | --- | --- |
 | <a id="processing-dithering-algorithm"></a>**Algorithmus** | Blaues Rauschen kaschiert Farbstufen mit einem feinen Muster. Geordnetes Dithering kann ein regelmäßiges Raster zeigen. Fehlerdiffusion braucht mehr GPU-Zeit und kann bei hoher Auflösung auf blaues Rauschen zurückfallen. |
 | <a id="processing-dithering-change-dither-for-every-frame"></a>**Dithermuster bei jedem Bild ändern** | Verändert das Dithermuster mit der Zeit, statt ein festes Muster beizubehalten. |
+
+---
+
+[← Allgemein](DE-General) · [Skalierung →](DE-Scaling)

@@ -1,25 +1,13 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/HDR-and-Color-Mapping) · **Deutsch**
 
-[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Fehlerbehebung](DE-Troubleshooting)
+[Startseite](DE-Home) · [Menü bedienen](DE-Using-the-menu) · [Quellen](DE-Sources)
 
-Tone Mapping passt den Helligkeitsumfang an. Gamut Mapping behandelt Farben außerhalb des Zielfarbraums. Die HDR-Ausgabe und der Schalter für Windows HDR beeinflussen, welchen Signalweg FrankyRenderer verwendet.
-
-| Ziel | Passender Modus |
-| --- | --- |
-| HDR an ein Display mit eigener HDR-Verarbeitung übergeben | HDR durchreichen |
-| HDR beibehalten und Spitzen für ein Display mit geringer Spitzenhelligkeit abrollen | HDR auf Spitzenhelligkeit der Anzeige abbilden |
-| HDR auf einem SDR-Ausgabepfad ansehen | HDR in SDR umwandeln |
-
-Im Modus für die Spitzenhelligkeit verwendet der Wert **0** den von Windows gemeldeten Wert. Die SDR-Zielhelligkeit gehört zum SDR-Pfad. Mit **RTX Video HDR** kann der NVIDIA-Treiber SDR in HDR umwandeln. Er braucht eine RTX-GPU, aktiviertes Windows HDR und den passenden Schalter in der NVIDIA-App.
-
-**Dolby Vision verwenden** ist standardmäßig aktiv. Aus nutzt für Profil 7 und 8 die kompatible HDR10- oder HLG-Basisschicht. Profil 5 behält die Dolby-Vision-Verarbeitung. Für den tatsächlichen Ausgabepfad sind die Ausgabeeinstellung und die Anzeige maßgeblich. Prüfe die Angaben unter Strg+J.
-
-Beginne mit **Automatisch (Metadaten)**. Der [Vergleich der Tone-Mapping-Funktionen](#choosing-a-tone-mapping-function) zeigt, welche Kurve sich für welchen Bildschirm und welches Material eignet.
+**Menüpfad** HDR. Tone Mapping passt die Helligkeit an. Gamut Mapping passt den Farbumfang an.
 
 **Auf dieser Seite**
 
 - [Ausgabe von HDR](#hdr-color-mapping-hdr-output)
-- [Welche Tone-Mapping-Funktion soll ich wählen?](#choosing-a-tone-mapping-function)
+  - [Welche Tone-Mapping-Funktion soll ich wählen?](#choosing-a-tone-mapping-function)
 - [Erkennung der Spitzenhelligkeit für HDR](#hdr-color-mapping-hdr-peak-detection)
 - [Knickpunkt des Tone Mappings](#hdr-color-mapping-tone-mapping-knee)
 - [Konstanten für Tone Mapping](#hdr-color-mapping-tone-mapping-constants)
@@ -31,20 +19,29 @@ Beginne mit **Automatisch (Metadaten)**. Der [Vergleich der Tone-Mapping-Funktio
 - [Tiefen](#hdr-color-mapping-shadows)
 - [Mitteltöne](#hdr-color-mapping-midtones)
 - [Lichter](#hdr-color-mapping-highlights)
+- [Tonwertregler](#hdr-color-mapping-tone-controls)
 
 <a id="hdr-color-mapping-hdr-output"></a>
 
 ## Ausgabe von HDR
 
+| Ziel | Passender Modus |
+| --- | --- |
+| HDR dem Bildschirm überlassen | HDR durchreichen |
+| HDR-Spitzen an die Helligkeit des Bildschirms anpassen | HDR an die Spitzenhelligkeit des Bildschirms anpassen |
+| HDR auf einem SDR-Bildschirm ansehen | HDR in SDR umrechnen |
+
+Unter **Strg+J** siehst du den aktiven HDR-Pfad und die gewählte Tone-Mapping-Kurve.
+
 | Einstellung | Was sie bewirkt |
 | --- | --- |
 | <a id="hdr-color-mapping-hdr-output-hdr-mode"></a>**Modus für HDR** | HDR an das Display weitergeben; HDR behalten, aber Spitzlichter über der Display-Spitze absenken, für Bildschirme ohne eigenes Tone Mapping; oder in SDR umrechnen. |
-| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Schaltet Windows-HDR für die Wiedergabe ein oder aus und stellt es danach wieder her. |
-| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
-| <a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
+| <a id="hdr-color-mapping-hdr-output-clipping-protection"></a><a id="hdr-color-mapping-hdr-output-sdr-target-brightness-nits"></a>**Zielhelligkeit für SDR (Nits)** | Zielleuchtdichte für die Umrechnung von HDR in SDR und das Referenzweiß für SDR bei der Ausgabe von HDR. |
 | <a id="hdr-color-mapping-hdr-output-tone-mapping-function"></a>**Funktion für Tone Mapping** | Legt fest, wie der Renderer helle Bildteile in den verfügbaren Helligkeitsbereich einpasst. Die [Auswahlhilfe](#choosing-a-tone-mapping-function) erklärt, wann welche Kurve sinnvoll ist. |
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Überführt die Quellfarben in den unterstützten Farbumfang des Ausgabebildschirms. |
-| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | KI-Umwandlung von SDR in HDR durch den NVIDIA-Treiber. Braucht Windows-HDR, eine RTX-GPU und RTX Video HDR in der NVIDIA App. |
+| <a id="hdr-color-mapping-hdr-output-hdr-target-peak-0-auto"></a>**Zielspitzenhelligkeit für HDR (0 = automatisch)** | Gibt dem Renderer die Helligkeit vor, bis zu der er HDR-Spitzlichter abbildet. 0 übernimmt die Angabe von Windows. Der Regler ändert die Helligkeit des Panels nicht. |
+| <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>**Windows-HDR umschalten** | Schaltet Windows-HDR für die Wiedergabe ein oder aus und stellt es danach wieder her. |
+| <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | KI-Umwandlung von SDR in HDR durch den NVIDIA-Treiber. Braucht Windows-HDR, eine RTX-GPU und aktiviertes RTX Video HDR in der NVIDIA App. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Aus spielt Dolby Vision Profil 7 und 8 als HDR10 oder HLG ab. Profil 5 nutzt immer Dolby Vision. |
 
 <a id="choosing-a-tone-mapping-function"></a>
@@ -79,9 +76,9 @@ Die Glättung und Szenenschwellen bestimmen, wie schnell die geschätzte Spitzen
 
 | Einstellung | Was sie bewirkt |
 | --- | --- |
+| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Hebt Werte außerhalb des Zielbereichs hervor, um die Umrechnungseinstellungen zu beurteilen. |
 | <a id="hdr-color-mapping-hdr-peak-detection-enable-peak-detection"></a>**Spitzenhelligkeitserkennung aktivieren** | Misst die Szenenhelligkeit, um das Tone Mapping für HDR an das Video anzupassen. |
 | <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>**Verzögerte Spitzenhelligkeitserkennung zulassen** | Verwendet eine verzögerte Helligkeitsmessung, um den Synchronisierungsaufwand zu verringern. |
-| <a id="hdr-color-mapping-hdr-peak-detection-show-clipping"></a><a id="hdr-color-mapping-hdr-output-show-clipping"></a>**Übersteuerung anzeigen** | Hebt Werte außerhalb des Zielbereichs hervor, um die Umrechnungseinstellungen zu beurteilen. |
 | <a id="hdr-color-mapping-hdr-peak-detection-smoothing-period"></a>**Glättungszeitraum** | Glättet die Messwerte der Spitzenhelligkeit über die Zeit. Höhere Werte verlangsamen die Anpassung. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>**Untere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Messung schneller reagiert. Niedriger reagiert schon auf kleinere Änderungen. Höher glättet mehr. |
 | <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-high"></a>**Obere Szenenwechselschwelle** | Legt fest, ab welchem Helligkeitssprung die Glättung ganz aussetzt. Niedriger übernimmt die neue Helligkeit schon bei kleineren Szenensprüngen sofort. |
@@ -210,3 +207,7 @@ Diese Anzeigen helfen bei der Kontrolle der Zuordnung. Schalte sie für normale 
 ## Tonwertregler
 
 Die Regler für [Schatten](#hdr-color-mapping-shadows), [Mitteltöne](#hdr-color-mapping-midtones) und [Lichter](#hdr-color-mapping-highlights) beeinflussen jeweils einen Teil des Helligkeitsbereichs.
+
+---
+
+[← Farbanpassung](DE-Color-Adjustment) · [Farbmanagement →](DE-Color-Management)
