@@ -71,27 +71,34 @@ Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SD
 
 **Default:** Auto (Metadata). **Type:** selection.
 
-Selects the mathematical curve used when source luminance must be fitted into the output range. Different curves distribute limited brightness differently between shadows, midtones and highlights. Auto uses the renderer/library choice and available metadata rather than meaning there is no tone mapping.
+Selects the curve that fits source luminance into the output range. Start with **Auto (Metadata)** in most cases.
 
-| Option | Meaning |
-| --- | --- |
-| Auto (Metadata) | Uses the renderer’s selected metadata-aware route. Check the actual curve in Ctrl+J; this is not a third HDR output mode. |
-| Spline | A flexible smooth curve with its own slope and contrast controls; useful as a baseline when preserving highlight shape. |
-| BT.2390 | A standards-based highlight roll-off with a knee/transition; its knee offset changes where compression begins. |
-| BT.2446A | A defined HDR-to-SDR conversion approach. Compare overall color and contrast as well as the brightest object. |
-| Reinhard | A gradual compression curve. It can preserve a broad highlight range while changing the overall contrast balance. |
-| Mobius | Keeps a lower region closer to a linear response and compresses above a knee. |
-| Hable | A filmic-style curve with a characteristic contrast response; artistic appearance is not proof of greater accuracy. |
-| ST 2094-40 (HDR10+) | A metadata-oriented mapping route associated with HDR10+. Meaningful authored adaptation depends on receiving the relevant data. |
-| ST 2094-10 | Another dynamic-metadata-oriented curve family, distinct from a switch that enables native Dolby Vision output on a TV. |
-| Clip | Cuts values beyond the target boundary instead of smoothly compressing them. Useful for comparison, often destructive to bright detail. |
-| Gamma | Uses a power-law-style mapping with a knee parameter. Compare midtones carefully. |
-| Linear | Scales luminance using a simple linear approach in the function’s mapping representation. The exposure constant changes the multiplier. |
-| Linear Light | Uses the linear-light variant. It should not be assumed identical to Linear, because the working brightness representation differs. |
+<a id="choosing-a-tone-mapping-function"></a>
 
-**Example:** Start with Auto or Spline. Compare the same HDR shot with a face in shadow and a bright window, then decide whether preserving highlight texture or midtone contrast matters more for that material.
+#### Which tone mapping function should I choose?
 
-**Keep in mind:** A curve’s dedicated constants affect only that curve or compatible curve families. HDR passthrough bypasses compression, and authored dynamic metadata can influence curve selection and operation.
+- **HDR on an HDR display with its own tone mapping:** HDR passthrough leaves this adjustment to the display. The curves below apply when converting HDR to SDR or mapping HDR to the display's target peak.
+- **HDR10+ with dynamic metadata:** Leave **Auto (Metadata)** selected. FrankyRenderer chooses **ST 2094-40** when it receives HDR10+ metadata with a target luminance and the separate **Tone Mapping Metadata** setting is also on Auto.
+- **Standard HDR10 on an HDR display:** Start with **Auto (Metadata)**, which defaults to **Spline** here. Compare **BT.2390** if you are mapping to the display peak and want to roll off bright highlights while keeping much of the image close to its original brightness.
+- **HDR on an SDR display:** Start with **Auto (Metadata)**. If faces or midtones look too dark, or bright surfaces lose texture, compare **BT.2446A**, which was designed for HDR-to-SDR conversion.
+
+| Option | When to use it | What to look for |
+| --- | --- | --- |
+| **Auto (Metadata)** | Everyday playback and a mix of HDR10 and HDR10+ sources. | Spline is the default in the mapping path. Suitable HDR10+ metadata can trigger ST 2094-40. The **Tone mapping** row in **Ctrl+J** shows the selected function and target luminance when available. |
+| **Spline** | To use the same curve family across sources or deliberately tune Spline Contrast. | The curve adapts to available scene-average brightness. Higher Spline Contrast can give midtones more contrast at the expense of room for highlight and shadow detail. |
+| **BT.2390** | When mostly the brightest areas, such as clouds or reflections, need to fit a lower HDR peak. | Part of the curve is linear, followed by a smooth highlight roll-off. At a much lower target, compare Spline or, for SDR, BT.2446A. |
+| **BT.2446A** | When converting HDR to SDR and looking for a purpose-built alternative to Spline. | Check skin tones and texture in bright surfaces. The curve can change the brightness balance of the whole image. |
+| **Reinhard** | To compare a simple curve that increases compression gradually. | It acts across a broad brightness range. Midtones can look subdued and the image flatter. |
+| **Mobius** | When Reinhard changes lower luminance too much and you want compression to start at an adjustable knee. | Check whether bright surfaces remain distinct. Spline and BT.2390 are more practical everyday comparisons. |
+| **Hable** | To try a deliberately filmic curve. | Average brightness can change markedly. Check faces and shadows as well as highlights. |
+| **ST 2094-40 (HDR10+)** | To select the HDR10+ curve explicitly for comparison with Spline. Auto usually suffices for compatible sources. | libplacebo adapts the authored curve to the target luminance when it is available. Otherwise it computes a fallback curve. |
+| **ST 2094-10** | To compare an alternative adaptive curve that considers scene-average luminance as well as the minimum and maximum. | Compare bright and dark scenes. The separate **Use Dolby Vision** setting controls Dolby Vision processing. |
+| **Clip** | As a reference to see which bright details are lost without compression. | Values above the target limit are cut off. A bright cloud can become a flat white patch. |
+| **Gamma** | To compare an older curve with a relatively abrupt transition. | The knee controls where compression starts. The picture can look muted. |
+| **Linear** | To compare uniform scaling of the entire range on the perceptual PQ scale. | Midtones move along with highlights. A large peak difference can change average brightness substantially. |
+| **Linear Light** | For a small range adjustment where you want approximately proportional scaling of luminance. | Strong HDR-to-SDR compression can darken the whole image considerably. |
+
+**How to compare:** Pause on a shot with a face and a bright window. Keep the HDR mode, target luminance, peak detection and curve parameters fixed. Change only the function and check window detail, skin tones and shadows. Then watch a scene change in motion. [libplacebo tone mapping documentation](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
 <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>
 

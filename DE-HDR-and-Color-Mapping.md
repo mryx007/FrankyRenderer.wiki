@@ -14,11 +14,12 @@ Im Modus für die Spitzenhelligkeit verwendet der Wert **0** den von Windows gem
 
 **Dolby Vision verwenden** ist standardmäßig aktiv. Aus nutzt für Profil 7 und 8 die kompatible HDR10- oder HLG-Basisschicht. Profil 5 behält die Dolby-Vision-Verarbeitung. Für den tatsächlichen Ausgabepfad sind die Ausgabeeinstellung und die Anzeige maßgeblich. Prüfe die Angaben unter Strg+J.
 
-Für HDR10+ ist **Auto (Metadaten)** als Tone-Mapping-Funktion ein Ausgangspunkt. Für dynamische Helligkeitsanpassung kannst du die Spitzenerkennung und Spline vergleichen. Prüfe helle Details, Schatten und Helligkeitswechsel bei Szenenschnitten. Die Zonenregler unter Tone Controls wirken abhängig von der gewählten Helligkeitszone.
+Beginne mit **Automatisch (Metadaten)**. Der [Vergleich der Tone-Mapping-Funktionen](#choosing-a-tone-mapping-function) zeigt, welche Kurve sich für welchen Bildschirm und welches Material eignet.
 
 **Auf dieser Seite**
 
 - [Ausgabe von HDR](#hdr-color-mapping-hdr-output)
+- [Welche Tone-Mapping-Funktion soll ich wählen?](#choosing-a-tone-mapping-function)
 - [Erkennung der Spitzenhelligkeit für HDR](#hdr-color-mapping-hdr-peak-detection)
 - [Knickpunkt des Tone Mappings](#hdr-color-mapping-tone-mapping-knee)
 - [Konstanten für Tone Mapping](#hdr-color-mapping-tone-mapping-constants)
@@ -45,6 +46,33 @@ Für HDR10+ ist **Auto (Metadaten)** als Tone-Mapping-Funktion ein Ausgangspunkt
 | <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>**Funktion für Gamut Mapping** | Standard (libplacebo) | Standard (libplacebo), Wahrnehmungsorientiert, Relativ farbmetrisch, Softclip, Sättigung, Entsättigen, Abdunkeln, Abschneiden, Absolut farbmetrisch, Farben außerhalb des Farbumfangs hervorheben, Linear | Überführt die Quellfarben in den unterstützten Farbumfang des Ausgabebildschirms. |
 | <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>**RTX Video HDR** | Aus | Aus / Ein | KI-Umwandlung von SDR in HDR durch den NVIDIA-Treiber. Braucht Windows-HDR, eine RTX-GPU und RTX Video HDR in der NVIDIA App. |
 | <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>**Dolby Vision verwenden** | Ein | Aus / Ein | Aus spielt Dolby Vision Profil 7 und 8 als HDR10 oder HLG ab. Profil 5 nutzt immer Dolby Vision. |
+
+<a id="choosing-a-tone-mapping-function"></a>
+
+### Welche Tone-Mapping-Funktion soll ich wählen?
+
+- **HDR auf einem HDR-Bildschirm mit eigenem Tone Mapping:** Bei HDR-Durchreichung übernimmt der Bildschirm die Anpassung. Die Kurven unten gelten für HDR→SDR und für HDR-Ausgabe mit Anpassung an die Zielspitze des Bildschirms.
+- **HDR10+ mit dynamischen Metadaten:** Lass **Automatisch (Metadaten)** eingestellt. FrankyRenderer wählt **ST 2094-40**, wenn HDR10+-Metadaten mit Zielhelligkeit ankommen und die separate Einstellung **Metadaten für Tone Mapping** auf Automatik steht.
+- **Normales HDR10 auf einem HDR-Bildschirm:** Starte mit **Automatisch (Metadaten)**, das hier standardmäßig **Spline** verwendet. Wenn du mit der Anpassung an die Display-Spitze helle Lichter sanft abrollen willst, während große Teile des Bildes nahe an ihrer ursprünglichen Helligkeit bleiben, vergleiche **BT.2390**.
+- **HDR auf einem SDR-Bildschirm:** Starte mit **Automatisch (Metadaten)**. Wenn dir Gesichter und mittlere Helligkeiten zu dunkel vorkommen oder helle Flächen zu wenig Zeichnung haben, vergleiche **BT.2446A** als speziell für HDR→SDR entwickelte Alternative.
+
+| Menüoption | Wann wählen? | Worauf achten? |
+| --- | --- | --- |
+| **Automatisch (Metadaten)** | Erste Wahl für normale Wiedergabe und eine gemischte Sammlung aus HDR10 und HDR10+. | Im Mapping-Pfad ist Spline der Standard. Geeignete HDR10+-Metadaten können den Wechsel zu ST 2094-40 auslösen. Die Zeile **Tone mapping** unter **Strg+J** zeigt die gewählte Funktion und, soweit vorhanden, die Zielhelligkeit. |
+| **Spline** | Wenn du dieselbe Kurvenfamilie für verschiedene Quellen fest vorgeben oder den Spline-Kontrast gezielt einstellen willst. | Passt die Kurve an die verfügbare mittlere Szenenhelligkeit an. Mehr Spline-Kontrast kann die Mitteltöne kräftiger machen, kostet aber Spielraum für Details in Lichtern und Tiefen. |
+| **BT.2390** | Wenn hauptsächlich die hellsten Bereiche in einen kleineren HDR-Zielbereich passen müssen, etwa Wolken oder Reflexe. | Ein Abschnitt der Kurve verläuft linear, die hellen Werte werden darüber sanft komprimiert. Bei sehr niedriger Zielhelligkeit lohnt der Vergleich mit Spline oder bei SDR mit BT.2446A. |
+| **BT.2446A** | Wenn du HDR in SDR umrechnest und einen gezielten Vergleich zu Spline suchst. | Vergleiche Hauttöne und die Zeichnung in hellen Flächen. Die Kurve kann die Helligkeitsverteilung des gesamten Bildes verändern. |
+| **Reinhard** | Wenn du eine gleichmäßige, zunehmend stärkere Kompression als Vergleich ausprobieren willst. | Die Kurve greift über einen breiten Helligkeitsbereich ein. Mitteltöne können gedämpfter und das Bild flacher wirken. |
+| **Mobius** | Wenn dir Reinhard die unteren Helligkeiten zu stark verändert und du die Kompression erst ab einem einstellbaren Knickpunkt einsetzen lassen willst. | Prüfe, ob sich helle Flächen noch ausreichend voneinander abheben. Für den Alltag sind Spline und BT.2390 die naheliegenderen Vergleichskurven. |
+| **Hable** | Wenn du bewusst eine filmische Kurve ausprobieren willst. | Die mittlere Bildhelligkeit kann sich deutlich verändern. Prüfe Gesichter und Schatten zusammen mit den Spitzlichtern. |
+| **ST 2094-40 (HDR10+)** | Wenn du die HDR10+-Kurve gezielt anwählen oder mit Spline vergleichen willst. Im Alltag reicht bei passender Quelle meist Automatisch. | Wenn die vom Mastering mitgelieferte Kurve vorliegt, passt libplacebo sie an die Zielhelligkeit an. Fehlt sie, berechnet libplacebo eine Ersatzkurve. |
+| **ST 2094-10** | Wenn du eine alternative Automatik-Kurve vergleichen willst, die zusätzlich zu Minimum und Maximum die mittlere Szenenhelligkeit einbezieht. | Vergleiche helle und dunkle Szenen. Ob Dolby Vision verarbeitet wird, regelt die separate Einstellung **Dolby Vision verwenden**. |
+| **Abschneiden** | Wenn du als Referenz sehen willst, welche hellen Details ohne Kompression verloren gehen. | Helligkeiten oberhalb der Zielgrenze werden abgeschnitten. Eine helle Wolke kann zur gleichmäßig weißen Fläche werden. |
+| **Gamma** | Wenn du bewusst eine ältere Kurve mit vergleichsweise abruptem Übergang ausprobieren willst. | Der Knickpunkt beeinflusst den Übergang zur Kompression. Das Bild kann gedämpft wirken. |
+| **Linear** | Wenn du für einen Vergleich den gesamten Helligkeitsbereich gleichmäßig auf der wahrnehmungsbezogenen PQ-Skala umrechnen willst. | Die Kurve verändert auch die Mitteltöne. Bei großem Unterschied zwischen Quell- und Zielspitze kann die mittlere Bildhelligkeit deutlich abweichen. |
+| **Lineares Licht** | Wenn Quell- und Zielbereich dicht beieinanderliegen und du die Leuchtdichte annähernd proportional skalieren willst. | Bei starker Kompression von HDR zu SDR kann das ganze Bild sehr dunkel werden. |
+
+**So vergleichst du:** Halte dieselbe Szene mit einem Gesicht und einem hellen Fenster an. Lass HDR-Modus, Zielhelligkeit, Spitzenerkennung und Kurvenparameter gleich. Wechsle nur die Funktion und achte auf Details im Fenster sowie auf Hauttöne und Schatten. Prüfe anschließend einen Szenenwechsel bei laufender Wiedergabe. [Technische Beschreibung in libplacebo](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
