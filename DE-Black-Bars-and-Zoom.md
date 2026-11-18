@@ -18,12 +18,12 @@ Vergleiche **Einpassen** und **Füllen** mit einem 2,39:1-Film auf einem 16:9-Bi
 
 ## Erkennung und Zoom
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Mitte | Mitte, Unten, Oben | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |
-| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | Aus | Aus / Ein | Analysiert decodierte Pixel, um Balken zu finden, die Teil des Videos sind. |
-| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | Ein | Aus / Ein | Entfernt erkannte Balken aus dem aktiven Bild, bevor es eingepasst oder vergrößert wird. |
-| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Ein | Aus / Ein | Stellt Balken vorübergehend wieder her, wenn sie sichtbaren Inhalt enthalten. |
-| <a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | Einpassen (gesamten Inhalt erhalten) | Einpassen (gesamten Inhalt erhalten), Ausfüllen (kann Inhalt abschneiden) | Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. |
-| <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | 2 | 0 bis 10 | Maximale Helligkeit erkannter Balken als Prozentsatz des decodierten Weißwerts in SDR. |
-| <a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Erkennungsstabilisierung (Sekunden)** | 2 | 0 bis 10 | Zeit, nach der eine neu erkannte Balkenanordnung als stabil gilt. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="black-bars-zoom-detection-zoom-vertical-image-position"></a>**Vertikale Bildposition** | Richtet das Bild oben oder unten aus. Mit „Eingebrannte Untertitel schützen“ bleiben Untertitel in den Balken sichtbar. |
+| <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>**Im Video enthaltene schwarze Balken erkennen** | Analysiert decodierte Pixel, um Balken zu finden, die Teil des Videos sind. |
+| <a id="black-bars-zoom-detection-zoom-crop-black-bars"></a>**Schwarze Balken abschneiden** | Entfernt erkannte Balken aus dem aktiven Bild, bevor es eingepasst oder vergrößert wird. |
+| <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>**Eingebrannte Untertitel schützen** | Stellt Balken vorübergehend wieder her, wenn sie sichtbaren Inhalt enthalten. |
+| <a id="black-bars-zoom-detection-zoom-zoom-mode"></a>**Zoommodus** | Einpassen erhält den gesamten aktiven Inhalt. Ausfüllen bedeckt die Ausgabefläche und kann Bildinhalte abschneiden. |
+| <a id="black-bars-zoom-detection-zoom-black-threshold"></a>**Schwarzschwelle** | Maximale Helligkeit erkannter Balken als Prozentsatz des decodierten Weißwerts in SDR. |
+| <a id="black-bars-zoom-detection-zoom-detection-stability-seconds"></a>**Erkennungsstabilisierung (Sekunden)** | Zeit, nach der eine neu erkannte Balkenanordnung als stabil gilt. |

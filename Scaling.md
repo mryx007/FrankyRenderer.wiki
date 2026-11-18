@@ -248,8 +248,6 @@ Image filters reconstruct the main picture. Plane filters reconstruct subsampled
 
 ### Image Upscaler
 
-**Default:** auto. **Type:** selection.
-
 Selects the filter used when the visible video image is enlarged. It estimates output pixels from the original pixel grid; it does not change the resolution stored in the file. Different filters trade sharpness, ringing, softness and GPU cost.
 
 **Available options:** **auto**, **none**, **custom**, **nearest**, **bilinear**, **oversample**, **bicubic**, **gaussian**, **catmull_rom**, **lanczos**, **ewa_lanczos**, **ewa_lanczossharp**, **ewa_lanczos4sharpest**.
@@ -280,8 +278,6 @@ Selects the filter used when the visible video image is enlarged. It estimates o
 
 ### Image Downscaler
 
-**Default:** auto. **Type:** selection.
-
 Selects the filter for reducing the visible image size. Good downscaling removes detail that cannot be represented by the smaller output grid, instead of letting it turn into shimmering patterns. None can inherit the upscaler rather than providing an independent downscaler.
 
 **Available options:** **auto**, **none**, **custom**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
@@ -309,8 +305,6 @@ Selects the filter for reducing the visible image size. Good downscaling removes
 <a id="scaling-filters-plane-upscaler-chroma-alpha"></a>
 
 ### Plane Upscaler (Chroma / Alpha)
-
-**Default:** auto. **Type:** selection.
 
 Selects how lower-resolution chroma or alpha planes are reconstructed relative to the image. Many videos have full-resolution brightness but reduced-resolution color, such as 4:2:0. A chroma upscaler can therefore matter even when image size itself is unchanged.
 
@@ -342,8 +336,6 @@ Selects how lower-resolution chroma or alpha planes are reconstructed relative t
 
 ### Plane Downscaler (Chroma / Alpha)
 
-**Default:** auto. **Type:** selection.
-
 Selects filtering for chroma or alpha planes when those planes must be reduced in resolution. It is distinct from shrinking the complete picture, and its visibility depends on the source/output plane layout and processing path.
 
 **Available options:** **auto**, **none**, **custom**, **box**, **hermite**, **bilinear**, **bicubic**, **gaussian**, **catmull_rom**, **mitchell**, **lanczos**.
@@ -372,8 +364,6 @@ Selects filtering for chroma or alpha planes when those planes must be reduced i
 
 ### Frame Mixer
 
-**Default:** auto. **Type:** selection.
-
 Selects Smooth Motion's temporal filter. It blends existing source pictures across time; it does not generate motion-compensated or AI intermediate frames. Auto uses the renderer default. Oversample blends at refresh boundaries; linear, hermite and cubic use different temporal weights. Clamped Mitchell (mitchell_clamp) is an additional temporal choice.
 
 **Available options:** **auto**, **none**, **custom**, **oversample**, **hermite**, **linear**, **cubic**, **mitchell_clamp**.
@@ -386,8 +376,6 @@ Selects Smooth Motion's temporal filter. It blends existing source pictures acro
 
 ### Global Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Reduces overshoot caused by reconstruction filters. Overshoot can look like a bright outline beside a dark edge, or a dark outline beside a bright one. More anti-ringing can clean those outlines but may soften the apparent sharpness.
 
 **Example:** Enlarge small black lettering on a light background with a sharp filter. Compare 0 with 0.5 and inspect the halo around the strokes.
@@ -398,8 +386,6 @@ Reduces overshoot caused by reconstruction filters. Overshoot can look like a br
 
 ### Enable Smooth Motion
 
-**Default:** Off. **Type:** On/Off switch.
-
 Enables temporal frame mixing to make source timestamps fit the display refresh cadence more smoothly. It can reduce uneven presentation caused by a mismatch between movie fps and display Hz, at the cost of possible blended contours. It does not estimate new object positions with motion vectors.
 
 **Example:** Compare a slow 24 fps camera pan on a 60 Hz display with this switch off and on. On a genuine 120 Hz output, 24 fps already fits evenly as five refreshes per frame, so the benefit can be much smaller.
@@ -409,8 +395,6 @@ Enables temporal frame mixing to make source timestamps fit the display refresh 
 <a id="scaling-filters-skip-downscale-anti-aliasing"></a>
 
 ### Skip Downscale Anti-Aliasing
-
-**Default:** Default (Off). **Type:** selection.
 
 Skips anti-aliasing work when reducing image size. This can save GPU work but allows high-frequency image detail to fold into false patterns, jagged lines or shimmer. Default/Off preserves the normal anti-aliasing path.
 
@@ -424,8 +408,6 @@ Skips anti-aliasing work when reducing image size. This can save GPU work but al
 
 ### Preserve Frame Mixer Cache
 
-**Default:** Default (Off). **Type:** selection.
-
 Controls a libplacebo caching trade-off for temporally mixed frames. Keeping cached mixer-related results can avoid repeated processing, while also retaining GPU resources. Its usefulness depends on Smooth Motion and the rendering workload.
 
 **Available options:** **Default (Off)**, **Off**, **On**.
@@ -434,12 +416,9 @@ Controls a libplacebo caching trade-off for temporally mixed frames. Keeping cac
 
 **Keep in mind:** This does not preserve a playlist or remember player positions. It is not a direct quality-strength control.
 
-
 <a id="scaling-filters-present-in-advance"></a>
 
 ### Present in Advance
-
-**Default:** Automatic. **Type:** selection.
 
 Controls how many display refreshes ahead Smooth Motion may hand pictures to the display. More advance can absorb rendering spikes but adds latency. Automatic starts with the lowest advance and increases it after late pictures, returning toward one after a quiet period.
 
@@ -449,20 +428,15 @@ Controls how many display refreshes ahead Smooth Motion may hand pictures to the
 
 **Keep in mind:** This is distinct from Max Frames in Flight. It does not reduce the GPU work needed to render a picture.
 
-
-
 <a id="scaling-filters-oversample-threshold"></a>
 
 ### Oversample Threshold
-
-**Default:** 0. **Editable range:** 0–0.5.
 
 Avoids blending a second source picture when it contributes only a small share of one display refresh. A value of 0 retains all contributions; larger values can reduce double contours at the cost of a less exact blend.
 
 **Example:** With the oversample mixer active, compare 0 with a small threshold on moving text and inspect both contours and cadence.
 
 **Keep in mind:** The control is unavailable for mixers to which it does not apply, including Clamped Mitchell. It is not a transition duration or an optical-flow setting.
-
 
 <a id="scaling-rtx-video-super-resolution"></a>
 
@@ -483,8 +457,6 @@ The current path retains processed pictures for Smooth Motion and preserves each
 <a id="scaling-rtx-video-super-resolution-rtx-video-super-resolution"></a>
 
 ### RTX Video Super Resolution
-
-**Default:** Off. **Type:** On/Off switch.
 
 Requests NVIDIA’s driver-based AI video upscaling for supported input on compatible NVIDIA hardware. Super Resolution must also be enabled in the NVIDIA app/control panel; its driver quality is selected there. FrankyRenderer’s switch does not silently change the global NVIDIA-app setting.
 
@@ -507,8 +479,6 @@ Requests NVIDIA’s driver-based AI video upscaling for supported input on compa
 
 ### Enable Custom Settings
 
-**Default:** Off. **Type:** On/Off switch.
-
 Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. The normal selector for this role is then disabled to avoid two competing definitions.
 
 **Example:** Select a useful preset first, enable this header switch, then change one field. Turn it off to return to the stored starting preset.
@@ -518,8 +488,6 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 <a id="scaling-custom-image-upscaler-starting-filter"></a>
 
 ### Starting Filter
-
-**Default:** auto. **Type:** selection.
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
@@ -532,8 +500,6 @@ Selects the preset whose properties are inherited by the custom filter until you
 <a id="scaling-custom-image-upscaler-kernel"></a>
 
 ### Kernel
-
-**Default:** auto. **Type:** selection.
 
 Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
@@ -565,8 +531,6 @@ For a first custom experiment, keep Kernel and Window on auto, then change one s
 
 ### Window
 
-**Default:** auto. **Type:** selection.
-
 Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. Auto inherits the preset’s window; none removes that extra windowing.
 
 **Available options:** **auto**, **none**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
@@ -579,8 +543,6 @@ Selects a weighting envelope applied to a reconstruction kernel. A window can ta
 
 ### Radius
 
-**Default:** 3. **Editable range:** 0–16. **Type:** decimal value.
-
 Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. The field is unavailable for fixed-support kernels.
 
 **Example:** With a compatible lanczos-style base, compare Radius 2 and 3 on thin diagonal lines. Also watch for halos and check GPU render time.
@@ -590,8 +552,6 @@ Sets the support of a resizable reconstruction kernel: how far from the target p
 <a id="scaling-custom-image-upscaler-clamp"></a>
 
 ### Clamp
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. More clamping tends to reduce ringing and soften the result.
 
@@ -603,8 +563,6 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 ### Blur
 
-**Default:** 0. **Editable range:** 0–100. **Type:** decimal value.
-
 Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. Zero means the inherited/default filter behavior in this custom configuration.
 
 **Example:** Compare 0.9 and 1.1 around the inherited value of 1, using both a detailed picture and a gradient. Keep changes small.
@@ -614,8 +572,6 @@ Multiplies the filter width. Below 1 usually makes the reconstruction narrower/c
 <a id="scaling-custom-image-upscaler-taper"></a>
 
 ### Taper
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. This is an expert shape parameter.
 
@@ -627,8 +583,6 @@ Adjusts the flattened central region of a reconstruction kernel. It changes how 
 
 ### Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. It suppresses reconstruction overshoot rather than adding detail.
 
 **Example:** If the global setting is 0.5, leaving this field at 0 inherits it. Enter a different nonzero value to test a special setting for this role.
@@ -638,8 +592,6 @@ Overrides anti-ringing for this custom filter. A nonzero value applies that filt
 <a id="scaling-custom-image-upscaler-kernel-parameter-1"></a>
 
 ### Kernel Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. An unavailable field means that kernel does not expose this parameter.
 
@@ -651,8 +603,6 @@ Exposes the first parameter declared tunable by the selected kernel. The meaning
 
 ### Kernel Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. A wide input range does not imply all values produce a stable or useful picture.
 
 **Example:** With a two-parameter cubic function, change only the second slot and inspect both edge halos and soft detail. Use its individual reset before trying a different function.
@@ -662,8 +612,6 @@ Exposes the second tunable parameter of the selected kernel, if it has one. It w
 <a id="scaling-custom-image-upscaler-window-parameter-1"></a>
 
 ### Window Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper.
 
@@ -675,8 +623,6 @@ Exposes the first tunable parameter of the selected window function. Its interpr
 
 ### Window Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters.
 
 **Example:** If the field remains gray for your chosen window, that is expected. For a supported two-parameter window, compare one changed value with its reset value.
@@ -686,8 +632,6 @@ Exposes a second tunable window parameter only when the selected function actual
 <a id="scaling-custom-image-upscaler-polar-ewa"></a>
 
 ### Polar (EWA)
-
-**Default:** Inherit Starting Filter. **Type:** selection.
 
 Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation.
 
@@ -712,8 +656,6 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 
 ### Enable Custom Settings
 
-**Default:** Off. **Type:** On/Off switch.
-
 Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. The normal selector for this role is then disabled to avoid two competing definitions.
 
 **Example:** Select a useful preset first, enable this header switch, then change one field. Turn it off to return to the stored starting preset.
@@ -723,8 +665,6 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 <a id="scaling-custom-image-downscaler-starting-filter"></a>
 
 ### Starting Filter
-
-**Default:** auto. **Type:** selection.
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
@@ -738,8 +678,6 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 ### Kernel
 
-**Default:** auto. **Type:** selection.
-
 Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
 **Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
@@ -751,8 +689,6 @@ Chooses the mathematical reconstruction function that assigns weights to samples
 <a id="scaling-custom-image-downscaler-window"></a>
 
 ### Window
-
-**Default:** auto. **Type:** selection.
 
 Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. Auto inherits the preset’s window; none removes that extra windowing.
 
@@ -766,8 +702,6 @@ Selects a weighting envelope applied to a reconstruction kernel. A window can ta
 
 ### Radius
 
-**Default:** 1. **Editable range:** 0–16. **Type:** decimal value.
-
 Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. The field is unavailable for fixed-support kernels.
 
 **Example:** With a compatible lanczos-style base, compare Radius 2 and 3 on thin diagonal lines. Also watch for halos and check GPU render time.
@@ -777,8 +711,6 @@ Sets the support of a resizable reconstruction kernel: how far from the target p
 <a id="scaling-custom-image-downscaler-clamp"></a>
 
 ### Clamp
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. More clamping tends to reduce ringing and soften the result.
 
@@ -790,8 +722,6 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 ### Blur
 
-**Default:** 0. **Editable range:** 0–100. **Type:** decimal value.
-
 Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. Zero means the inherited/default filter behavior in this custom configuration.
 
 **Example:** Compare 0.9 and 1.1 around the inherited value of 1, using both a detailed picture and a gradient. Keep changes small.
@@ -801,8 +731,6 @@ Multiplies the filter width. Below 1 usually makes the reconstruction narrower/c
 <a id="scaling-custom-image-downscaler-taper"></a>
 
 ### Taper
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. This is an expert shape parameter.
 
@@ -814,8 +742,6 @@ Adjusts the flattened central region of a reconstruction kernel. It changes how 
 
 ### Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. It suppresses reconstruction overshoot rather than adding detail.
 
 **Example:** If the global setting is 0.5, leaving this field at 0 inherits it. Enter a different nonzero value to test a special setting for this role.
@@ -825,8 +751,6 @@ Overrides anti-ringing for this custom filter. A nonzero value applies that filt
 <a id="scaling-custom-image-downscaler-kernel-parameter-1"></a>
 
 ### Kernel Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. An unavailable field means that kernel does not expose this parameter.
 
@@ -838,8 +762,6 @@ Exposes the first parameter declared tunable by the selected kernel. The meaning
 
 ### Kernel Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. A wide input range does not imply all values produce a stable or useful picture.
 
 **Example:** With a two-parameter cubic function, change only the second slot and inspect both edge halos and soft detail. Use its individual reset before trying a different function.
@@ -849,8 +771,6 @@ Exposes the second tunable parameter of the selected kernel, if it has one. It w
 <a id="scaling-custom-image-downscaler-window-parameter-1"></a>
 
 ### Window Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper.
 
@@ -862,8 +782,6 @@ Exposes the first tunable parameter of the selected window function. Its interpr
 
 ### Window Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters.
 
 **Example:** If the field remains gray for your chosen window, that is expected. For a supported two-parameter window, compare one changed value with its reset value.
@@ -873,8 +791,6 @@ Exposes a second tunable window parameter only when the selected function actual
 <a id="scaling-custom-image-downscaler-polar-ewa"></a>
 
 ### Polar (EWA)
-
-**Default:** Inherit Starting Filter. **Type:** selection.
 
 Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation.
 
@@ -899,8 +815,6 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 
 ### Enable Custom Settings
 
-**Default:** Off. **Type:** On/Off switch.
-
 Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. The normal selector for this role is then disabled to avoid two competing definitions.
 
 **Example:** Select a useful preset first, enable this header switch, then change one field. Turn it off to return to the stored starting preset.
@@ -910,8 +824,6 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 <a id="scaling-custom-plane-upscaler-chroma-alpha-starting-filter"></a>
 
 ### Starting Filter
-
-**Default:** auto. **Type:** selection.
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
@@ -925,8 +837,6 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 ### Kernel
 
-**Default:** auto. **Type:** selection.
-
 Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
 **Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
@@ -938,8 +848,6 @@ Chooses the mathematical reconstruction function that assigns weights to samples
 <a id="scaling-custom-plane-upscaler-chroma-alpha-window"></a>
 
 ### Window
-
-**Default:** auto. **Type:** selection.
 
 Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. Auto inherits the preset’s window; none removes that extra windowing.
 
@@ -953,8 +861,6 @@ Selects a weighting envelope applied to a reconstruction kernel. A window can ta
 
 ### Radius
 
-**Default:** 0. **Editable range:** 0–16. **Type:** decimal value.
-
 Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. The field is unavailable for fixed-support kernels.
 
 **Example:** With a compatible lanczos-style base, compare Radius 2 and 3 on thin diagonal lines. Also watch for halos and check GPU render time.
@@ -964,8 +870,6 @@ Sets the support of a resizable reconstruction kernel: how far from the target p
 <a id="scaling-custom-plane-upscaler-chroma-alpha-clamp"></a>
 
 ### Clamp
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. More clamping tends to reduce ringing and soften the result.
 
@@ -977,8 +881,6 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 ### Blur
 
-**Default:** 0. **Editable range:** 0–100. **Type:** decimal value.
-
 Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. Zero means the inherited/default filter behavior in this custom configuration.
 
 **Example:** Compare 0.9 and 1.1 around the inherited value of 1, using both a detailed picture and a gradient. Keep changes small.
@@ -988,8 +890,6 @@ Multiplies the filter width. Below 1 usually makes the reconstruction narrower/c
 <a id="scaling-custom-plane-upscaler-chroma-alpha-taper"></a>
 
 ### Taper
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. This is an expert shape parameter.
 
@@ -1001,8 +901,6 @@ Adjusts the flattened central region of a reconstruction kernel. It changes how 
 
 ### Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. It suppresses reconstruction overshoot rather than adding detail.
 
 **Example:** If the global setting is 0.5, leaving this field at 0 inherits it. Enter a different nonzero value to test a special setting for this role.
@@ -1012,8 +910,6 @@ Overrides anti-ringing for this custom filter. A nonzero value applies that filt
 <a id="scaling-custom-plane-upscaler-chroma-alpha-kernel-parameter-1"></a>
 
 ### Kernel Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. An unavailable field means that kernel does not expose this parameter.
 
@@ -1025,8 +921,6 @@ Exposes the first parameter declared tunable by the selected kernel. The meaning
 
 ### Kernel Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. A wide input range does not imply all values produce a stable or useful picture.
 
 **Example:** With a two-parameter cubic function, change only the second slot and inspect both edge halos and soft detail. Use its individual reset before trying a different function.
@@ -1036,8 +930,6 @@ Exposes the second tunable parameter of the selected kernel, if it has one. It w
 <a id="scaling-custom-plane-upscaler-chroma-alpha-window-parameter-1"></a>
 
 ### Window Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper.
 
@@ -1049,8 +941,6 @@ Exposes the first tunable parameter of the selected window function. Its interpr
 
 ### Window Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters.
 
 **Example:** If the field remains gray for your chosen window, that is expected. For a supported two-parameter window, compare one changed value with its reset value.
@@ -1060,8 +950,6 @@ Exposes a second tunable window parameter only when the selected function actual
 <a id="scaling-custom-plane-upscaler-chroma-alpha-polar-ewa"></a>
 
 ### Polar (EWA)
-
-**Default:** Inherit Starting Filter. **Type:** selection.
 
 Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation.
 
@@ -1086,8 +974,6 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 
 ### Enable Custom Settings
 
-**Default:** Off. **Type:** On/Off switch.
-
 Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. The normal selector for this role is then disabled to avoid two competing definitions.
 
 **Example:** Select a useful preset first, enable this header switch, then change one field. Turn it off to return to the stored starting preset.
@@ -1097,8 +983,6 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 <a id="scaling-custom-plane-downscaler-chroma-alpha-starting-filter"></a>
 
 ### Starting Filter
-
-**Default:** auto. **Type:** selection.
 
 Selects the preset whose properties are inherited by the custom filter until you override them. It is a base configuration, not an extra filter pass added in front of the custom one.
 
@@ -1112,8 +996,6 @@ Selects the preset whose properties are inherited by the custom filter until you
 
 ### Kernel
 
-**Default:** auto. **Type:** selection.
-
 Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
 **Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
@@ -1125,8 +1007,6 @@ Chooses the mathematical reconstruction function that assigns weights to samples
 <a id="scaling-custom-plane-downscaler-chroma-alpha-window"></a>
 
 ### Window
-
-**Default:** auto. **Type:** selection.
 
 Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. Auto inherits the preset’s window; none removes that extra windowing.
 
@@ -1140,8 +1020,6 @@ Selects a weighting envelope applied to a reconstruction kernel. A window can ta
 
 ### Radius
 
-**Default:** 0. **Editable range:** 0–16. **Type:** decimal value.
-
 Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. The field is unavailable for fixed-support kernels.
 
 **Example:** With a compatible lanczos-style base, compare Radius 2 and 3 on thin diagonal lines. Also watch for halos and check GPU render time.
@@ -1151,8 +1029,6 @@ Sets the support of a resizable reconstruction kernel: how far from the target p
 <a id="scaling-custom-plane-downscaler-chroma-alpha-clamp"></a>
 
 ### Clamp
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. More clamping tends to reduce ringing and soften the result.
 
@@ -1164,8 +1040,6 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 ### Blur
 
-**Default:** 0. **Editable range:** 0–100. **Type:** decimal value.
-
 Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. Zero means the inherited/default filter behavior in this custom configuration.
 
 **Example:** Compare 0.9 and 1.1 around the inherited value of 1, using both a detailed picture and a gradient. Keep changes small.
@@ -1175,8 +1049,6 @@ Multiplies the filter width. Below 1 usually makes the reconstruction narrower/c
 <a id="scaling-custom-plane-downscaler-chroma-alpha-taper"></a>
 
 ### Taper
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. This is an expert shape parameter.
 
@@ -1188,8 +1060,6 @@ Adjusts the flattened central region of a reconstruction kernel. It changes how 
 
 ### Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. It suppresses reconstruction overshoot rather than adding detail.
 
 **Example:** If the global setting is 0.5, leaving this field at 0 inherits it. Enter a different nonzero value to test a special setting for this role.
@@ -1199,8 +1069,6 @@ Overrides anti-ringing for this custom filter. A nonzero value applies that filt
 <a id="scaling-custom-plane-downscaler-chroma-alpha-kernel-parameter-1"></a>
 
 ### Kernel Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. An unavailable field means that kernel does not expose this parameter.
 
@@ -1212,8 +1080,6 @@ Exposes the first parameter declared tunable by the selected kernel. The meaning
 
 ### Kernel Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. A wide input range does not imply all values produce a stable or useful picture.
 
 **Example:** With a two-parameter cubic function, change only the second slot and inspect both edge halos and soft detail. Use its individual reset before trying a different function.
@@ -1223,8 +1089,6 @@ Exposes the second tunable parameter of the selected kernel, if it has one. It w
 <a id="scaling-custom-plane-downscaler-chroma-alpha-window-parameter-1"></a>
 
 ### Window Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper.
 
@@ -1236,8 +1100,6 @@ Exposes the first tunable parameter of the selected window function. Its interpr
 
 ### Window Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters.
 
 **Example:** If the field remains gray for your chosen window, that is expected. For a supported two-parameter window, compare one changed value with its reset value.
@@ -1247,8 +1109,6 @@ Exposes a second tunable window parameter only when the selected function actual
 <a id="scaling-custom-plane-downscaler-chroma-alpha-polar-ewa"></a>
 
 ### Polar (EWA)
-
-**Default:** Inherit Starting Filter. **Type:** selection.
 
 Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation.
 
@@ -1273,8 +1133,6 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 
 ### Enable Custom Settings
 
-**Default:** Off. **Type:** On/Off switch.
-
 Unlocks manual construction of this role’s filter. Enabling it copies/inherits a starting preset so you do not have to define a complete filter from nothing. The normal selector for this role is then disabled to avoid two competing definitions.
 
 **Example:** Select a useful preset first, enable this header switch, then change one field. Turn it off to return to the stored starting preset.
@@ -1284,8 +1142,6 @@ Unlocks manual construction of this role’s filter. Enabling it copies/inherits
 <a id="scaling-custom-frame-mixer-starting-filter"></a>
 
 ### Starting Filter
-
-**Default:** auto. **Type:** selection.
 
 Selects the temporal preset from which the custom Frame Mixer settings start. Parameters below override compatible parts of that preset.
 
@@ -1299,8 +1155,6 @@ Selects the temporal preset from which the custom Frame Mixer settings start. Pa
 
 ### Kernel
 
-**Default:** auto. **Type:** selection.
-
 Chooses the mathematical reconstruction function that assigns weights to samples. Auto inherits the starting preset. The long list contains building blocks, not a list of equally sensible presets.
 
 **Available options:** **auto**, **box**, **dirichlet**, **triangle**, **cosine**, **hann**, **hanning**, **hamming**, **welch**, **kaiser**, **blackman**, **bohman**, **gaussian**, **quadratic**, **quadric**, **sinc**, **jinc**, **sphinx**, **cubic**, **hermite**, **bicubic**, **bcspline**, **catmull_rom**, **mitchell**, **robidoux**, **robidouxsharp**, **spline16**, **spline36**, **spline64**, **oversample**.
@@ -1312,8 +1166,6 @@ Chooses the mathematical reconstruction function that assigns weights to samples
 <a id="scaling-custom-frame-mixer-window"></a>
 
 ### Window
-
-**Default:** auto. **Type:** selection.
 
 Selects a weighting envelope applied to a reconstruction kernel. A window can taper the outer samples of a kernel, changing sharpness and ringing. Auto inherits the preset’s window; none removes that extra windowing.
 
@@ -1327,8 +1179,6 @@ Selects a weighting envelope applied to a reconstruction kernel. A window can ta
 
 ### Radius
 
-**Default:** 0. **Editable range:** 0–16. **Type:** decimal value.
-
 Sets the support of a resizable reconstruction kernel: how far from the target position samples contribute. Larger support can retain or reconstruct different detail but costs more sampling and can increase ringing. The field is unavailable for fixed-support kernels.
 
 **Example:** With a compatible lanczos-style base, compare Radius 2 and 3 on thin diagonal lines. Also watch for halos and check GPU render time.
@@ -1338,8 +1188,6 @@ Sets the support of a resizable reconstruction kernel: how far from the target p
 <a id="scaling-custom-frame-mixer-clamp"></a>
 
 ### Clamp
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Reduces the contribution of negative filter weights. Negative weights help some sharp filters reconstruct edges, but can also create overshoot. More clamping tends to reduce ringing and soften the result.
 
@@ -1351,8 +1199,6 @@ Reduces the contribution of negative filter weights. Negative weights help some 
 
 ### Blur
 
-**Default:** 0. **Editable range:** 0–100. **Type:** decimal value.
-
 Multiplies the filter width. Below 1 usually makes the reconstruction narrower/crisper; above 1 makes it broader/softer. Zero means the inherited/default filter behavior in this custom configuration.
 
 **Example:** Compare 0.9 and 1.1 around the inherited value of 1, using both a detailed picture and a gradient. Keep changes small.
@@ -1362,8 +1208,6 @@ Multiplies the filter width. Below 1 usually makes the reconstruction narrower/c
 <a id="scaling-custom-frame-mixer-taper"></a>
 
 ### Taper
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adjusts the flattened central region of a reconstruction kernel. It changes how the innermost samples are weighted relative to the outer part of the filter. This is an expert shape parameter.
 
@@ -1375,8 +1219,6 @@ Adjusts the flattened central region of a reconstruction kernel. It changes how 
 
 ### Anti-Ringing
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Overrides anti-ringing for this custom filter. A nonzero value applies that filter-specific strength; zero inherits the global anti-ringing behavior in this implementation. It suppresses reconstruction overshoot rather than adding detail.
 
 **Example:** If the global setting is 0.5, leaving this field at 0 inherits it. Enter a different nonzero value to test a special setting for this role.
@@ -1386,8 +1228,6 @@ Overrides anti-ringing for this custom filter. A nonzero value applies that filt
 <a id="scaling-custom-frame-mixer-kernel-parameter-1"></a>
 
 ### Kernel Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first parameter declared tunable by the selected kernel. The meaning is kernel-specific, so it is not a generic sharpness percentage. An unavailable field means that kernel does not expose this parameter.
 
@@ -1399,8 +1239,6 @@ Exposes the first parameter declared tunable by the selected kernel. The meaning
 
 ### Kernel Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes the second tunable parameter of the selected kernel, if it has one. It works together with parameter 1 to define that function’s shape. A wide input range does not imply all values produce a stable or useful picture.
 
 **Example:** With a two-parameter cubic function, change only the second slot and inspect both edge halos and soft detail. Use its individual reset before trying a different function.
@@ -1410,8 +1248,6 @@ Exposes the second tunable parameter of the selected kernel, if it has one. It w
 <a id="scaling-custom-frame-mixer-window-parameter-1"></a>
 
 ### Window Parameter 1
-
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
 
 Exposes the first tunable parameter of the selected window function. Its interpretation comes from that function; it may alter how quickly the outer kernel weights taper.
 
@@ -1423,8 +1259,6 @@ Exposes the first tunable parameter of the selected window function. Its interpr
 
 ### Window Parameter 2
 
-**Default:** 0. **Editable range:** -100–100. **Type:** decimal value.
-
 Exposes a second tunable window parameter only when the selected function actually provides one. It is separate from the two kernel parameters.
 
 **Example:** If the field remains gray for your chosen window, that is expected. For a supported two-parameter window, compare one changed value with its reset value.
@@ -1435,8 +1269,6 @@ Exposes a second tunable window parameter only when the selected function actual
 
 ### Polar (EWA)
 
-**Default:** Inherit Starting Filter. **Type:** selection.
-
 Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dimensional arrangement, or inherits the starting preset. This changes the filter geometry, not the displayed image’s rotation.
 
 **Available options:** **Inherit Starting Filter**, **Off**, **On**.
@@ -1444,7 +1276,6 @@ Chooses a two-dimensional polar/EWA-style reconstruction or a separable one-dime
 **Example:** For an image upscaler based on EWA Lanczos, keep Inherit Starting Filter to retain its intended geometry. Compare explicit Off only as a deliberate filter-design experiment.
 
 **Keep in mind:** Frame mixers are temporal one-dimensional filters, so Polar is disabled for Custom: Frame Mixer.
-
 
 ---
 

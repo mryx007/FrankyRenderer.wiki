@@ -34,8 +34,6 @@ These settings concern output precision, presentation buffering, analysis overla
 
 ### Output Texture Format
 
-**Default:** Auto (libplacebo). **Type:** selection.
-
 Chooses the numerical precision of the final GPU image that is handed to the presentation stage. This is separate from the file’s encoded bit depth. A 10-bit output does not turn an 8-bit movie into a genuine 10-bit source, but can preserve finer gradients created during processing. Auto follows the renderer’s output selection; the explicit choices request a format rather than guaranteeing the entire display connection uses it.
 
 **Available options:** **Auto (libplacebo)**, **8-bit Integer (SDR)**, **Prefer 10-bit Integer**, **Prefer 16-bit Float**.
@@ -47,8 +45,6 @@ Chooses the numerical precision of the final GPU image that is handed to the pre
 <a id="general-output-rgb-output-levels"></a>
 
 ### RGB Output Levels
-
-**Default:** Auto (Output). **Type:** selection.
 
 Sets the relationship between black, white and the numerical RGB signal range. PC Levels uses the full RGB range; TV Levels reserves the end regions. The important point is that renderer, graphics driver and display agree. This control is not a way to increase contrast intentionally.
 
@@ -62,8 +58,6 @@ Sets the relationship between black, white and the numerical RGB signal range. P
 
 ### Dither Target Bit Depth
 
-**Default:** Auto (Output Texture). **Type:** selection.
-
 Tells dithering how many output levels to target. Dithering distributes rounding errors as fine noise so smooth gradients are less likely to show visible steps. Auto derives the target from the output texture. This setting changes the quantization/dither target; it does not change the panel’s physical bit depth or add film detail.
 
 **Available options:** **Auto (Output Texture)**, **4 Bit**, **5 Bit**, **6 Bit**, **8 Bit**, **10 Bit**, **12 Bit**, **16 Bit**.
@@ -75,8 +69,6 @@ Tells dithering how many output levels to target. Dithering distributes rounding
 <a id="general-output-max-frames-in-flight"></a>
 
 ### Max Frames in Flight
-
-**Default:** 0. **Editable range:** 0–16. **Type:** whole number.
 
 Limits how much GPU/presentation work can be buffered ahead. A longer queue can help absorb short scheduling variations, but increases the time between processing an image and seeing it. Zero retains the device default. It is not the number of video frames per second and does not create intermediate frames.
 
@@ -99,14 +91,11 @@ Limits how much GPU/presentation work can be buffered ahead. A longer queue can 
 
 ### Image Analysis
 
-**Default:** Off. **Type:** On/Off switch.
-
 Enables the renderer’s picture-analysis overlay: a luminance waveform, brightness histogram, RGB parade, false-color before/after previews and a gray ramp. Before and after refer to the renderer’s color-mapping stages. These are samples of processed image data, not measurements made by a sensor on the physical screen. Subtitles are excluded from the samples.
 
 **Example:** While tone mapping HDR to SDR, look at a bright window. The before waveform may extend far above the after waveform because highlights are compressed into the SDR target. Use the gray ramp to look for gradient steps.
 
 **Keep in mind:** The waveform preserves horizontal image position; the histogram counts brightness levels; the parade separates red, green and blue. False color uses a legend: blue can simply mean a dark/low-luminance area. Temporal mixing can make before and after refer to different mixtures. SDR nit values are nominal.
-
 
 <a id="general-image-analysis-statistics-in-video-area"></a>
 
@@ -114,7 +103,7 @@ Enables the renderer’s picture-analysis overlay: a luminance waveform, brightn
 
 ### Statistics Text Size (%)
 
-**Default** 100%. **Range** 50–200%. The value scales the automatic Ctrl+J text size and is stored per display.
+The value scales the automatic Ctrl+J text size and is stored per display.
 
 Statistics and image-analysis overlays now appear on the picture. The former Statistics in Video Area setting has been removed.
 
@@ -133,8 +122,6 @@ Statistics and image-analysis overlays now appear on the picture. The former Sta
 
 ### Background Red
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the red component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. It does not tint the opaque movie itself. The three channel values work together to define one background color.
 
 **Example:** For a black surround, keep Red, Green and Blue at 0. To demonstrate the red component, set Red to 0.2 and the other two channels to 0, then view an uncovered border.
@@ -144,8 +131,6 @@ Sets the red component of the renderer background, on a normalized scale from 0 
 <a id="general-background-transparency-background-green"></a>
 
 ### Background Green
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the green component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. It does not tint the opaque movie itself. The three channel values work together to define one background color.
 
@@ -157,8 +142,6 @@ Sets the green component of the renderer background, on a normalized scale from 
 
 ### Background Blue
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the blue component of the renderer background, on a normalized scale from 0 to 1. The background is used for uncovered output areas and transparent pixels. It does not tint the opaque movie itself. The three channel values work together to define one background color.
 
 **Example:** For a black surround, keep Red, Green and Blue at 0. To demonstrate the blue component, set Blue to 0.2 and the other two channels to 0, then view an uncovered border.
@@ -168,8 +151,6 @@ Sets the blue component of the renderer background, on a normalized scale from 0
 <a id="general-background-transparency-background-transparency"></a>
 
 ### Background Transparency
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the alpha/transparency of the rendered background. Zero is opaque and one is fully transparent. Whether transparency can actually be displayed depends on how the player and presentation path use that alpha channel.
 
@@ -181,8 +162,6 @@ Sets the alpha/transparency of the rendered background. Zero is opaque and one i
 
 ### Corner Rounding
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Rounds the corners of the rendered image. Increasing the value removes a larger curved area at each corner and exposes the background or transparent region there. This is a presentation effect rather than a correction to video quality.
 
 **Example:** Compare 0 with 0.1 on a bright test image. At 0 the image retains square corners; a small positive setting produces a visibly rounded outline.
@@ -192,8 +171,6 @@ Rounds the corners of the rendered image. Increasing the value removes a larger 
 <a id="general-background-transparency-skip-target-clearing"></a>
 
 ### Skip Target Clearing
-
-**Default:** Default (Off). **Type:** selection.
 
 Allows uncovered parts of the output texture to be left uncleared instead of being filled predictably. It can avoid some clearing work, but parts not overwritten by the current video may retain old or undefined pixels.
 
@@ -207,8 +184,6 @@ Allows uncovered parts of the output texture to be left uncleared instead of bei
 
 ### Blend Against Tiles
 
-**Default:** Default (Off). **Type:** selection.
-
 Composites transparent image regions over a checkerboard. It is a visual aid for seeing transparency, similar to the checkerboard in an image editor. The light/dark tile controls below define that checkerboard.
 
 **Available options:** **Default (Off)**, **Off**, **On**.
@@ -221,8 +196,6 @@ Composites transparent image regions over a checkerboard. It is a visual aid for
 
 ### Light Tile Red
 
-**Default:** 0.93. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the red channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
 **Example:** To make the light squares neutral gray, set all three Light Tile channels to the same value. For example, 0.8 / 0.8 / 0.8 is brighter than 0.4 / 0.4 / 0.4.
@@ -232,8 +205,6 @@ Sets the red channel of the light squares used by Blend Against Tiles. Values ar
 <a id="general-background-transparency-light-tile-green"></a>
 
 ### Light Tile Green
-
-**Default:** 0.93. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the green channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
@@ -245,8 +216,6 @@ Sets the green channel of the light squares used by Blend Against Tiles. Values 
 
 ### Light Tile Blue
 
-**Default:** 0.93. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the blue channel of the light squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
 **Example:** To make the light squares neutral gray, set all three Light Tile channels to the same value. For example, 0.8 / 0.8 / 0.8 is brighter than 0.4 / 0.4 / 0.4.
@@ -256,8 +225,6 @@ Sets the blue channel of the light squares used by Blend Against Tiles. Values a
 <a id="general-background-transparency-dark-tile-red"></a>
 
 ### Dark Tile Red
-
-**Default:** 0.87. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the red channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
@@ -269,8 +236,6 @@ Sets the red channel of the dark squares used by Blend Against Tiles. Values are
 
 ### Dark Tile Green
 
-**Default:** 0.87. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the green channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
 **Example:** To make the dark squares neutral gray, set all three Dark Tile channels to the same value. For example, 0.8 / 0.8 / 0.8 is brighter than 0.4 / 0.4 / 0.4.
@@ -280,8 +245,6 @@ Sets the green channel of the dark squares used by Blend Against Tiles. Values a
 <a id="general-background-transparency-dark-tile-blue"></a>
 
 ### Dark Tile Blue
-
-**Default:** 0.87. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the blue channel of the dark squares used by Blend Against Tiles. Values are normalized from 0 to 1. Equal red, green and blue values produce a neutral gray; unequal values tint that set of squares.
 
@@ -293,15 +256,11 @@ Sets the blue channel of the dark squares used by Blend Against Tiles. Values ar
 
 ### Tile Size (pixels)
 
-**Default:** 32. **Editable range:** 2–256. **Type:** decimal value.
-
 Sets the size/repeat scale of the transparency checkerboard in output pixels. Smaller values create a fine pattern; larger values create larger squares. This affects the transparency background only.
 
 **Example:** With Blend Against Tiles enabled, compare 16 with 64. The larger value makes the checkerboard easier to see at a distance.
 
 **Keep in mind:** If no transparent region is visible, there is nothing for the checkerboard to show.
-
-
 
 <a id="general-display-mode"></a>
 
@@ -311,21 +270,15 @@ Sets the size/repeat scale of the transparency checkerboard in output pixels. Sm
 
 ### Switch Display Mode in Fullscreen
 
-**Default:** Off. **Type:** On/Off switch.
-
 Chooses a suitable display mode from Allowed Modes for fullscreen playback. The original mode is restored when playback stops or fullscreen ends. The list belongs to the selected display.
 
 **Example:** On a TV, allow the supported 23.976/24 Hz and 50/60 Hz modes you actually want to use, then compare a film in fullscreen.
 
 **Keep in mind:** Only enter modes supported by your display and connection. Refresh-rate switching and switching Windows HDR are separate settings.
 
-
-
 <a id="general-display-mode-allowed-modes"></a>
 
 ### Allowed Modes
-
-**Type:** text field.
 
 Lists the display modes that automatic fullscreen switching may select. Examples are 2160p23, 2160p24, 2160p50 and 2160p60; use the resolution appropriate for your display.
 
@@ -333,19 +286,13 @@ Lists the display modes that automatic fullscreen switching may select. Examples
 
 **Keep in mind:** The field does not create display modes that the graphics driver or display cannot provide.
 
-
-
 <a id="general-display-mode-pause-after-switching-seconds"></a>
 
 ### Pause After Switching (seconds)
 
-**Default:** 2. **Editable range:** 0–10.
-
 Allows the display time to resynchronise after a fullscreen mode change before playback continues.
 
 **Example:** If the TV stays black briefly after switching, try the default 2 seconds before increasing the delay.
-
-
 
 <a id="general-diagnostics"></a>
 
@@ -355,29 +302,21 @@ Allows the display time to resynchronise after a fullscreen mode change before p
 
 ### Diagnostic Log
 
-**Default:** Off. **Type:** On/Off switch.
-
 Arms diagnostic logging for the next player start. Restart the player, reproduce the issue, then use Save Report. Logging covers that player session and is not left enabled for subsequent starts.
 
 **Example:** For a seek-related black screen, enable the log, restart MPC-BE, open the affected file and reproduce the seek once.
 
 **Keep in mind:** Ordinary playback does not continuously record this diagnostic log. Review the saved report before posting it publicly.
 
-
-
 <a id="general-diagnostics-save-report"></a>
 
 ### Save Report
-
-**Type:** action; no persistent numerical value.
 
 Saves a diagnostic text report on the desktop. It combines renderer settings, system/player information and the available session log. If the desktop cannot be used, a save dialog offers another location.
 
 **Example:** After reproducing a bug with Diagnostic Log armed, save the report and attach the text file to your issue.
 
 **Keep in mind:** The report can contain file paths, display names and settings. Remove private information before sharing it.
-
-
 
 <a id="general-themes"></a>
 
@@ -393,7 +332,6 @@ Open **General > Appearance** to change the settings window's presentation.
 **Example:** Select Light and Blue to change the menu's background and selection colour without changing the movie.
 
 These are menu preferences. They are not display calibration settings or a way to change the image's white balance.
-
 
 ---
 

@@ -15,7 +15,7 @@ Stand **18. November 2026**. Die Anleitung orientiert sich am Entwicklungsstand.
 | [Skalierung](DE-Scaling) | Filter, Smooth Motion, RTX VSR und benutzerdefinierte Filter |
 | [Farbanpassung](DE-Color-Adjustment) | Helligkeit, Kontrast, Gamma und weitere Bildregler |
 | [Farbmanagement](DE-Color-Management) | Kalibrierung, ICC-Profile und 3D-LUTs |
-| [HDR und Farbzuordnung](DE-HDR-and-Color-Mapping) | HDR-Ausgabe, Dolby Vision, Spitzenhelligkeit, Tone- und Gamut-Mapping |
+| [HDR und Farbzuordnung](DE-HDR-and-Color-Mapping) | HDR-Ausgabe, Dolby Vision und [welche Tone-Mapping-Kurve passt](DE-HDR-and-Color-Mapping#choosing-a-tone-mapping-function) |
 | [Shader](DE-Shaders) | Mitgelieferte und eigene Shader, Einstellungen und Reihenfolge |
 | [Profile](DE-Profiles) | Anzeigen, Ordnerregeln und Sicherung der Einstellungen |
 | [Tastenkürzel](DE-Shortcuts) | Einstellungen und Renderer-Aktionen per Tastendruck |
@@ -34,6 +34,6 @@ Wähle FrankyRenderer in **MPC-BE ab 1.9.3**, **PotPlayer ab 261030 Beta (64 Bit
 
 Beim Wechsel von 1.2.1 oder älter auf einen aktuellen Nightly führe Install.cmd einmal als Administrator aus. Das entfernt das alte Installationsskript und die alte Sicherung der Registrierung.
 
-Wähle vor Änderungen die richtige Anzeige und das richtige Profil. Vergleiche dieselbe Szene in Bewegung und als Standbild. Mit **Strg+J** siehst du, welche Verarbeitung tatsächlich läuft.
+Ändere eine Einstellung nach der anderen. Vergleiche dieselbe Szene und prüfe mit **Strg+J**, welche Verarbeitung läuft.
 
 [Quellen](DE-Sources) · [Stable-Download](https://github.com/mryx007/FrankyRenderer/releases/latest) · [Nightly-Download](https://github.com/mryx007/FrankyRenderer-Nightly/releases/latest) · [Fehler melden](https://github.com/mryx007/FrankyRenderer/issues)

@@ -29,8 +29,6 @@ These are manual picture adjustments, not automatic calibration. Neutral default
 
 ### Enable Color Adjustment
 
-**Default:** On. **Type:** On/Off switch.
-
 Enables the renderer’s basic picture adjustments in this group. Brightness 0, Contrast/Saturation/Gamma 1, Hue 0 and Temperature 6500 K are the neutral starting values. The switch can be on while all controls remain neutral.
 
 **Example:** If you have experimented with several picture controls, temporarily turn this switch off to compare the untreated basic picture adjustments without resetting every value.
@@ -40,8 +38,6 @@ Enables the renderer’s basic picture adjustments in this group. Brightness 0, 
 <a id="color-adjustment-picture-controls-brightness"></a>
 
 ### Brightness
-
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
 
 Adds an offset to the picture’s signal values. This shifts dark and bright parts together; it is not a physical monitor-backlight control and not the same as HDR target brightness. Large changes can lift blacks or crush/clamp useful values.
 
@@ -53,8 +49,6 @@ Adds an offset to the picture’s signal values. This shifts dark and bright par
 
 ### Contrast
 
-**Default:** 1. **Editable range:** 0–100. **Type:** decimal value.
-
 Changes the separation of picture values. One is neutral; values above one increase contrast, while values below one flatten it. Large increases can lose distinctions near dark or bright extremes.
 
 **Example:** Compare 1 with 1.05 while watching both a dark jacket and a bright window. Keep the change only if useful detail is still visible at both ends.
@@ -64,8 +58,6 @@ Changes the separation of picture values. One is neutral; values above one incre
 <a id="color-adjustment-picture-controls-saturation"></a>
 
 ### Saturation
-
-**Default:** 1. **Editable range:** 0–100. **Type:** decimal value.
 
 Scales color intensity. One preserves the source’s saturation, zero removes color, and larger values make colors more intense. Excessive saturation can make skin, grass and bright clothing look unnatural.
 
@@ -77,8 +69,6 @@ Scales color intensity. One preserves the source’s saturation, zero removes co
 
 ### Gamma
 
-**Default:** 1. **Editable range:** 0–100. **Type:** decimal value.
-
 Changes the tonal response between black and white, primarily altering how intermediate shades are distributed. One is neutral. It does not change the source transfer metadata or physically recalibrate the monitor.
 
 **Example:** Compare a small adjustment around 1 while checking a dark face and a gray gradient. Return to 1 if the result merely hides a level/range problem.
@@ -88,8 +78,6 @@ Changes the tonal response between black and white, primarily altering how inter
 <a id="color-adjustment-picture-controls-hue-degrees"></a>
 
 ### Hue (degrees)
-
-**Default:** 0. **Editable range:** -180–180. **Type:** decimal value.
 
 Rotates the color hue relationship. Zero preserves the original colors. A small shift changes which tint a color takes on; it does not simply increase or decrease color intensity.
 
@@ -101,14 +89,11 @@ Rotates the color hue relationship. Zero preserves the original colors. A small 
 
 ### Temperature (K)
 
-**Default:** 6500. **Editable range:** 2500–6500. **Type:** decimal value.
-
 Moves the renderer’s white balance from warmer toward the unchanged reference. In this menu 6500 K preserves the original image; lower values apply a warmer appearance. The allowed range ends at 6500 K.
 
 **Example:** Compare 6500 K with 5500 K on a neutral white shirt or gray card. The lower setting makes the image warmer.
 
 **Keep in mind:** This is a video adjustment, not a measurement of your screen’s actual white point. A measured ICC profile is a different type of correction.
-
 
 ---
 

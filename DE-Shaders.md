@@ -39,15 +39,15 @@ Solange ein Shader im Hintergrund kompiliert, läuft das Video weiter. Den Zusta
 
 ## Shaderkette
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-chain-controls-disable-all-shaders"></a>**Alle Shader deaktivieren** | – | Aktion | Schaltet die Shaderkette aus. Parameterwerte und Reihenfolge bleiben gespeichert. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-chain-controls-disable-all-shaders"></a>**Alle Shader deaktivieren** | Schaltet die Shaderkette aus. Parameterwerte und Reihenfolge bleiben gespeichert. |
 
 <a id="shaders-chain-controls-automatic-order"></a>
 
 ### Automatische Reihenfolge
 
-**Standard** Ein. Ordnet geeignete Shader innerhalb ihrer Verarbeitungsstufe. Schalte die Option aus, um die Position aktiver Shader manuell zu ändern.
+Ordnet geeignete Shader innerhalb ihrer Verarbeitungsstufe. Schalte die Option aus, um die Position aktiver Shader manuell zu ändern.
 
 <a id="shaders-amd-cas"></a>
 
@@ -55,9 +55,9 @@ Solange ein Shader im Hintergrund kompiliert, läuft das Video weiter. Den Zusta
 
 Kontrastadaptive Schärfung. Vergleiche feine Texturen und harte Konturen.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-amd-cas-strength-str"></a>**Stärke (STR)** | 0,5 | 0 bis 1 | Stärke für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-amd-cas-strength-str"></a>**Stärke (STR)** | Mehr Stärke macht Konturen und Texturen klarer. Zu viel betont Rauschen und erzeugt Säume. |
 
 <a id="shaders-amd-cas-chain-position"></a>
 
@@ -69,19 +69,19 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Reduziert Säume an Kanten. Prüfe helle Ränder an dunklen Objekten.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontaler Radius (RX)** | 2 | 1 bis 4 | Horizontalen Radius für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-vertical-radius-ry"></a>**Vertikaler Radius (RY)** | 2 | 1 bis 4 | Vertikalen Radius für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-strong-edge-low-thmi"></a>**Starke Kanten: Untere Schwelle (THMI)** | 80 | 0 bis 255 | Untere Schwelle für starke Kanten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-strong-edge-high-thma"></a>**Starke Kanten: Obere Schwelle (THMA)** | 128 | 0 bis 255 | Obere Schwelle für starke Kanten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-light-edge-low-thlimi"></a>**Helle Kanten: Untere Schwelle (THLIMI)** | 50 | 0 bis 255 | Untere Schwelle für helle Kanten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-light-edge-high-thlima"></a>**Helle Kanten: Obere Schwelle (THLIMA)** | 100 | 0 bis 255 | Obere Schwelle für helle Kanten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-dark-halo-strength-str-d"></a>**Stärke dunkler Säume (STR_D)** | 1 | 0 bis 2 | Stärke dunkler Säume für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-bright-halo-strength-str-b"></a>**Stärke heller Säume (STR_B)** | 1 | 0 bis 2 | Stärke heller Säume für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-low-sensitivity-sens-l"></a>**Untere Empfindlichkeit (SENS_L)** | 50 | 0 bis 100 | Untere Empfindlichkeit für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-high-sensitivity-sens-h"></a>**Obere Empfindlichkeit (SENS_H)** | 50 | 0 bis 100 | Obere Empfindlichkeit für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-finedehalo-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | 0 | 0 bis 4 | Diagnoseansicht für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-finedehalo-horizontal-radius-rx"></a>**Horizontaler Radius (RX)** | Höher erfasst breitere Säume links und rechts von Kanten. Feine Details können weicher werden. |
+| <a id="shaders-finedehalo-vertical-radius-ry"></a>**Vertikaler Radius (RY)** | Höher erfasst breitere Säume über und unter Kanten. Feine Details können weicher werden. |
+| <a id="shaders-finedehalo-strong-edge-low-thmi"></a>**Starke Kanten: Untere Schwelle (THMI)** | Legt fest, ab welchem Kontrast eine Kante in die Maske für starke Kanten eingeht. |
+| <a id="shaders-finedehalo-strong-edge-high-thma"></a>**Starke Kanten: Obere Schwelle (THMA)** | Legt fest, ab welchem Kontrast die Maske eine Kante vollständig als stark behandelt. |
+| <a id="shaders-finedehalo-light-edge-low-thlimi"></a>**Helle Kanten: Untere Schwelle (THLIMI)** | Setzt die untere Grenze für die Maske, die hellere Kanten beim Entsäumen schützt. |
+| <a id="shaders-finedehalo-light-edge-high-thlima"></a>**Helle Kanten: Obere Schwelle (THLIMA)** | Setzt die obere Grenze für diese Maske. Zusammen mit der unteren Grenze bestimmt sie den Übergang. |
+| <a id="shaders-finedehalo-dark-halo-strength-str-d"></a>**Stärke dunkler Säume (STR_D)** | Entfernt dunkle Säume neben Kanten. Zu viel flacht gewollte Konturen ab. |
+| <a id="shaders-finedehalo-bright-halo-strength-str-b"></a>**Stärke heller Säume (STR_B)** | Entfernt helle Säume, etwa um weiße Schrift oder nach starkem Nachschärfen. |
+| <a id="shaders-finedehalo-low-sensitivity-sens-l"></a>**Untere Empfindlichkeit (SENS_L)** | Ändert am unteren Ende der Maskenschwelle, welche Bildstellen korrigiert werden. |
+| <a id="shaders-finedehalo-high-sensitivity-sens-h"></a>**Obere Empfindlichkeit (SENS_H)** | Ändert am oberen Ende der Maskenschwelle, welche Bildstellen korrigiert werden. |
+| <a id="shaders-finedehalo-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt statt des normalen Bildes die Kantenerkennung oder eine Korrekturmaske. 0 zeigt wieder das Bild. |
 
 <a id="shaders-finedehalo-chain-position"></a>
 
@@ -93,10 +93,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Dämpft Überschwingen an Kanten nach der Skalierung.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Abtastpunkte (TAP)** | 2 | 2 bis 4 | Abtastpunkte für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-anti-ringing-strength-str"></a>**Stärke (STR)** | 0,75 | 0 bis 1 | Stärke für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-anti-ringing-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie viele Nachbarpixel der Shader zur Erkennung von Säumen prüft. Mehr kostet GPU-Zeit. |
+| <a id="shaders-anti-ringing-strength-str"></a>**Stärke (STR)** | Mehr Stärke unterdrückt auffällige Säume. Zu viel kann die Kanten weicher wirken lassen. |
 
 <a id="shaders-anti-ringing-chain-position"></a>
 
@@ -108,13 +108,13 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Begrenzt lokal auffällige Pixelabweichungen. Prüfe feine Kanten und Spitzlichter.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Aus | Aus / Ein | Abtastmodus für das Bild für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Aus | Aus / Ein | Abtastmodus für Chroma für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Begrenzung beim Hochskalieren (CLIP_scale)** | 0,8 | 0 bis 1 | Begrenzung beim Hochskalieren für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chromabegrenzung (CLIP_cscale)** | 0,8 | 0 bis 1 | Chromabegrenzung für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Begrenzung beim Herunterskalieren (CLIP_dscale)** | 1 | 0 bis 1 | Begrenzung beim Herunterskalieren für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-pixelclipper-image-sampling-mode-taps-scale"></a>**Abtastmodus für das Bild (TAPS_scale)** | Wählt, wie groß der abgetastete Bereich für die Begrenzung beim Skalieren des Bildes ist. |
+| <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>**Abtastmodus für Chroma (TAPS_cscale)** | Wählt, wie groß der abgetastete Bereich für die Begrenzung beim Skalieren der Farbebene ist. |
+| <a id="shaders-pixelclipper-upscaling-limit-clip-scale"></a>**Begrenzung beim Hochskalieren (CLIP_scale)** | Begrenzt Ausreißer beim Vergrößern. Stärkere Begrenzung kann Säume entfernen und feine Konturen glätten. |
+| <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>**Chromabegrenzung (CLIP_cscale)** | Begrenzt Farbsäume beim Vergrößern der Farbebene. Zu viel kann farbige Kanten weicher machen. |
+| <a id="shaders-pixelclipper-downscaling-limit-clip-dscale"></a>**Begrenzung beim Herunterskalieren (CLIP_dscale)** | Begrenzt Ausreißer an Kanten beim Verkleinern. Zu viel schwächt feine Konturen ab. |
 
 <a id="shaders-pixelclipper-chain-position"></a>
 
@@ -136,12 +136,12 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Nutzt Helligkeitsinformationen, um Farbauflösung an Kanten zu rekonstruieren.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**Chromaversatz X (chroma_offset_x)** | 0 | -3,40282e+38 bis 3,40282e+38 | Chromaversatz X für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**Chromaversatz Y (chroma_offset_y)** | 0 | -3,40282e+38 bis 3,40282e+38 | Chromaversatz Y für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**Abstandskoeffizient (distance_coeff)** | 2 | 0 bis 3,40282e+38 | Abstandskoeffizienten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**Intensitätskoeffizient (intensity_coeff)** | 128 | 0 bis 3,40282e+38 | Intensitätskoeffizienten für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-cfl-prediction-chroma-offset-x-chroma-offset-x"></a>**Chromaversatz X (chroma_offset_x)** | Verschiebt die Referenz für die Farbrekonstruktion seitlich. Hilft bei seitlich versetzten Farbkanten. |
+| <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>**Chromaversatz Y (chroma_offset_y)** | Verschiebt die Referenz für die Farbrekonstruktion nach oben oder unten. Hilft bei vertikal versetzten Farbkanten. |
+| <a id="shaders-cfl-prediction-distance-coeff-distance-coeff"></a>**Abstandskoeffizient (distance_coeff)** | Höher gewichtet nahe Pixel stärker. Niedriger lässt weiter entfernte Pixel mehr mitbestimmen. |
+| <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>**Intensitätskoeffizient (intensity_coeff)** | Höher gewichtet Pixel mit ähnlicher Helligkeit stärker. Das kann Farbübergänge an Kanten sauberer halten. |
 
 <a id="shaders-cfl-prediction-chain-position"></a>
 
@@ -153,9 +153,9 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Rauschminderung anhand ähnlicher Bildbereiche. Prüfe, ob Filmkorn und feine Texturen erhalten bleiben.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Aus | Aus / Ein | Referenzmodus für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-nlmeans-reference-mode-ref"></a>**Referenzmodus (REF)** | Wechselt zwischen der Grundmethode und einer zusätzlichen internen Referenzberechnung für den Rauschfilter. |
 
 <a id="shaders-nlmeans-chain-position"></a>
 
@@ -167,11 +167,11 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Glättet Rauschen mit Rücksicht auf Helligkeits- oder Farbunterschiede an Kanten.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | 5 | 1 bis 9 | Abtastpunkte für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | 0,8 | 0 bis 10 | SS für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | 0,1 | 0 bis 1 | SR für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-bilateral-denoise-sample-taps-tap"></a>**Abtastpunkte (TAP)** | Bestimmt, wie weit der Filter um jedes Pixel sucht. Mehr Abtastpunkte können deutlich mehr GPU-Zeit kosten. |
+| <a id="shaders-bilateral-denoise-ss-ss"></a>**SS (SS)** | Höher gibt weiter entfernten Nachbarn mehr Einfluss. Der Rauschfilter wirkt dadurch über eine größere Fläche. |
+| <a id="shaders-bilateral-denoise-sr-sr"></a>**SR (SR)** | Höher lässt auch Pixel mit stärkerem Helligkeitsunterschied zusammenfließen. Das kann Rauschen und feine Kanten glätten. |
 
 <a id="shaders-bilateral-denoise-chain-position"></a>
 
@@ -183,9 +183,9 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Dämpft Farbrauschen. Prüfe besonders feine Farbübergänge.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-chroma-denoise-threshold-thr"></a>**Schwellenwert (THR)** | 8 | 0 bis 255 | Schwellenwert für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-chroma-denoise-threshold-thr"></a>**Schwellenwert (THR)** | Steuert, welche Farbabweichungen als Rauschen behandelt werden. Starke Korrektur kann kleine farbige Details verwischen. |
 
 <a id="shaders-chroma-denoise-chain-position"></a>
 
@@ -197,17 +197,17 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Glättet Stufen in Farbverläufen. Prüfe dunkle Übergänge und Filmkorn.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-hdeband-s-s"></a>**S (S)** | 0 | 0 bis 10 | S für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-si-si"></a>**SI (SI)** | 50 | 0 bis 100 | SI für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | 0 | 0 bis 1 | SR für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | 5 | 0 bis 10 | SW für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | 16 | 1 bis 32 | Radius für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-sparsity-sparsity"></a>**Abtastlücken (SPARSITY)** | 2 | 0 bis 10 | Abtastlücken für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-directions-directions"></a>**Richtungen (DIRECTIONS)** | 8 | 1 bis 8 | Richtungen für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-run-start-run-start"></a>**Startwert der Folge (RUN_START)** | Ein | Aus / Ein | Startwert der Folge für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-hdeband-tolerance-tolerance"></a>**Toleranz (TOLERANCE)** | 0 | 0 bis 0,1 | Toleranz für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-hdeband-s-s"></a>**S (S)** | Höher gibt weiter entfernten Pixeln weniger Einfluss bei der Glättung. |
+| <a id="shaders-hdeband-si-si"></a>**SI (SI)** | Höher bevorzugt ähnlich helle Pixel. Niedriger mischt mehr unterschiedliche Helligkeiten. |
+| <a id="shaders-hdeband-sr-sr"></a>**SR (SR)** | Höher lässt die Suche eher weiterlaufen, wenn ein Pixel nicht zum bisherigen Verlauf passt. |
+| <a id="shaders-hdeband-sw-sw"></a>**SW (SW)** | Höher gewichtet das Originalpixel stärker. Die Nachbarpixel verändern es dann weniger. |
+| <a id="shaders-hdeband-radius-radius"></a>**Radius (RADIUS)** | Höher erlaubt mehr Suchschritte nach außen. Das kann breitere Stufen glätten und kostet mehr GPU-Zeit. |
+| <a id="shaders-hdeband-sparsity-sparsity"></a>**Abtastlücken (SPARSITY)** | Höher setzt die Abtastpunkte weiter auseinander. Der Filter erreicht damit einen größeren Bereich. |
+| <a id="shaders-hdeband-directions-directions"></a>**Richtungen (DIRECTIONS)** | Mehr Richtungen prüfen Verläufe gleichmäßiger, brauchen aber mehr GPU-Zeit. |
+| <a id="shaders-hdeband-run-start-run-start"></a>**Startwert der Folge (RUN_START)** | Bestimmt, wie die ersten Abtastpunkte bei der Suche nach einem gleichmäßigen Verlauf bewertet werden. |
+| <a id="shaders-hdeband-tolerance-tolerance"></a>**Toleranz (TOLERANCE)** | Höher erkennt auch unruhigere Verläufe als glatt. Zu viel kann Textur mitglätten. |
 
 <a id="shaders-hdeband-chain-position"></a>
 
@@ -219,17 +219,17 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Alternative zur Reduktion von Banding mit optionalem Korn.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-neo-f3kdb-range-range"></a>**Bereich (RANGE)** | 15 | 1 bis 64 | Bereich für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-grain-grain"></a>**Körnung (GRAIN)** | 0 | 0 bis 1 | Körnung für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | Aus | Aus / Ein | GRAD für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Mittlerer Schwellenwert (THR_AVG)** | 0,015 | 0 bis 1 | Mittleren Schwellenwert für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximaler Schwellenwert (THR_MAX)** | 0,015 | 0 bis 1 | Maximalen Schwellenwert für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Zentraler Schwellenwert (THR_MID)** | 0,015 | 0 bis 1 | Zentralen Schwellenwert für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Kombinierter Schwellenwert (THR_ALL)** | Aus | Aus / Ein | Kombinierten Schwellenwert für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | 1,5 | 1 bis 4 | AB für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | 0,15 | 0 bis 1 | AM für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-neo-f3kdb-range-range"></a>**Bereich (RANGE)** | Höher sucht weiter entfernt nach Vergleichspixeln. Das kann breite Stufen glätten, aber auch über echte Kanten hinweg greifen. |
+| <a id="shaders-neo-f3kdb-grain-grain"></a>**Körnung (GRAIN)** | Fügt feine künstliche Körnung hinzu, die verbliebene Farbstufen kaschiert. |
+| <a id="shaders-neo-f3kdb-grad-grad"></a>**GRAD (GRAD)** | Passt die Glättung an die Richtung und Stärke des örtlichen Farbverlaufs an. |
+| <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>**Mittlerer Schwellenwert (THR_AVG)** | Höher glättet auch größere Abweichungen von der Umgebung. Feine Texturen können dabei verloren gehen. |
+| <a id="shaders-neo-f3kdb-maximum-threshold-thr-max"></a>**Maximaler Schwellenwert (THR_MAX)** | Begrenzt, wie stark ein einzelner Nachbar abweichen darf, bevor er bei der Glättung ausgeschlossen wird. |
+| <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>**Zentraler Schwellenwert (THR_MID)** | Prüft Nachbarn paarweise. Das hilft, echte Kanten von gleichmäßigen Verläufen zu unterscheiden. |
+| <a id="shaders-neo-f3kdb-combined-threshold-thr-all"></a>**Kombinierter Schwellenwert (THR_ALL)** | Verwendet den Durchschnittsschwellenwert auch für die Maximum- und Paarprüfung. |
+| <a id="shaders-neo-f3kdb-ab-ab"></a>**AB (AB)** | Bestimmt bei aktivem GRAD, wie stark passende Farbverläufe die Glättung erleichtern. |
+| <a id="shaders-neo-f3kdb-am-am"></a>**AM (AM)** | Bestimmt bei aktivem GRAD, wie ähnlich die Richtungen zweier Verläufe für die Zusatzkorrektur sein müssen. |
 
 <a id="shaders-neo-f3kdb-chain-position"></a>
 
@@ -241,12 +241,12 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Verstärkt lokale Details. Prüfe Textur und zusätzliche Säume.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | 2 | 1 bis 8 | Radius für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularisierung (EPS)** | 0,004 | 0,001 bis 0,1 | Regularisierung für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Unterabtastung (SUBSAM)** | 2 | 1 bis 4 | Unterabtastung für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-guided-detail-enhance-strength-str"></a>**Stärke (STR)** | 0,5 | 0 bis 5 | Stärke für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-guided-detail-enhance-radius-rad"></a>**Radius (RAD)** | Höher vergrößert die Umgebung, aus der der Shader Details ableitet. Dadurch werden größere Strukturen erfasst. |
+| <a id="shaders-guided-detail-enhance-regularization-eps"></a>**Regularisierung (EPS)** | Höher glättet die Basis stärker. Dadurch ändert sich, welche feinen Strukturen als Details hervorgehoben werden. |
+| <a id="shaders-guided-detail-enhance-subsampling-subsam"></a>**Unterabtastung (SUBSAM)** | Höher rechnet mit weniger Abtastpunkten. Das spart GPU-Zeit, kann aber feine Details ungenauer erfassen. |
+| <a id="shaders-guided-detail-enhance-strength-str"></a>**Stärke (STR)** | Höher hebt Texturen stärker hervor. Rauschen und Säume können ebenfalls deutlicher werden. |
 
 <a id="shaders-guided-detail-enhance-chain-position"></a>
 
@@ -258,17 +258,17 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Verstärkt lokalen Kontrast. Schatten und Lichter haben eigene Stärkeregler.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | 4 | 1 bis 5 | Radius für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-shift-shift"></a>**Verschiebung (SHIFT)** | 2 | 1 bis 5 | Verschiebung für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-strength-str"></a>**Stärke (STR)** | 0,4 | 0 bis 1 | Stärke für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-shadow-strength-strd"></a>**Stärke in den Tiefen (STRD)** | 0,4 | 0 bis 1 | Stärke in den Tiefen für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-highlight-strength-strl"></a>**Stärke in den Lichtern (STRL)** | 0 | 0 bis 1 | Stärke in den Lichtern für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | 3 | 1 bis 7 | BM für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | 50 | 0 bis 255 | CD für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | 205 | 0 bis 255 | CL für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
-| <a id="shaders-clarity-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | 0 | 0 bis 2 | Diagnoseansicht für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-clarity-radius-rad"></a>**Radius (RAD)** | Wählt, wie groß die Strukturen sind, deren Kontrast der Shader bearbeitet. |
+| <a id="shaders-clarity-shift-shift"></a>**Verschiebung (SHIFT)** | Höher tastet weiter vom Pixel entfernt ab. Der lokale Kontrast wirkt dadurch auf größere Strukturen. |
+| <a id="shaders-clarity-strength-str"></a>**Stärke (STR)** | Höher betont Strukturen und Texturen. Zu viel lässt das Bild hart wirken. |
+| <a id="shaders-clarity-shadow-strength-strd"></a>**Stärke in den Tiefen (STRD)** | Verstärkt den lokalen Kontrast in Schatten. Zu viel macht dunkles Rauschen sichtbarer. |
+| <a id="shaders-clarity-highlight-strength-strl"></a>**Stärke in den Lichtern (STRL)** | Verstärkt den lokalen Kontrast in Lichtern. Zu viel erzeugt Säume oder überzeichnet Texturen. |
+| <a id="shaders-clarity-bm-bm"></a>**BM (BM)** | Wählt die Art der Überblendung, etwa Weiches Licht oder Multiplizieren. Die Zahl steht für einen Modus. |
+| <a id="shaders-clarity-cd-cd"></a>**CD (CD)** | Bestimmt, in welchen dunklen Tönen die Maske den Clarity-Effekt abschwächt. |
+| <a id="shaders-clarity-cl-cl"></a>**CL (CL)** | Bestimmt, in welchen hellen Tönen die Maske den Clarity-Effekt abschwächt. |
+| <a id="shaders-clarity-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die herausgearbeiteten Details oder die Schutzmaske. 0 zeigt das normale Bild. |
 
 <a id="shaders-clarity-chain-position"></a>
 
@@ -290,9 +290,9 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Zweifache Hochskalierung für fotografisches Material mit optionaler Schärfung.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Aus | Aus / Ein | Nachschärfen für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-aiupscale-photo-2x-sharpen-sharp"></a>**Nachschärfen (SHARP)** | Schaltet zusätzliche Schärfung beim Hochskalieren ein. Lass sie aus, wenn Haut oder Schrift zu hart wirkt. |
 
 <a id="shaders-aiupscale-photo-2x-chain-position"></a>
 
@@ -364,10 +364,10 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Verfeinert das Verkleinern anhand lokaler Bildstruktur. Mitchell eignet sich als Ausgangspunkt. Überschärfung (THR) ergänzt die Schärfung.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | 0 | 0 bis 1 | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
-| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Aus | Aus / Ein | Diagnoseansicht für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-ssimdownscaler-oversharp-thr"></a><a id="shaders-ssimdownscaler-threshold-thr"></a>**Überschärfung (THR)** | Zusätzliche Schärfe zu SSIM. 0 ist die Vorgabe des Autors. |
+| <a id="shaders-ssimdownscaler-debug-view-debug"></a>**Diagnoseansicht (DEBUG)** | Zeigt die Stärke der Korrektur in Rot und Blau. 0 zeigt wieder das normal skalierte Bild. |
 
 <a id="shaders-ssimdownscaler-chain-position"></a>
 
@@ -379,9 +379,9 @@ Die [Reihenfolge](#shaders-chain-controls-automatic-order) legt fest, wann der a
 
 Detailerhaltendes Verkleinern. Prüfe Bewegungen in Bereichen mit regelmäßigem Muster.
 
-| Einstellung | Standard | Bereich oder Auswahl | Funktion |
-| --- | --- | --- | --- |
-| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | 1 | 0 bis 3 | LBD für diesen Shader anpassen. Der Standardwert entspricht der Vorgabe des Shaderautors. |
+| Einstellung | Was sie bewirkt |
+| --- | --- |
+| <a id="shaders-dpid-lbd-lbd"></a>**LBD (LBD)** | Höher gewichtet auffällige Abweichungen stärker, damit sie beim Verkleinern sichtbar bleiben. |
 
 <a id="shaders-dpid-chain-position"></a>
 

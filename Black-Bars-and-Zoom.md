@@ -30,15 +30,11 @@ These controls detect bars encoded inside the video. They do not recover picture
 
 ### Vertical Image Position
 
-**Default** Center. **Options** Center, Bottom and Top.
-
 Moves the active picture vertically within the video area while preserving scale. Center retains the player's normal positioning. Bottom and Top align the active picture to the corresponding edge when it fits vertically. Enable Detect Hardcoded Black Bars to identify the active picture in videos with encoded bars. When Protect Burned-in Subtitles is enabled, detected text in a cropped or off-screen bar can be shown at its original screen edge, above or below the picture.
 
 <a id="black-bars-zoom-detection-zoom-detect-hardcoded-black-bars"></a>
 
 ### Detect Hardcoded Black Bars
-
-**Default:** Off. **Type:** On/Off switch.
 
 Analyzes decoded image pixels to find bars that are encoded inside the video. These are different from the empty borders a player adds when it fits a movie into a screen. Detection describes the active picture rectangle. It looks for top and bottom bars and limits the crop to the shallower side when judging the two edges so a dark area on one side does not enlarge the crop.
 
@@ -50,8 +46,6 @@ Analyzes decoded image pixels to find bars that are encoded inside the video. Th
 
 ### Crop Black Bars
 
-**Default:** On. **Type:** On/Off switch.
-
 Uses the detected active rectangle instead of keeping encoded black margins as part of the image. The remaining picture is then fitted according to Zoom Mode.
 
 **Example:** With detection enabled, turn Crop on for a letterboxed film. The actual scene can become larger because the encoded empty top/bottom rows are no longer part of the fitted rectangle.
@@ -61,8 +55,6 @@ Uses the detected active rectangle instead of keeping encoded black margins as p
 <a id="black-bars-zoom-detection-zoom-protect-burned-in-subtitles"></a>
 
 ### Protect Burned-in Subtitles
-
-**Default:** On. **Type:** On/Off switch.
 
 Preserves or restores bar content that looks like burned-in subtitles. When the new image position crops or moves a subtitle bar off-screen, the renderer can redraw the detected bar at the relevant top or bottom screen edge. This protects subtitles that are physically part of the decoded picture, rather than separate subtitle overlays.
 
@@ -76,8 +68,6 @@ Preserves or restores bar content that looks like burned-in subtitles. When the 
 
 ### Zoom Mode
 
-**Default:** Fit (Keep All Content). **Type:** selection.
-
 Fit preserves the entire detected active image inside the output, allowing borders when aspect ratios differ. Fill covers the output area and can crop real picture content at the edges.
 
 **Available options:** **Fit (Keep All Content)**, **Fill (May Crop Content)**.
@@ -90,8 +80,6 @@ Fit preserves the entire detected active image inside the output, allowing borde
 
 ### Black Threshold
 
-**Default:** 2. **Editable range:** 0–10. **Type:** decimal value.
-
 Sets how dark pixels must be to qualify as a detected bar, expressed as a percentage of the decoded SDR-white reference used by the detector. A higher threshold can accept slightly raised/compressed black, but also risks mistaking dark picture content for a bar.
 
 **Example:** If encoded bars are dark gray rather than pure black, compare the default 2 with a modest increase such as 3. Test a dark scene with real objects near the edges.
@@ -102,15 +90,11 @@ Sets how dark pixels must be to qualify as a detected bar, expressed as a percen
 
 ### Detection Stability (seconds)
 
-**Default:** 2. **Editable range:** 0–10. **Type:** decimal value.
-
 Sets how long a new crop must persist before it is accepted as stable. The detector ignores small changes around half a percent of image height. Its separate checks for a larger picture or possible text also filter out brief changes. Longer values reduce zoom changes caused by fades or short dark shots; shorter values react faster to genuine aspect-ratio changes.
 
 **Example:** Compare 2 seconds with 0.5 on a scene transition. The shorter setting reacts faster but may also follow temporary dark areas.
 
 **Keep in mind:** A visible delay after starting a movie can be intentional detection stability rather than a playback fault.
-
-
 
 <a id="black-bars-zoom-detection-and-changing-aspect-ratios"></a>
 
@@ -121,7 +105,6 @@ The current menu puts these controls under **Processing > Black Bars / Zoom**. D
 The former **Keep a Stable Zoom** control has been removed. An opening logo without bars could otherwise prevent correct bar detection for the rest of a film. Use the remaining detection, crop, zoom and subtitle-protection controls for changing aspect ratios.
 
 **Example:** Compare the opening logo and the main feature before changing thresholds. A bar detector should not crop a dark scene merely because part of it looks black.
-
 
 ---
 

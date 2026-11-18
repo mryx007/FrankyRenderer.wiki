@@ -41,8 +41,6 @@ There are two HDR output modes: pass HDR to the display or tone map HDR to SDR. 
 
 ### HDR Mode
 
-**Default:** Tone Map HDR to SDR. **Type:** selection.
-
 Chooses the HDR output route. Passthrough HDR to Display preserves HDR for the display to map. Tone Map HDR to Display Peak keeps HDR output but rolls highlights into HDR Target Peak; this suits displays that need the renderer to perform the roll-off. Tone Map HDR to SDR fits the video into the SDR output range.
 
 **Available options:** **Passthrough HDR to Display**, **Tone Map HDR to Display Peak**, **Tone Map HDR to SDR**.
@@ -57,8 +55,6 @@ Chooses the HDR output route. Passthrough HDR to Display preserves HDR for the d
 
 ### SDR Target Brightness (nits)
 
-**Default:** 203. **Editable range:** 40–1000. **Type:** decimal value.
-
 Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SDR mapping. A nit is one candela per square metre. This number tells the renderer what output brightness scale to aim for; it does not physically set the monitor backlight or measure your screen.
 
 **Example:** If a display is calibrated around 120 nits for SDR viewing, compare a matching 120-nit target with the default 203 using HDR-to-SDR material. Judge highlight detail and overall balance in the actual viewing environment.
@@ -69,42 +65,35 @@ Sets the nominal target/reference luminance used for SDR rendering and HDR-to-SD
 
 ### Tone Mapping Function
 
-**Default:** Auto (Metadata). **Type:** selection.
-
 Selects the curve that fits source luminance into the output range. Start with **Auto (Metadata)** in most cases.
 
 <a id="choosing-a-tone-mapping-function"></a>
 
 #### Which tone mapping function should I choose?
 
-- **HDR on an HDR display with its own tone mapping:** HDR passthrough leaves this adjustment to the display. The curves below apply when converting HDR to SDR or mapping HDR to the display's target peak.
-- **HDR10+ with dynamic metadata:** Leave **Auto (Metadata)** selected. FrankyRenderer chooses **ST 2094-40** when it receives HDR10+ metadata with a target luminance and the separate **Tone Mapping Metadata** setting is also on Auto.
-- **Standard HDR10 on an HDR display:** Start with **Auto (Metadata)**, which defaults to **Spline** here. Compare **BT.2390** if you are mapping to the display peak and want to roll off bright highlights while keeping much of the image close to its original brightness.
-- **HDR on an SDR display:** Start with **Auto (Metadata)**. If faces or midtones look too dark, or bright surfaces lose texture, compare **BT.2446A**, which was designed for HDR-to-SDR conversion.
+**Start with Auto (Metadata).** For HDR on an SDR display, compare it with **BT.2446A**. With HDR passthrough, the display handles tone mapping.
 
-| Option | When to use it | What to look for |
-| --- | --- | --- |
-| **Auto (Metadata)** | Everyday playback and a mix of HDR10 and HDR10+ sources. | Spline is the default in the mapping path. Suitable HDR10+ metadata can trigger ST 2094-40. The **Tone mapping** row in **Ctrl+J** shows the selected function and target luminance when available. |
-| **Spline** | To use the same curve family across sources or deliberately tune Spline Contrast. | The curve adapts to available scene-average brightness. Higher Spline Contrast can give midtones more contrast at the expense of room for highlight and shadow detail. |
-| **BT.2390** | When mostly the brightest areas, such as clouds or reflections, need to fit a lower HDR peak. | Part of the curve is linear, followed by a smooth highlight roll-off. At a much lower target, compare Spline or, for SDR, BT.2446A. |
-| **BT.2446A** | When converting HDR to SDR and looking for a purpose-built alternative to Spline. | Check skin tones and texture in bright surfaces. The curve can change the brightness balance of the whole image. |
-| **Reinhard** | To compare a simple curve that increases compression gradually. | It acts across a broad brightness range. Midtones can look subdued and the image flatter. |
-| **Mobius** | When Reinhard changes lower luminance too much and you want compression to start at an adjustable knee. | Check whether bright surfaces remain distinct. Spline and BT.2390 are more practical everyday comparisons. |
-| **Hable** | To try a deliberately filmic curve. | Average brightness can change markedly. Check faces and shadows as well as highlights. |
-| **ST 2094-40 (HDR10+)** | To select the HDR10+ curve explicitly for comparison with Spline. Auto usually suffices for compatible sources. | libplacebo adapts the authored curve to the target luminance when it is available. Otherwise it computes a fallback curve. |
-| **ST 2094-10** | To compare an alternative adaptive curve that considers scene-average luminance as well as the minimum and maximum. | Compare bright and dark scenes. The separate **Use Dolby Vision** setting controls Dolby Vision processing. |
-| **Clip** | As a reference to see which bright details are lost without compression. | Values above the target limit are cut off. A bright cloud can become a flat white patch. |
-| **Gamma** | To compare an older curve with a relatively abrupt transition. | The knee controls where compression starts. The picture can look muted. |
-| **Linear** | To compare uniform scaling of the entire range on the perceptual PQ scale. | Midtones move along with highlights. A large peak difference can change average brightness substantially. |
-| **Linear Light** | For a small range adjustment where you want approximately proportional scaling of luminance. | Strong HDR-to-SDR compression can darken the whole image considerably. |
+| Function | When to use it and what changes |
+| --- | --- |
+| **Auto (Metadata)** | First choice. Usually uses Spline and switches to ST 2094-40 when suitable HDR10+ metadata arrives. Check **Ctrl+J → Tone mapping** for the selected curve. |
+| **Spline** | To use one curve across sources, including HDR10+. It smooths highlight transitions. **Spline Contrast** trades stronger midtones against highlight and shadow detail. |
+| **BT.2390** | When clouds or reflections are too bright on an HDR screen and the rest already looks right. It rolls off bright peaks gently. |
+| **BT.2446A** | For HDR→SDR. Compare with Auto if faces look too dark or bright surfaces lose detail. |
+| **Reinhard** | For gradual compression. It softens peaks and can subdue midtones. |
+| **Mobius** | If Reinhard changes too much of the image. It largely preserves darker values up to an adjustable knee. |
+| **Hable** | For a filmic brightness curve. It can darken faces and shadows noticeably. |
+| **ST 2094-40 (HDR10+)** | Uses the supplied HDR10+ curve and adapts it to the target peak. libplacebo uses a fallback when that curve is missing. |
+| **ST 2094-10** | An alternative for scene comparisons. It uses scene-average brightness to shape the curve. |
+| **Clip** | To see what detail is lost without a smooth roll-off. Everything above the target limit is capped at the same brightness. |
+| **Gamma** | An older comparison curve. It has a more abrupt transition and can make the image look flatter. |
+| **Linear** | Scales the whole range on the perceptual HDR scale (PQ). This can noticeably change midtones too. |
+| **Linear Light** | For small target-peak changes. It scales luminance proportionally and can make HDR-to-SDR output very dark. |
 
-**How to compare:** Pause on a shot with a face and a bright window. Keep the HDR mode, target luminance, peak detection and curve parameters fixed. Change only the function and check window detail, skin tones and shadows. Then watch a scene change in motion. [libplacebo tone mapping documentation](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
+**Quick test:** Pause on a face next to a bright window. Change only the curve. Do skin tones look natural, and can you still see detail in the window? [libplacebo tone mapping documentation](https://github.com/haasn/libplacebo/blob/29a56f9290bacc3f7c6bd899ac7a64ec4e68c8e2/docs/options.md#tone_mappingfunction)
 
 <a id="hdr-color-mapping-hdr-output-gamut-mapping-function"></a>
 
 ### Gamut Mapping Function
-
-**Default:** Default (libplacebo). **Type:** selection.
 
 Selects how colors outside the output display’s representable color range are fitted into it. This is distinct from fitting brightness. A mapping can preserve some colors exactly, compress saturation smoothly, or deliberately highlight out-of-range areas.
 
@@ -132,21 +121,15 @@ Selects how colors outside the output display’s representable color range are 
 
 ### HDR Target Peak (0 = Auto)
 
-**Default:** 0. **Editable range:** 0–10000.
-
 Sets the target luminance in nits for Tone Map HDR to Display Peak. Auto uses the peak reported by Windows for the display.
 
 **Example:** Use 0 first. If the reported peak does not match a calibrated display, enter an appropriate measured value and compare a bright highlight pattern.
 
 **Keep in mind:** This is a target for the HDR roll-off, not the brightness of the SDR desktop and not proof of the panel's measured peak.
 
-
-
 <a id="hdr-color-mapping-hdr-output-switch-windows-hdr"></a>
 
 ### Switch Windows HDR
-
-**Default:** Do Not Change. **Type:** selection.
 
 Optionally manages Windows HDR during playback and restores the previous state afterwards. Do Not Change leaves Windows as it is. Turn On enables HDR for relevant playback. Turn On/Off also turns HDR off for SDR playback. Fullscreen variants apply only while fullscreen. SDR using RTX Video HDR still needs Windows HDR on.
 
@@ -156,13 +139,9 @@ Optionally manages Windows HDR during playback and restores the previous state a
 
 **Keep in mind:** This is separate from display refresh-rate switching. The default is Do Not Change; unexpected desktop colour changes should first be checked against this setting.
 
-
-
 <a id="hdr-color-mapping-hdr-output-rtx-video-hdr"></a>
 
 ### RTX Video HDR
-
-**Default:** Off. **Type:** On/Off switch.
 
 Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR and RTX Video HDR in the NVIDIA app must be enabled. It is not needed to make an already-HDR source become HDR. It can work at native image size, independently of VSR upscaling.
 
@@ -170,12 +149,11 @@ Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR an
 
 **Keep in mind:** VSR remains available if the HDR request or validation fails. A failure line names the operation and code; white-validation failures can also show attempts and the sampled white value. The renderer checks initialization with complete NV12/P010 pictures and distinct warm-up frame numbers.
 
-
 <a id="hdr-color-mapping-hdr-output-use-dolby-vision"></a>
 
 ### Use Dolby Vision
 
-**Default** On. Turn it off to play Dolby Vision Profile 7 or 8 using the compatible HDR10 or HLG base layer. Profile 5 continues to use Dolby Vision processing. The selected HDR output mode still determines the output route. Check the Dolby Vision line in Ctrl+J to see the playback path.
+Turn it off to play Dolby Vision Profile 7 or 8 using the compatible HDR10 or HLG base layer. Profile 5 continues to use Dolby Vision processing. The selected HDR output mode still determines the output route. Check the Dolby Vision line in Ctrl+J to see the playback path.
 
 <a id="hdr-color-mapping-hdr-peak-detection"></a>
 
@@ -192,8 +170,6 @@ Requests the NVIDIA driver's SDR-to-HDR conversion for SDR video. Windows HDR an
 
 ### Enable Peak Detection
 
-**Default:** On. **Type:** On/Off switch.
-
 Measures brightness statistics from the video so tone mapping can respond to the actual scene rather than relying only on a single maximum for the whole title. It can help when static metadata is missing or unrepresentative.
 
 **Example:** Compare a dark indoor scene followed by a bright outdoor scene. With peak-aware mapping, the renderer can use different brightness information for those scenes.
@@ -203,8 +179,6 @@ Measures brightness statistics from the video so tone mapping can respond to the
 <a id="hdr-color-mapping-hdr-peak-detection-allow-delayed-peak-detection"></a>
 
 ### Allow Delayed Peak Detection
-
-**Default:** Off. **Type:** On/Off switch.
 
 Allows the brightness measurement to be used up to one frame later. This can reduce synchronization overhead, but the previous measurement may be wrong for the first frame after a strong scene cut.
 
@@ -216,8 +190,6 @@ Allows the brightness measurement to be used up to one frame later. This can red
 
 ### Smoothing Period
 
-**Default:** 20. **Editable range:** 0–1000. **Type:** decimal value.
-
 Smooths frame-to-frame changes in measured brightness so small variations do not continually change tone mapping. The library expresses its smoothing period in frames/filter terms, not seconds and not a fixed waiting delay. Zero disables this smoothing.
 
 **Example:** Compare 20 with 40 on a shot containing flickering small highlights. The larger value reacts more gently, but can adapt more slowly unless scene-change detection intervenes.
@@ -227,8 +199,6 @@ Smooths frame-to-frame changes in measured brightness so small variations do not
 <a id="hdr-color-mapping-hdr-peak-detection-scene-threshold-low"></a>
 
 ### Scene Threshold Low
-
-**Default:** 1. **Editable range:** 0–100. **Type:** decimal value.
 
 Sets the lower boundary at which a difference between current and averaged brightness begins to disable peak-measurement smoothing. The units are percentage points in PQ encoding, not a percentage of ordinary RGB pixel values.
 
@@ -240,8 +210,6 @@ Sets the lower boundary at which a difference between current and averaged brigh
 
 ### Scene Threshold High
 
-**Default:** 3. **Editable range:** 0–100. **Type:** decimal value.
-
 Sets the upper boundary of the smooth transition into fast scene-change response. Above this brightness difference, the normal smoothing is bypassed more fully. It works as a pair with Scene Threshold Low.
 
 **Example:** With Low 1, compare High 3 with 4 on cuts and fades. A higher upper threshold generally requires a larger change before smoothing is fully bypassed.
@@ -251,8 +219,6 @@ Sets the upper boundary of the smooth transition into fast scene-change response
 <a id="hdr-color-mapping-hdr-peak-detection-percentile"></a>
 
 ### Percentile
-
-**Default:** 100. **Editable range:** 0–100. **Type:** decimal value.
 
 Chooses which upper brightness percentile represents the scene peak. At 100 the brightest measured pixel is used; the library also treats 0 as maximum rather than “no peak”. Slightly below 100 can stop a tiny exceptional pixel from dominating the whole scene.
 
@@ -264,8 +230,6 @@ Chooses which upper brightness percentile represents the scene peak. At 100 the 
 
 ### Black Cutoff
 
-**Default:** 1. **Editable range:** 0–100. **Type:** decimal value.
-
 Smoothly excludes values below a very low PQ-encoded brightness threshold from the peak-analysis statistics. It helps prevent almost-black areas and encoded bars from distorting adaptation. Zero disables this cutoff.
 
 **Example:** Use a mostly black shot with a dim object. Compare the default 1 with 0 and watch whether the mapping becomes unstable or excessively dark.
@@ -276,18 +240,17 @@ Smoothly excludes values below a very low PQ-encoded brightness threshold from t
 
 ### Show Clipping
 
-**Default:** Off. **Type:** On/Off switch.
-
 Enables a diagnostic indication of values that fall outside the target mapping range. It helps investigate which parts of the processed image may need compression or clipping rather than trying to judge everything from a normal-looking picture.
 
 **Example:** Turn it on briefly for a bright HDR-to-SDR scene and compare the marked areas while changing the tone curve. Turn it off before normal viewing.
 
 **Keep in mind:** The overlay is based on renderer values and target assumptions. It is not a sensor reading of what the panel physically clips, and pure passthrough bypasses this mapping diagnostic.
 
-
 <a id="hdr-color-mapping-tone-mapping-knee"></a>
 
 ## Tone Mapping Knee
+
+The knee is the point around which the curve changes shape. Spline and the adaptive ST 2094 curves can move it from scene to scene. If you are mainly losing bright detail, start by [comparing the curves](#choosing-a-tone-mapping-function).
 
 <details>
 <summary>Sources and implementation references</summary>
@@ -300,61 +263,31 @@ Enables a diagnostic indication of values that fall outside the target mapping r
 
 ### Knee Adaptation
 
-**Default:** 0.4. **Editable range:** 0–1. **Type:** decimal value.
-
-Controls how strongly compatible tone curves adapt their knee to the relationship between scene-average brightness and target brightness. The knee is the transition into highlight compression. It is used by Spline and ST 2094-based knee determination.
-
-**Example:** With Spline selected, compare 0.4 and 0.6 across a dark scene and a bright scene. Look for changes in scene balance, not just the single brightest pixel.
-
-**Keep in mind:** A value of 0 suppresses that average-brightness adaptation; 1 makes it fully adaptive. It is not the same as enabling/disabling measured peak detection.
+Higher values adapt the brightness around the transition more strongly to the target range. Lower values keep it closer to the source. With Spline, compare a face in a dark scene and in a bright one.
 
 <a id="hdr-color-mapping-tone-mapping-knee-knee-minimum"></a>
 
 ### Knee Minimum
 
-**Default:** 0.1. **Editable range:** 0–0.5. **Type:** decimal value.
-
-Sets the lower limit for the adaptive knee in normalized PQ space. It is a boundary on curve behavior, not a value in nits. The knee cannot adapt below this limit.
-
-**Example:** Keep the default initially. If deliberately tuning Spline, compare a small change such as 0.1 to 0.15 while watching whether compression starts differently in darker scenes.
-
-**Keep in mind:** The validator requires a value strictly above 0 and below 0.5. Knee Default must remain between Minimum and Maximum.
+Limits how far down the adaptive knee can move. Raise it if you want to keep the transition from moving deep into the shadows in dark scenes.
 
 <a id="hdr-color-mapping-tone-mapping-knee-knee-maximum"></a>
 
 ### Knee Maximum
 
-**Default:** 0.8. **Editable range:** 0.5–1. **Type:** decimal value.
-
-Sets the upper limit for the adaptive knee in normalized PQ space. It constrains how far the highlight-compression transition may move as scene statistics change.
-
-**Example:** Compare 0.8 with 0.75 on a bright scene using a compatible curve. Check both midtone contrast and bright-cloud structure.
-
-**Keep in mind:** The validator requires a value strictly above 0.5 and below 1, even though the number field includes the boundary values.
+Limits how far up the adaptive knee can move. Lower it if you want to keep the transition from moving far into the highlights in bright scenes.
 
 <a id="hdr-color-mapping-tone-mapping-knee-knee-default"></a>
 
 ### Knee Default
 
-**Default:** 0.4. **Editable range:** 0–1. **Type:** decimal value.
-
-Provides a fallback knee when usable scene-average brightness is unavailable. It is not a separate extra tone-mapping pass; it is one of the constants used to construct the selected compatible curve.
-
-**Example:** When experimenting with unreliable metadata, keep Minimum 0.1 and Maximum 0.8 and compare a small change around Default 0.4.
-
-**Keep in mind:** It must lie inside the minimum/maximum limits. With reliable adaptive information, it may not determine the actual knee in a given scene.
+Places the knee when scene-average brightness is unavailable. A higher value moves this fallback point toward brighter tones. Keep the fallback between the minimum and maximum.
 
 <a id="hdr-color-mapping-tone-mapping-knee-bt-2390-knee-offset"></a>
 
 ### BT.2390 Knee Offset
 
-**Default:** 1. **Editable range:** 0.5–2. **Type:** decimal value.
-
-Adjusts the shoulder/knee offset of BT.2390 tone mapping. It affects where and how that curve rolls bright values into the output range. It has no reason to alter an unrelated curve such as Reinhard.
-
-**Example:** Select BT.2390 explicitly, then compare the library default 1 with the specification-oriented value 0.5 on a bright-window scene.
-
-**Keep in mind:** Return to the reset value if you do not have a specific curve-design objective. Do not confuse this with the source’s HDR metadata.
+Works with BT.2390. Raise it to start compressing at lower brightness levels. Lower it to keep more midtones and bright tones closer to the source before the roll-off.
 
 <a id="hdr-color-mapping-tone-mapping-constants"></a>
 
@@ -371,8 +304,6 @@ Adjusts the shoulder/knee offset of BT.2390 tone mapping. It affects where and h
 
 ### Spline Slope Tuning
 
-**Default:** 1.5. **Editable range:** 0–10. **Type:** decimal value.
-
 Adjusts how strongly Spline changes its slope in response to scene characteristics. This changes the shape/balance of the Spline curve rather than applying a simple global brightness offset.
 
 **Example:** With Spline active, compare 1.5 and 1.2 on two scenes with different average brightness. Inspect whether highlight compression and midtones remain natural.
@@ -382,8 +313,6 @@ Adjusts how strongly Spline changes its slope in response to scene characteristi
 <a id="hdr-color-mapping-tone-mapping-constants-spline-slope-offset"></a>
 
 ### Spline Slope Offset
-
-**Default:** 0.2. **Editable range:** 0–1. **Type:** decimal value.
 
 Adds a baseline contribution to the Spline slope adjustment. It works with Spline Slope Tuning and the scene statistics, so its visual effect is context-dependent.
 
@@ -395,8 +324,6 @@ Adds a baseline contribution to the Spline slope adjustment. It works with Splin
 
 ### Spline Contrast
 
-**Default:** 0.5. **Editable range:** 0–1.5. **Type:** decimal value.
-
 Controls Spline’s contrast around the knee. Higher values make the curve steeper and closer to clipping, preserving more midtone contrast at the expense of shadow/highlight detail; lower values make compression gentler.
 
 **Example:** Compare 0.5 with 0.7. If clouds lose subtle structure while faces look punchier, you are seeing the trade-off.
@@ -406,8 +333,6 @@ Controls Spline’s contrast around the knee. Higher values make the curve steep
 <a id="hdr-color-mapping-tone-mapping-constants-reinhard-contrast"></a>
 
 ### Reinhard Contrast
-
-**Default:** 0.5. **Editable range:** 0–1. **Type:** decimal value.
 
 Controls Reinhard’s local contrast coefficient around the display peak. It changes how this particular curve distributes brightness, rather than changing the general Contrast control.
 
@@ -419,8 +344,6 @@ Controls Reinhard’s local contrast coefficient around the display peak. It cha
 
 ### Mobius / Gamma Knee
 
-**Default:** 0.3. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the transition point for the Mobius/Gamma tone-mapping family. It determines where the curve changes behavior toward fitting the brighter range.
 
 **Example:** Select Mobius first and compare 0.3 with 0.4 using a shot containing both ordinary white objects and specular reflections.
@@ -430,8 +353,6 @@ Sets the transition point for the Mobius/Gamma tone-mapping family. It determine
 <a id="hdr-color-mapping-tone-mapping-constants-linear-exposure"></a>
 
 ### Linear Exposure
-
-**Default:** 1. **Editable range:** 0–10. **Type:** decimal value.
 
 Sets a gain multiplier for Linear and Linear Light tone mapping. One is unchanged for that multiplier; two doubles it. Unlike the HDR zone Exposure controls, this value is a multiplier, not a number of stops.
 
@@ -454,8 +375,6 @@ Sets a gain multiplier for Linear and Linear Light tone mapping. One is unchange
 
 ### Contrast Recovery
 
-**Default:** 0. **Editable range:** 0–2. **Type:** decimal value.
-
 Reintroduces local contrast that can be reduced by tone mapping. Instead of simply steepening the entire image, it attempts to retain more local separation. Zero disables recovery; strong values can produce an exaggerated or halo-like appearance.
 
 **Example:** Compare 0 with 0.2 on textured clouds or a bright textured wall after tone mapping. Look for useful texture without glowing outlines.
@@ -465,8 +384,6 @@ Reintroduces local contrast that can be reduced by tone mapping. Instead of simp
 <a id="hdr-color-mapping-contrast-recovery-contrast-smoothness"></a>
 
 ### Contrast Smoothness
-
-**Default:** 3.5. **Editable range:** 1–32. **Type:** decimal value.
 
 Sets the spatial scale used by Contrast Recovery. It changes which size of local brightness structure participates in the recovery process. With Contrast Recovery at 0, this setting has no recovery effect.
 
@@ -489,8 +406,6 @@ Sets the spatial scale used by Contrast Recovery. It changes which size of local
 
 ### Perceptual Deadzone
 
-**Default:** 0.3. **Editable range:** 0–1. **Type:** decimal value.
-
 Defines a chromaticity protection region for perceptual gamut mapping. It helps keep colors that do not need strong remapping from being changed unnecessarily, while more extreme colors can still be compressed.
 
 **Example:** With Perceptual selected, compare 0.3 and 0.4 on skin alongside highly saturated neon light. Check whether ordinary colors remain stable.
@@ -500,8 +415,6 @@ Defines a chromaticity protection region for perceptual gamut mapping. It helps 
 <a id="hdr-color-mapping-gamut-mapping-constants-perceptual-strength"></a>
 
 ### Perceptual Strength
-
-**Default:** 0.8. **Editable range:** 0–1. **Type:** decimal value.
 
 Controls the perceptual saturation-mapping component. It changes the balance of the perceptual gamut-compression behavior rather than directly scaling every color’s saturation.
 
@@ -513,8 +426,6 @@ Controls the perceptual saturation-mapping component. It changes the balance of 
 
 ### Colorimetric Gamma
 
-**Default:** 1.8. **Editable range:** 0–10. **Type:** decimal value.
-
 Adjusts the intensity/chroma relationship used for colorimetric clipping. It is an expert gamut-boundary-shape parameter, not the display’s EOTF or the Color Adjustment Gamma control.
 
 **Example:** When investigating Relative Colorimetric mapping, compare the default with a small change while watching very saturated highlights.
@@ -525,8 +436,6 @@ Adjusts the intensity/chroma relationship used for colorimetric clipping. It is 
 
 ### Softclip Knee
 
-**Default:** 0.7. **Editable range:** 0–1. **Type:** decimal value.
-
 Defines where compatible soft-clipping/perceptual gamut compression starts. It governs the transition near the gamut boundary, not the luminance tone-mapping knee.
 
 **Example:** Select Softclip and compare 0.7 with 0.8 on bright saturated flowers. Look for a gentle transition rather than abrupt regions of identical color.
@@ -536,8 +445,6 @@ Defines where compatible soft-clipping/perceptual gamut compression starts. It g
 <a id="hdr-color-mapping-gamut-mapping-constants-softclip-desaturation"></a>
 
 ### Softclip Desaturation
-
-**Default:** 0.35. **Editable range:** 0–1. **Type:** decimal value.
 
 Controls how much saturation is reduced near the gamut boundary by the Softclip mapper. It can trade a more muted extreme color for a smoother fit into the available output range.
 
@@ -560,8 +467,6 @@ Controls how much saturation is reduced near the gamut boundary by the Softclip 
 
 ### Gamut LUT Intensity Size
 
-**Default:** 48. **Editable range:** 0–1024. **Type:** whole number.
-
 Sets the resolution of the internal gamut-mapping lookup table along its brightness/intensity axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. Zero delegates the size to the library.
 
 **Example:** Leave the default while setting up normal playback. If you can reproduce a mapping-gradient artifact, compare a moderate increase in this one axis and check whether the artifact actually changes.
@@ -571,8 +476,6 @@ Sets the resolution of the internal gamut-mapping lookup table along its brightn
 <a id="hdr-color-mapping-mapping-lut-quality-gamut-lut-chroma-size"></a>
 
 ### Gamut LUT Chroma Size
-
-**Default:** 32. **Editable range:** 0–1024. **Type:** whole number.
 
 Sets the resolution of the internal gamut-mapping lookup table along its color intensity/chroma axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. Zero delegates the size to the library.
 
@@ -584,8 +487,6 @@ Sets the resolution of the internal gamut-mapping lookup table along its color i
 
 ### Gamut LUT Hue Size
 
-**Default:** 256. **Editable range:** 0–1024. **Type:** whole number.
-
 Sets the resolution of the internal gamut-mapping lookup table along its hue/color angle axis. More samples can approximate a complex mapping more finely, but increase table size, setup cost and memory. Zero delegates the size to the library.
 
 **Example:** Leave the default while setting up normal playback. If you can reproduce a mapping-gradient artifact, compare a moderate increase in this one axis and check whether the artifact actually changes.
@@ -596,8 +497,6 @@ Sets the resolution of the internal gamut-mapping lookup table along its hue/col
 
 ### Tricubic Gamut Interpolation
 
-**Default:** Off. **Type:** On/Off switch.
-
 Uses a higher-order interpolation method between internal gamut-LUT samples. It can improve the smoothness of the table approximation but costs additional GPU work.
 
 **Example:** Compare Off and On on a smooth saturated gradient only after the output profile and gamut mapping are correct. Check render time as well as the gradient.
@@ -607,8 +506,6 @@ Uses a higher-order interpolation method between internal gamut-LUT samples. It 
 <a id="hdr-color-mapping-mapping-lut-quality-tone-mapping-lut-size"></a>
 
 ### Tone Mapping LUT Size
-
-**Default:** 256. **Editable range:** 0–4096. **Type:** whole number.
 
 Sets the number of samples in the internal one-dimensional tone-curve lookup table. A larger table can represent a curve more finely, but can increase setup work. Zero lets the library choose.
 
@@ -631,8 +528,6 @@ Sets the number of samples in the internal one-dimensional tone-curve lookup tab
 
 ### Force Tone Mapping LUT
 
-**Default:** Off. **Type:** On/Off switch.
-
 Forces use of an internal lookup table even for tone curves that could otherwise be evaluated directly. This is mainly useful when comparing implementations or investigating LUT precision.
 
 **Example:** For a supported curve, compare the result with this switch off/on while keeping Tone Mapping LUT Size fixed. A normal movie should not need this switch for a correct picture.
@@ -642,8 +537,6 @@ Forces use of an internal lookup table even for tone curves that could otherwise
 <a id="hdr-color-mapping-mapping-visualization-visualize-mapping-lut"></a>
 
 ### Visualize Mapping LUT
-
-**Default:** Off. **Type:** On/Off switch.
 
 Draws libplacebo’s technical mapping visualization over the picture. It is intended to inspect mapping geometry, not to show a simple good/bad rating for the movie. It is separate from General → Image Analysis.
 
@@ -655,8 +548,6 @@ Draws libplacebo’s technical mapping visualization over the picture. It is int
 
 ### Visualization Left
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the left edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. It moves/resizes the diagnostic overlay, not the movie framing.
 
 **Example:** To put a smaller visualization in the upper-left area, use Left 0.05, Top 0.05, Right 0.45 and Bottom 0.45. This field supplies the left value (0.05) in that example.
@@ -666,8 +557,6 @@ Sets the left edge of the mapping-visualization rectangle in normalized output c
 <a id="hdr-color-mapping-mapping-visualization-visualization-top"></a>
 
 ### Visualization Top
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the top edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. It moves/resizes the diagnostic overlay, not the movie framing.
 
@@ -679,8 +568,6 @@ Sets the top edge of the mapping-visualization rectangle in normalized output co
 
 ### Visualization Right
 
-**Default:** 1. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets the right edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. It moves/resizes the diagnostic overlay, not the movie framing.
 
 **Example:** To put a smaller visualization in the upper-left area, use Left 0.05, Top 0.05, Right 0.45 and Bottom 0.45. This field supplies the right value (0.45) in that example.
@@ -690,8 +577,6 @@ Sets the right edge of the mapping-visualization rectangle in normalized output 
 <a id="hdr-color-mapping-mapping-visualization-visualization-bottom"></a>
 
 ### Visualization Bottom
-
-**Default:** 1. **Editable range:** 0–1. **Type:** decimal value.
 
 Sets the bottom edge of the mapping-visualization rectangle in normalized output coordinates. Zero is the corresponding start of the screen dimension and one its far end. It moves/resizes the diagnostic overlay, not the movie framing.
 
@@ -703,8 +588,6 @@ Sets the bottom edge of the mapping-visualization rectangle in normalized output
 
 ### Visualization Hue (radians)
 
-**Default:** 0. **Editable range:** -3.141593–3.141593. **Type:** decimal value.
-
 Chooses the hue slice shown by the gamut visualization. Radians measure angle; π radians corresponds to 180 degrees. This examines a different part of the color mapping rather than changing the film’s hue.
 
 **Example:** With the visualization enabled, compare 0 and about 1.57 radians (90 degrees). The diagnostic color slice changes while the underlying picture settings remain the same.
@@ -714,8 +597,6 @@ Chooses the hue slice shown by the gamut visualization. Radians measure angle; �
 <a id="hdr-color-mapping-mapping-visualization-visualization-rotation-radians"></a>
 
 ### Visualization Rotation (radians)
-
-**Default:** 0. **Editable range:** 0–1.570797. **Type:** decimal value.
 
 Rotates the diagnostic mapping view within its allowed angular range. It changes how you inspect the visualization, not the orientation of the video frame.
 
@@ -738,8 +619,6 @@ Rotates the diagnostic mapping view within its allowed angular range. It changes
 
 ### Inverse Tone Mapping
 
-**Default:** Off. **Type:** On/Off switch.
-
 Exposes libplacebo’s permission for a supporting curve to expand a lower brightness range into a higher one. It is not a separate SDR-to-HDR output mode in this renderer. The normal Tone Map HDR to SDR path targets SDR, while the pure HDR passthrough path disables inverse tone mapping.
 
 **Example:** Leave it off for normal viewing. If you switch it on and see no difference in the two ordinary HDR modes, that alone is not a fault: the active output path and curve decide whether the flag can be used.
@@ -750,8 +629,6 @@ Exposes libplacebo’s permission for a supporting curve to expand a lower brigh
 
 ### Gamut Expansion
 
-**Default:** Off. **Type:** On/Off switch.
-
 Allows supported mapping to expand colors into a wider output gamut. It can make a narrower-gamut source use more of the display’s color range, but the additional saturation is a rendering choice rather than newly recovered source color.
 
 **Example:** On a wide-gamut target, compare a normal SDR scene with this off/on and inspect skin as well as vivid signs.
@@ -761,8 +638,6 @@ Allows supported mapping to expand colors into a wider output gamut. It can make
 <a id="hdr-color-mapping-expansion-metadata-tone-mapping-metadata"></a>
 
 ### Tone Mapping Metadata
-
-**Default:** Auto (Metadata). **Type:** selection.
 
 Controls which available metadata/statistics are used for tone mapping. Auto keeps renderer selection; None suppresses that metadata source; HDR10 selects static mastering/content-light information; HDR10+ selects available dynamic information; CIE Y uses applicable luminance statistics.
 
@@ -793,8 +668,6 @@ Controls which available metadata/statistics are used for tone mapping. Auto kee
 
 ### Exposure
 
-**Default:** 0. **Editable range:** -4–4. **Type:** decimal value.
-
 Changes exposure primarily in dark image regions, using smoothly overlapping HDR luminance masks. The number is in stops: +1 doubles that zone’s light contribution; −1 halves it. Zero is neutral. The masks are computed from source luminance, not hard rectangular areas.
 
 **Example:** In an HDR shot, compare 0 with +0.25 for shadows and watch the targeted region. Use −0.25 for a small darkening experiment.
@@ -805,8 +678,6 @@ Changes exposure primarily in dark image regions, using smoothly overlapping HDR
 
 ### Contrast
 
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
-
 Changes contrast mainly within dark image regions. Zero is neutral in this HDR-zone control. Positive and negative changes affect the relationship around the zone’s luminance pivot, with smooth overlap into adjacent zones.
 
 **Example:** Compare 0 with +0.1 in shadows on an HDR scene, then inspect the transition into neighboring tones for an unnatural boundary or exaggerated texture.
@@ -816,8 +687,6 @@ Changes contrast mainly within dark image regions. Zero is neutral in this HDR-z
 <a id="hdr-color-mapping-shadows-saturation"></a>
 
 ### Saturation
-
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
 
 Changes color intensity primarily in dark image regions. Zero is neutral; a positive value intensifies color and a negative value moves it toward gray. The luminance masks make it a zonal adjustment rather than a single global saturation multiplier.
 
@@ -840,8 +709,6 @@ Changes color intensity primarily in dark image regions. Zero is neutral; a posi
 
 ### Exposure
 
-**Default:** 0. **Editable range:** -4–4. **Type:** decimal value.
-
 Changes exposure primarily in middle-brightness regions such as many faces, using smoothly overlapping HDR luminance masks. The number is in stops: +1 doubles that zone’s light contribution; −1 halves it. Zero is neutral. The masks are computed from source luminance, not hard rectangular areas.
 
 **Example:** In an HDR shot, compare 0 with +0.25 for midtones and watch the targeted region. Use −0.25 for a small darkening experiment.
@@ -852,8 +719,6 @@ Changes exposure primarily in middle-brightness regions such as many faces, usin
 
 ### Contrast
 
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
-
 Changes contrast mainly within middle-brightness regions such as many faces. Zero is neutral in this HDR-zone control. Positive and negative changes affect the relationship around the zone’s luminance pivot, with smooth overlap into adjacent zones.
 
 **Example:** Compare 0 with +0.1 in midtones on an HDR scene, then inspect the transition into neighboring tones for an unnatural boundary or exaggerated texture.
@@ -863,8 +728,6 @@ Changes contrast mainly within middle-brightness regions such as many faces. Zer
 <a id="hdr-color-mapping-midtones-saturation"></a>
 
 ### Saturation
-
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
 
 Changes color intensity primarily in middle-brightness regions such as many faces. Zero is neutral; a positive value intensifies color and a negative value moves it toward gray. The luminance masks make it a zonal adjustment rather than a single global saturation multiplier.
 
@@ -887,8 +750,6 @@ Changes color intensity primarily in middle-brightness regions such as many face
 
 ### Exposure
 
-**Default:** 0. **Editable range:** -4–4. **Type:** decimal value.
-
 Changes exposure primarily in bright regions such as windows and reflections, using smoothly overlapping HDR luminance masks. The number is in stops: +1 doubles that zone’s light contribution; −1 halves it. Zero is neutral. The masks are computed from source luminance, not hard rectangular areas.
 
 **Example:** In an HDR shot, compare 0 with +0.25 for highlights and watch the targeted region. Use −0.25 for a small darkening experiment.
@@ -898,8 +759,6 @@ Changes exposure primarily in bright regions such as windows and reflections, us
 <a id="hdr-color-mapping-highlights-contrast"></a>
 
 ### Contrast
-
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
 
 Changes contrast mainly within bright regions such as windows and reflections. Zero is neutral in this HDR-zone control. Positive and negative changes affect the relationship around the zone’s luminance pivot, with smooth overlap into adjacent zones.
 
@@ -911,15 +770,11 @@ Changes contrast mainly within bright regions such as windows and reflections. Z
 
 ### Saturation
 
-**Default:** 0. **Editable range:** -1–1. **Type:** decimal value.
-
 Changes color intensity primarily in bright regions such as windows and reflections. Zero is neutral; a positive value intensifies color and a negative value moves it toward gray. The luminance masks make it a zonal adjustment rather than a single global saturation multiplier.
 
 **Example:** Compare 0 with −0.1 in highlights if that area looks too colorful, then reset and judge whether the original was actually preferable.
 
 **Keep in mind:** For ordinary SDR sources these HDR-zone controls do not run. They also do not replace gamut mapping or display calibration.
-
-
 
 <a id="hdr-color-mapping-tone-controls"></a>
 
@@ -928,7 +783,6 @@ Changes color intensity primarily in bright regions such as windows and reflecti
 In the current menu, **HDR > Tone Controls** contains the Shadows, Midtones and Highlights groups documented below. Their Exposure, Contrast and Saturation settings adjust separate brightness zones. They are picture adjustments, not extra HDR output modes.
 
 **Example:** To brighten dark detail slightly without raising bright highlights, compare a small Shadows Exposure change with the same scene at its neutral value.
-
 
 ---
 

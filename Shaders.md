@@ -52,8 +52,6 @@ Bundled shaders are optional processing stages. Start with All Off and enable on
 
 ### Disable All Shaders
 
-**Default:** Action; no persistent numerical value. 
-
 Turns off the whole bundled shader chain while retaining stored parameter overrides and the order. In the ordinary shader page this action is presented as All Off. It is a useful baseline comparison, not a reset of the renderer’s other processing groups.
 
 **Example:** After trying several shaders, click All Off and compare the same shot. Built-in Debanding, Adaptive Sharpen and other renderer settings can still be active.
@@ -64,7 +62,7 @@ Turns off the whole bundled shader chain while retaining stored parameter overri
 
 ### Automatic Order
 
-**Default** On. The renderer orders compatible shaders within each stage. Stages still determine when shaders run, such as cleanup, scaling or sharpening. Turn Automatic Order off to choose Chain Position manually where the control is available. Positions count only enabled shaders.
+The renderer orders compatible shaders within each stage. Stages still determine when shaders run, such as cleanup, scaling or sharpening. Turn Automatic Order off to choose Chain Position manually where the control is available. Positions count only enabled shaders. To check how order affects two compatible effects, enable both and move one. Reset Shader restores the selected shader’s parameters and leaves the order as set.
 
 <a id="shaders-amd-cas"></a>
 
@@ -85,8 +83,6 @@ Adaptive contrast-based sharpening applied after image scaling. It can improve t
 
 ### Strength (STR)
 
-**Default:** 0.5. **Editable range:** 0–1. **Type:** decimal value.
-
 Controls the amount of contrast-adaptive sharpening. CAS adapts its response to local image contrast, rather than applying the same fixed boost everywhere. More sharpening can reveal texture but also emphasize noise or produce an artificial outline.
 
 **Example:** Compare 0.3 and 0.5 on a face and fabric. If pores, grain or lettering look harsh, reduce the value.
@@ -97,13 +93,7 @@ Controls the amount of contrast-adaptive sharpening. CAS adapts its response to 
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-finedehalo"></a>
 
@@ -124,8 +114,6 @@ Tries to reduce light/dark outlines around edges, using edge masks and a dehaloe
 
 ### Horizontal Radius (RX)
 
-**Default:** 2. **Editable range:** 1–4. **Type:** decimal value.
-
 Sets the horizontal neighborhood used to identify and reduce halos around edges. Larger values address wider halos and can affect a wider area of genuine detail. This is a halo-removal radius, not an image enlargement factor.
 
 **Example:** Start at 2. Increase the horizontal radius slightly only when an obvious halo remains outside a high-contrast line. Check thin lines afterwards.
@@ -135,8 +123,6 @@ Sets the horizontal neighborhood used to identify and reduce halos around edges.
 <a id="shaders-finedehalo-vertical-radius-ry"></a>
 
 ### Vertical Radius (RY)
-
-**Default:** 2. **Editable range:** 1–4. **Type:** decimal value.
 
 Sets the vertical neighborhood used to identify and reduce halos around edges. Larger values address wider halos and can affect a wider area of genuine detail. This is a halo-removal radius, not an image enlargement factor.
 
@@ -148,121 +134,79 @@ Sets the vertical neighborhood used to identify and reduce halos around edges. L
 
 ### Strong Edge Low (THMI)
 
-**Default:** 80. **Editable range:** 0–255. **Type:** decimal value.
-
 Lower threshold of the strong-edge mask. Values below this part of the transition are treated as weaker edges; the upper threshold completes the transition. The numbers use the shader’s 0–255 convention, not nits.
 
 **Example:** Keep the upper threshold fixed and change the lower threshold slightly while inspecting the strong-mask debug view.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-strong-edge-high-thma"></a>
 
 ### Strong Edge High (THMA)
 
-**Default:** 128. **Editable range:** 0–255. **Type:** decimal value.
-
 Upper threshold of the strong-edge mask. Together with Strong Edge Low it controls which edges receive strong-edge treatment. It is not a clipping limit on the final picture.
 
 **Example:** If fine texture is being classified as a major edge, inspect the mask before raising this threshold. Keep High above Low.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-light-edge-low-thlimi"></a>
 
 ### Light Edge Low (THLIMI)
 
-**Default:** 50. **Editable range:** 0–255. **Type:** decimal value.
-
 Lower threshold in the lighter-edge mask used to separate/protect edge structures during halo removal. It changes mask selection rather than globally increasing brightness.
 
 **Example:** Use a bright line on a dark background. Make a small change and check whether genuine thin detail remains protected.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-light-edge-high-thlima"></a>
 
 ### Light Edge High (THLIMA)
 
-**Default:** 100. **Editable range:** 0–255. **Type:** decimal value.
-
 Upper threshold of the lighter-edge mask’s transition. Use it together with Light Edge Low; a reversed or collapsed interval is not a useful normal setup.
 
 **Example:** Keep the default pair initially. If changing the pair, inspect both the picture and the available mask debug views.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-dark-halo-strength-str-d"></a>
 
 ### Dark Halo Strength (STR_D)
 
-**Default:** 1. **Editable range:** 0–2. **Type:** decimal value.
-
 Amount of correction for dark halos beside an edge. A dark halo is an unnaturally dark outline outside the original boundary. More correction can flatten legitimate edge contrast.
 
 **Example:** Look beside a bright roof against the sky. Increase this only if a dark outline is actually present.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-bright-halo-strength-str-b"></a>
 
 ### Bright Halo Strength (STR_B)
 
-**Default:** 1. **Editable range:** 0–2. **Type:** decimal value.
-
 Amount of correction for bright halos. These can appear as light outlines after excessive sharpening or in already processed sources. It does not selectively reduce all HDR highlights.
 
 **Example:** Look at a dark branch against a bright sky. Increase correction in small steps and stop if the branch becomes soft.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-low-sensitivity-sens-l"></a>
 
 ### Low Sensitivity (SENS_L)
 
-**Default:** 50. **Editable range:** 0–100. **Type:** decimal value.
-
 Adjusts the shader’s low-side sensitivity in the edge/mask processing. This is a mask-shaping control, not a general sharpening strength. Its practical effect depends on the other thresholds and the source.
 
 **Example:** Leave 50 as a baseline. Compare a small change on the same paused halo edge and inspect the mask before keeping it.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-high-sensitivity-sens-h"></a>
 
 ### High Sensitivity (SENS_H)
 
-**Default:** 50. **Editable range:** 0–100. **Type:** decimal value.
-
 Adjusts the high-side sensitivity of the edge/mask processing. It interacts with the mask thresholds, so its effect cannot be described as a fixed percentage of halo removal.
 
 **Example:** Change one sensitivity at a time around 50. Reject the change if the mask starts including normal texture.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-debug-view-debug"></a>
 
 ### Debug View (DEBUG)
 
-**Default:** 0. **Editable range:** 0–4. **Type:** whole number.
-
 Replaces normal output with intermediate information: 0 is the picture; 1 shows the outside mask; 2 the shrink/smooth intermediate; 3 edge detection; 4 the strong mask. These are diagnostic images, not viewing modes.
 
 **Example:** Use 4 while adjusting Strong Edge Low/High, then return to 0 before judging the corrected film.
-
-**Keep in mind:** Implementation-based explanation of the bundled FineDehalo variant. Start with its defaults rather than adjusting every mask parameter together.
 
 <a id="shaders-finedehalo-chain-position"></a>
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-anti-ringing"></a>
 
@@ -283,8 +227,6 @@ Limits overshoot introduced by image enlargement. It operates at a scaling hook,
 
 ### Sample Taps (TAP)
 
-**Default:** 2. **Editable range:** 2–4. **Type:** whole number.
-
 Changes the neighborhood sampled to estimate local image limits. A larger neighborhood changes what counts as an acceptable edge value and increases sampling work. It does not select a different main image scaler.
 
 **Example:** Compare 2 and 3 on high-contrast text after scaling. Check whether bright/dark outlines improve without making the text dull.
@@ -294,8 +236,6 @@ Changes the neighborhood sampled to estimate local image limits. A larger neighb
 <a id="shaders-anti-ringing-strength-str"></a>
 
 ### Strength (STR)
-
-**Default:** 0.75. **Editable range:** 0–1. **Type:** decimal value.
 
 Blends the anti-ringing correction into the image. Higher values constrain overshoot more strongly, potentially reducing the crispness produced by the scaler.
 
@@ -307,13 +247,7 @@ Blends the anti-ringing correction into the image. Higher values constrain overs
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-pixelclipper"></a>
 
@@ -334,8 +268,6 @@ Uses bounds derived from nearby source samples to constrain values after scaling
 
 ### Image Sampling Mode (TAPS_scale)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
-
 Selects the sample neighborhood used to derive clipping limits: 0 uses the basic four-tap variant, while 1 selects the extended twelve-tap variant in this shader. This concerns the limit estimator, not the encoded chroma format.
 
 **Example:** Compare 0 and 1 on a colored edge while the relevant scaling stage is active. Keep the variant that controls halos without weakening the edge.
@@ -345,8 +277,6 @@ Selects the sample neighborhood used to derive clipping limits: 0 uses the basic
 <a id="shaders-pixelclipper-chroma-sampling-mode-taps-cscale"></a>
 
 ### Chroma Sampling Mode (TAPS_cscale)
-
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
 
 Selects the sample neighborhood used to derive clipping limits: 0 uses the basic four-tap variant, while 1 selects the extended twelve-tap variant in this shader. This concerns the limit estimator, not the encoded chroma format.
 
@@ -358,8 +288,6 @@ Selects the sample neighborhood used to derive clipping limits: 0 uses the basic
 
 ### Upscaling Limit (CLIP_scale)
 
-**Default:** 0.8. **Editable range:** 0–1. **Type:** decimal value.
-
 Controls the clipping correction for image enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. Stronger limiting can remove ringing, but may also reduce an intentionally sharp reconstruction.
 
 **Example:** Compare the default with a modestly lower value during image enlargement. Inspect thin high-contrast lines rather than using overall brightness as the test.
@@ -369,8 +297,6 @@ Controls the clipping correction for image enlargement. It constrains scaling ov
 <a id="shaders-pixelclipper-chroma-limit-clip-cscale"></a>
 
 ### Chroma Limit (CLIP_cscale)
-
-**Default:** 0.8. **Editable range:** 0–1. **Type:** decimal value.
 
 Controls the clipping correction for chroma enlargement. It constrains scaling overshoot relative to a sampled local neighborhood. Stronger limiting can remove ringing, but may also reduce an intentionally sharp reconstruction.
 
@@ -382,8 +308,6 @@ Controls the clipping correction for chroma enlargement. It constrains scaling o
 
 ### Downscaling Limit (CLIP_dscale)
 
-**Default:** 1. **Editable range:** 0–1. **Type:** decimal value.
-
 Controls the clipping correction for image reduction. It constrains scaling overshoot relative to a sampled local neighborhood. Stronger limiting can remove ringing, but may also reduce an intentionally sharp reconstruction.
 
 **Example:** Compare the default with a modestly lower value during image reduction. Inspect thin high-contrast lines rather than using overall brightness as the test.
@@ -394,13 +318,7 @@ Controls the clipping correction for image reduction. It constrains scaling over
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-krigbilateral"></a>
 
@@ -421,13 +339,7 @@ Reconstructs lower-resolution color information using the higher-resolution brig
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-cfl-prediction"></a>
 
@@ -448,8 +360,6 @@ Predicts/reconstructs chroma using relationships between luma and color in the s
 
 ### chroma offset x (chroma_offset_x)
 
-**Default:** 0. **Editable range:** signed floating-point values, up to the technical float limit. This is not a practical tuning range. **Type:** decimal value.
-
 Offsets the luma reference in the horizontal direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. Values are offsets in the luma sampling coordinate calculation.
 
 **Example:** Keep 0 initially. With a known alignment pattern, try a fractional change such as 0.25 and inspect red/blue edges. Undo it if edges separate.
@@ -459,8 +369,6 @@ Offsets the luma reference in the horizontal direction when predicting chroma. T
 <a id="shaders-cfl-prediction-chroma-offset-y-chroma-offset-y"></a>
 
 ### chroma offset y (chroma_offset_y)
-
-**Default:** 0. **Editable range:** signed floating-point values, up to the technical float limit. This is not a practical tuning range. **Type:** decimal value.
 
 Offsets the luma reference in the vertical direction when predicting chroma. This can compensate for a real alignment mismatch, but also introduces a mismatch if the source was already correct. Values are offsets in the luma sampling coordinate calculation.
 
@@ -472,8 +380,6 @@ Offsets the luma reference in the vertical direction when predicting chroma. Thi
 
 ### distance coeff (distance_coeff)
 
-**Default:** 2. **Editable range:** nonnegative floating-point values, up to the technical float limit. This is not a practical tuning range. **Type:** decimal value.
-
 Controls how quickly reference weight falls with spatial distance. Higher values favor nearby samples more strongly; lower values let more distant samples contribute. It is part of a prediction weight, not a direct saturation control.
 
 **Example:** Compare the default 2 with 3 on a colored line. Check small color detail and whether edge colors remain stable.
@@ -483,8 +389,6 @@ Controls how quickly reference weight falls with spatial distance. Higher values
 <a id="shaders-cfl-prediction-intensity-coeff-intensity-coeff"></a>
 
 ### intensity coeff (intensity_coeff)
-
-**Default:** 128. **Editable range:** nonnegative floating-point values, up to the technical float limit. This is not a practical tuning range. **Type:** decimal value.
 
 Controls how strongly a brightness mismatch reduces reference weight. Higher values make the prediction more selective about luma similarity, which can help protect boundaries but changes how much evidence is averaged.
 
@@ -496,13 +400,7 @@ Controls how strongly a brightness mismatch reduces reference weight. Higher val
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-nlmeans"></a>
 
@@ -523,8 +421,6 @@ Reduces luminance noise by comparing similar image neighborhoods rather than mer
 
 ### Reference Mode (REF)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
-
 Selects the bundled shader’s internal reference/guide mode. 0 uses its baseline route; 1 enables an additional reference computation used by the denoiser. It does not load a clean comparison image or a second video.
 
 **Example:** Compare 0 and 1 on low-light noise with NLMeans as the only denoiser. Watch both fine texture and processing time.
@@ -535,13 +431,7 @@ Selects the bundled shader’s internal reference/guide mode. 0 uses its baselin
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-bilateral-denoise"></a>
 
@@ -562,8 +452,6 @@ Separates and filters image structure using spatial proximity and brightness sim
 
 ### Sample Taps (TAP)
 
-**Default:** 5. **Editable range:** 1–9. **Type:** whole number.
-
 Controls the reach of the sampled neighborhood. The shader loops around the center in both directions; a value of 5 does not mean only five total texture samples. Larger values can cost substantially more.
 
 **Example:** Start at 5. Reduce it if GPU time becomes excessive, while checking whether the visible noise reduction actually changes.
@@ -573,8 +461,6 @@ Controls the reach of the sampled neighborhood. The shader loops around the cent
 <a id="shaders-bilateral-denoise-ss-ss"></a>
 
 ### SS (SS)
-
-**Default:** 0.8. **Editable range:** 0–10. **Type:** decimal value.
 
 Spatial similarity width. Higher values allow farther samples to retain more weight; lower values concentrate the effect near the center. This controls the spatial weighting, not output sharpness directly.
 
@@ -586,8 +472,6 @@ Spatial similarity width. Higher values allow farther samples to retain more wei
 
 ### SR (SR)
 
-**Default:** 0.1. **Editable range:** 0–1. **Type:** decimal value.
-
 Range/intensity similarity width. Higher values let samples with larger brightness differences mix together. This can remove more noise but also blur boundaries or texture.
 
 **Example:** Compare 0.1 with 0.05 on a face. A lower setting may preserve skin texture while leaving more noise.
@@ -598,13 +482,7 @@ Range/intensity similarity width. Higher values let samples with larger brightne
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-chroma-denoise"></a>
 
@@ -625,8 +503,6 @@ Reduces noise in the color channels. It targets colored speckles/blotches rather
 
 ### Threshold (THR)
 
-**Default:** 8. **Editable range:** 0–255. **Type:** decimal value.
-
 Controls the chroma-noise threshold in the shader’s 0–255 convention. It is intended for unwanted color speckles or color variation, rather than primarily removing monochrome grain. Strong settings can smear small colored detail.
 
 **Example:** Begin at 8. Compare a dark wall with color speckles and a small red object in the same shot. Reduce the threshold if the object loses color detail.
@@ -637,13 +513,7 @@ Controls the chroma-noise threshold in the shader’s 0–255 convention. It is 
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-hdeband"></a>
 
@@ -664,8 +534,6 @@ A separate shader-based debander that searches directional pixel runs and combin
 
 ### S (S)
 
-**Default:** 0. **Editable range:** 0–10. **Type:** decimal value.
-
 Sets the spatial falloff of reference weights. Larger values reduce the contribution of distant samples more strongly. Zero removes this particular distance penalty; it does not disable the whole shader.
 
 **Example:** Keep 0 for the initial comparison. Try a small positive value if the correction is spreading too far across a gradient.
@@ -675,8 +543,6 @@ Sets the spatial falloff of reference weights. Larger values reduce the contribu
 <a id="shaders-hdeband-si-si"></a>
 
 ### SI (SI)
-
-**Default:** 50. **Editable range:** 0–100. **Type:** decimal value.
 
 Sets the intensity-difference falloff. Higher values are more selective about brightness similarity and reduce mixing between unlike samples. Lower values admit a wider brightness neighborhood.
 
@@ -688,8 +554,6 @@ Sets the intensity-difference falloff. Higher values are more selective about br
 
 ### SR (SR)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Sets a floor for continuation of the directional search. Higher values allow the search to continue more readily beyond samples that fail the run test. This changes which references can contribute.
 
 **Example:** Leave 0 initially. Try a small increase only after understanding the effect of Radius and Tolerance on the same gradient.
@@ -699,8 +563,6 @@ Sets a floor for continuation of the directional search. Higher values allow the
 <a id="shaders-hdeband-sw-sw"></a>
 
 ### SW (SW)
-
-**Default:** 5. **Editable range:** 0–10. **Type:** decimal value.
 
 Sets the center/self sample’s weight. Higher values anchor the result more strongly to the original pixel, usually reducing how much surrounding samples can change it.
 
@@ -712,8 +574,6 @@ Sets the center/self sample’s weight. Higher values anchor the result more str
 
 ### Radius (RADIUS)
 
-**Default:** 16. **Editable range:** 1–32. **Type:** whole number.
-
 Controls how many outward search steps the shader can take. Sparsity changes the spacing of those steps, so this number is not by itself the maximum physical distance in pixels. More steps increase work.
 
 **Example:** Start at 16. Compare 12 if performance is limited, then inspect broad gradients for remaining bands.
@@ -723,8 +583,6 @@ Controls how many outward search steps the shader can take. Sparsity changes the
 <a id="shaders-hdeband-sparsity-sparsity"></a>
 
 ### SPARSITY (SPARSITY)
-
-**Default:** 2. **Editable range:** 0–10. **Type:** decimal value.
 
 Controls gaps between successive reference positions. Larger values cover a wider area with the same number of search steps, rather than adding more densely spaced samples.
 
@@ -736,8 +594,6 @@ Controls gaps between successive reference positions. Larger values cover a wide
 
 ### DIRECTIONS (DIRECTIONS)
 
-**Default:** 8. **Editable range:** 1–8. **Type:** whole number.
-
 Selects how many search directions are used. The shader has up to eight cardinal/diagonal directions. Fewer directions reduce work but can make correction less uniform with image orientation.
 
 **Example:** Keep 8 initially. If reducing it for performance, inspect both horizontal and diagonal gradients.
@@ -747,8 +603,6 @@ Selects how many search directions are used. The shader has up to eight cardinal
 <a id="shaders-hdeband-run-start-run-start"></a>
 
 ### RUN START (RUN_START)
-
-**Default:** 1. **Editable range:** 0–1. **Type:** whole number.
 
 Chooses the initial state of the directional run detector. It affects how the first search samples are treated. It is not the switch that enables the shader.
 
@@ -760,8 +614,6 @@ Chooses the initial state of the directional run detector. It affects how the fi
 
 ### TOLERANCE (TOLERANCE)
 
-**Default:** 0. **Editable range:** 0–0.1. **Type:** decimal value.
-
 Sets how much adjacent sample variation can still count as a flat run. A larger tolerance accepts more small variation, potentially treating texture or noise as part of a band.
 
 **Example:** Start at 0. Increase by a very small amount, such as 0.001, if the run detector is too strict, then check detail carefully.
@@ -772,13 +624,7 @@ Sets how much adjacent sample variation can still count as a flat run. A larger 
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-neo-f3kdb"></a>
 
@@ -799,8 +645,6 @@ A shader adaptation inspired by f3kdb/neo-f3kdb debanding. It compares several n
 
 ### RANGE (RANGE)
 
-**Default:** 15. **Editable range:** 1–64. **Type:** whole number.
-
 Sets the spatial reach of randomly chosen reference samples. Larger ranges can address broader band structures but may cross real image boundaries.
 
 **Example:** Start at 15. Compare a slightly smaller range on a gradient beside a face and check whether the boundary is protected.
@@ -810,8 +654,6 @@ Sets the spatial reach of randomly chosen reference samples. Larger ranges can a
 <a id="shaders-neo-f3kdb-grain-grain"></a>
 
 ### Grain (GRAIN)
-
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
 
 Adds synthetic grain as part of this shader. It can disguise remaining gradient steps, but it also changes a clean image and is not restored original film texture.
 
@@ -823,8 +665,6 @@ Adds synthetic grain as part of this shader. It can disguise remaining gradient 
 
 ### GRAD (GRAD)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
-
 Enables gradient-aware adjustment of the acceptance thresholds. It uses local gradient relationships to change how readily samples are accepted.
 
 **Example:** Compare 0 and 1 on a smooth ramp that contains a genuine edge. Check whether band removal improves without softening the edge.
@@ -834,8 +674,6 @@ Enables gradient-aware adjustment of the acceptance thresholds. It uses local gr
 <a id="shaders-neo-f3kdb-average-threshold-thr-avg"></a>
 
 ### Average Threshold (THR_AVG)
-
-**Default:** 0.015. **Editable range:** 0–1. **Type:** decimal value.
 
 Threshold for the difference between the center and the averaged references. Larger thresholds admit more differences, increasing correction and the risk of smoothing texture.
 
@@ -847,8 +685,6 @@ Threshold for the difference between the center and the averaged references. Lar
 
 ### Maximum Threshold (THR_MAX)
 
-**Default:** 0.015. **Editable range:** 0–1. **Type:** decimal value.
-
 Threshold involving the most different reference sample. It helps prevent a very different neighbor from contributing to the correction.
 
 **Example:** Keep the other thresholds fixed and lower this slightly if the filter starts crossing real edges.
@@ -858,8 +694,6 @@ Threshold involving the most different reference sample. It helps prevent a very
 <a id="shaders-neo-f3kdb-middle-threshold-thr-mid"></a>
 
 ### Middle Threshold (THR_MID)
-
-**Default:** 0.015. **Editable range:** 0–1. **Type:** decimal value.
 
 Threshold for a paired-reference/second-difference test. It helps distinguish a smooth local relationship from a structure that should be preserved.
 
@@ -871,8 +705,6 @@ Threshold for a paired-reference/second-difference test. It helps distinguish a 
 
 ### Combined Threshold (THR_ALL)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
-
 Uses Average Threshold for the maximum and middle tests too. It links their numerical thresholds; it does not simply enable all tests or add their values together.
 
 **Example:** Set 1 if you want to tune only Average Threshold. Set 0 to compare the three thresholds independently.
@@ -882,8 +714,6 @@ Uses Average Threshold for the maximum and middle tests too. It links their nume
 <a id="shaders-neo-f3kdb-ab-ab"></a>
 
 ### AB (AB)
-
-**Default:** 1.5. **Editable range:** 1–4. **Type:** decimal value.
 
 Multiplier for the gradient-aware threshold boost. With gradient adaptation active, it changes how permissive the shader becomes where gradients meet its consistency test.
 
@@ -895,8 +725,6 @@ Multiplier for the gradient-aware threshold boost. With gradient adaptation acti
 
 ### AM (AM)
 
-**Default:** 0.15. **Editable range:** 0–1. **Type:** decimal value.
-
 Tolerance used when comparing gradient directions for the adaptive boost. It is an internal normalized comparison, not an angle entered in degrees.
 
 **Example:** Keep 0.15 initially. Make small changes only while inspecting the same edge/gradient with GRAD active.
@@ -907,13 +735,7 @@ Tolerance used when comparing gradient directions for the adaptive boost. It is 
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-guided-detail-enhance"></a>
 
@@ -934,8 +756,6 @@ Uses a guided-filter style separation of broad structure and local detail to enh
 
 ### Radius (RAD)
 
-**Default:** 2. **Editable range:** 1–8. **Type:** whole number.
-
 Sets the neighborhood of the guided-filter base. A wider base changes the scale of detail separated from it and increases the region considered.
 
 **Example:** Compare 2 and 3 on fabric. Check whether larger structures become unnaturally outlined.
@@ -945,8 +765,6 @@ Sets the neighborhood of the guided-filter base. A wider base changes the scale 
 <a id="shaders-guided-detail-enhance-regularization-eps"></a>
 
 ### Regularization (EPS)
-
-**Default:** 0.004. **Editable range:** 0.001–0.1. **Type:** decimal value.
 
 Controls how strongly the guided base follows local edges. A larger regularization makes the base smoother and less responsive to small variations, changing the extracted detail.
 
@@ -958,8 +776,6 @@ Controls how strongly the guided base follows local edges. A larger regularizati
 
 ### Subsampling (SUBSAM)
 
-**Default:** 2. **Editable range:** 1–4. **Type:** whole number.
-
 Changes the subsampling used in the guided-filter computation. Higher values trade spatial precision for less work in parts of the calculation.
 
 **Example:** Start at 2. Compare 1 when checking fine structures, and watch GPU time as well as the image.
@@ -969,8 +785,6 @@ Changes the subsampling used in the guided-filter computation. Higher values tra
 <a id="shaders-guided-detail-enhance-strength-str"></a>
 
 ### Strength (STR)
-
-**Default:** 0.5. **Editable range:** 0–5. **Type:** decimal value.
 
 Controls how much extracted detail is added back. Higher values can emphasize texture, noise and halos together.
 
@@ -982,13 +796,7 @@ Controls how much extracted detail is added back. Higher values can emphasize te
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-clarity"></a>
 
@@ -1009,8 +817,6 @@ Adds a local-contrast look using blurred structure, tonal weighting and a select
 
 ### Radius (RAD)
 
-**Default:** 4. **Editable range:** 1–5. **Type:** whole number.
-
 Selects the blur-neighborhood preset used to isolate local contrast detail. The integer is a shader preset rather than a direct physical pixel radius.
 
 **Example:** Compare 4 and 3 on a landscape. Check whether the effect stays local or starts making larger boundaries glow.
@@ -1020,8 +826,6 @@ Selects the blur-neighborhood preset used to isolate local contrast detail. The 
 <a id="shaders-clarity-shift-shift"></a>
 
 ### SHIFT (SHIFT)
-
-**Default:** 2. **Editable range:** 1–5. **Type:** decimal value.
 
 Multiplies sample offsets in the blur calculation, changing the spatial scale of the local-contrast effect. Larger offsets reach farther from each pixel.
 
@@ -1033,8 +837,6 @@ Multiplies sample offsets in the blur calculation, changing the spatial scale of
 
 ### Strength (STR)
 
-**Default:** 0.4. **Editable range:** 0–1. **Type:** decimal value.
-
 Overall amount of local contrast enhancement. Clarity can make shapes and texture stand out, but strong settings can alter the intended soft appearance and emphasize compression.
 
 **Example:** Compare 0.4 and 0.2 at normal viewing distance. Choose the lower setting if the image looks harsh.
@@ -1044,8 +846,6 @@ Overall amount of local contrast enhancement. Clarity can make shapes and textur
 <a id="shaders-clarity-shadow-strength-strd"></a>
 
 ### Shadow Strength (STRD)
-
-**Default:** 0.4. **Editable range:** 0–1. **Type:** decimal value.
 
 Controls the clarity contribution in darker regions. More correction can expose noise and disturb smooth dark gradients.
 
@@ -1057,8 +857,6 @@ Controls the clarity contribution in darker regions. More correction can expose 
 
 ### Highlight Strength (STRL)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Controls the contribution in bright regions. Highlights can show halos or excessive texture if local contrast is pushed too far.
 
 **Example:** Keep the bundled 0 unless you have a specific reason to alter highlights; compare bright clouds carefully.
@@ -1069,19 +867,13 @@ Controls the contribution in bright regions. Highlights can show halos or excess
 
 ### BM (BM)
 
-**Default:** 3. **Editable range:** 1–7. **Type:** whole number.
-
 Selects the blend formula: 1 Soft Light, 2 Overlay, 3 Hard Light, 4 Multiply, 5 Vivid Light, 6 Linear Light, 7 Addition. The numbers are modes, not levels of quality or strength.
 
 **Example:** Start at 3, then compare 1 at the same strength. Recheck brightness and edges because blend modes can look substantially different.
 
-**Keep in mind:** Implementation-based labels from the bundled shader.
-
 <a id="shaders-clarity-cd-cd"></a>
 
 ### CD (CD)
-
-**Default:** 50. **Editable range:** 0–255. **Type:** whole number.
 
 Dark-side tonal-protection boundary in the shader’s 0–255 convention. The mask fades the effect in dark values relative to this boundary.
 
@@ -1093,8 +885,6 @@ Dark-side tonal-protection boundary in the shader’s 0–255 convention. The ma
 
 ### CL (CL)
 
-**Default:** 205. **Editable range:** 0–255. **Type:** whole number.
-
 Light-side tonal-protection boundary. Values toward the bright end receive a faded effect relative to this boundary.
 
 **Example:** Inspect the mask around bright clouds while changing 205 slightly. Return to the normal view before keeping the result.
@@ -1104,8 +894,6 @@ Light-side tonal-protection boundary. Values toward the bright end receive a fad
 <a id="shaders-clarity-debug-view-debug"></a>
 
 ### Debug View (DEBUG)
-
-**Default:** 0. **Editable range:** 0–2. **Type:** whole number.
 
 Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediate, or 2 for the protection mask. A gray or unusual image in these modes is expected.
 
@@ -1117,13 +905,7 @@ Selects 0 for the normal picture, 1 for the extracted clarity/detail intermediat
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-fsrcnnx-2x"></a>
 
@@ -1144,13 +926,7 @@ A neural luma-upscaling shader using a trained 2× reconstruction stage. It can 
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-aiupscale-photo-2x"></a>
 
@@ -1171,8 +947,6 @@ A photo-oriented neural enlargement shader with an optional sharpen variant. It 
 
 ### Sharpen (SHARP)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
-
 Selects the shader’s additional sharpening variant. It is a binary option, not the main 2× scale factor or a continuously variable sharpness setting.
 
 **Example:** Compare 0 and 1 on a face and fine lettering at an enlarged size. Keep 0 if the sharper variant introduces outlines or rough texture.
@@ -1183,13 +957,7 @@ Selects the shader’s additional sharpening variant. It is a binary option, not
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-ravu-zoom"></a>
 
@@ -1210,15 +978,11 @@ An adaptive image-enlargement shader from the RAVU family, with anti-ringing beh
 
 <a id="shaders-ravu-zoom-chain-position"></a>
 
-
 <a id="shaders-ravu-zoom-ar-r2-chain-position"></a>
 
 ### Chain Position
 
 Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
-
-**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
-
 
 <a id="shaders-anime4k-cnn-2x-m"></a>
 
@@ -1239,13 +1003,7 @@ A medium CNN-based 2× upscaling stage intended for 2D animation. It is one spec
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-artcnn-c4f16"></a>
 
@@ -1266,13 +1024,7 @@ An anime-oriented convolutional neural upscaler. The model variant trades GPU wo
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-cunny-2x12-ds"></a>
 
@@ -1293,13 +1045,7 @@ A convolutional neural 2× upscaler with denoising in this bundled DS variant. I
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-ssimdownscaler"></a>
 
@@ -1322,8 +1068,6 @@ Refines an image-reduction result using local structural statistics. It is relev
 
 ### Oversharp (THR)
 
-**Default:** 0. **Editable range:** 0–1. **Type:** decimal value.
-
 Adjusts the oversharpening-related term in the structural correction and the threshold used by its debug view. It is not a generic noise threshold. Increasing it changes local correction; it does not just make the warning more tolerant.
 
 **Example:** Keep 0 initially. Compare a small value such as 0.05 while reducing a detailed image, checking thin lines and halos.
@@ -1333,8 +1077,6 @@ Adjusts the oversharpening-related term in the structural correction and the thr
 <a id="shaders-ssimdownscaler-debug-view-debug"></a>
 
 ### Debug View (DEBUG)
-
-**Default:** 0. **Editable range:** 0–1. **Type:** whole number.
 
 0 shows the processed image. 1 highlights regions according to the shader’s correction factor: red and blue distinguish the two sides of its threshold. The colors are algorithm diagnostics, not measured image quality scores.
 
@@ -1346,13 +1088,7 @@ Adjusts the oversharpening-related term in the structural correction and the thr
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
 
 <a id="shaders-ssimdownscaler-ar"></a>
 
@@ -1379,8 +1115,6 @@ Detail-preserving image downscaling. It weights samples according to their diffe
 
 ### LBD (LBD)
 
-**Default:** 1. **Editable range:** 0–3. **Type:** decimal value.
-
 Exponent controlling how strongly sample differences affect the detail-preserving weights. Zero gives uniform weights in this part of the calculation; larger values emphasize samples that differ more from the local reference.
 
 **Example:** Compare 1 with 0 on a finely patterned object during downscaling. Try 1.5 only if it improves useful structure without excessive local contrast.
@@ -1391,14 +1125,7 @@ Exponent controlling how strongly sample differences affect the detail-preservin
 
 ### Chain Position
 
-**Type:** position among the enabled shaders; the choices depend on the active chain.
-
 Sets this shader's position among the shaders currently switched on. It is not the alphabetical row number in the list. Moving it shifts the enabled entries between the old and new positions. The shader's declared hook stage still determines where it can run.
-
-**Example:** Enable two compatible effects, change one position and compare their interaction. Switching off an unrelated shader changes the visible position list.
-
-**Keep in mind:** Reset Shader restores the selected shader's parameters; it does not reset the chain order.
-
 
 <a id="shaders-ravu-zoom-r3"></a>
 
@@ -1408,17 +1135,11 @@ An R3 image-enlargement variant in the RAVU family.
 
 Compare it with the AR R2 variant at the same output size. Judge diagonal edges, fine lines, ringing and GPU time. More model work does not guarantee a preferable picture on every source.
 
-
-
 <a id="shaders-ravu-zoom-r3-chain-position"></a>
 
 ### Chain Position
 
 Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
-
-**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
-
-
 
 <a id="shaders-ravu-zoom-ar-r3"></a>
 
@@ -1428,17 +1149,11 @@ The R3 image-enlargement variant with anti-ringing.
 
 Compare it with the AR R2 variant at the same output size. Judge diagonal edges, fine lines, ringing and GPU time. More model work does not guarantee a preferable picture on every source.
 
-
-
 <a id="shaders-ravu-zoom-ar-r3-chain-position"></a>
 
 ### Chain Position
 
 Selects this shader's position among the enabled effects. The available positions change with the active chain; hook-stage requirements still apply.
-
-**Example:** Enable the shader in the list, then choose its position relative to the other enabled effects.
-
-
 
 <a id="shaders-shader-list-and-custom-files"></a>
 
@@ -1455,7 +1170,6 @@ The package uses **shaders\PlayKit** for bundled shaders and **shaders\Custom** 
 Only files and parameters the renderer can parse are exposed. Adding a file does not guarantee that its hook conditions apply to the current video. Boolean shader parameters are shown as switches. Custom shader inventories depend on your files, so there is no fixed complete list in this guide.
 
 **Example:** Add one shader or one complete pack, reopen the menu, enable one entry and compare it alone. If Ctrl+J shows the shader is preparing, wait for compilation to finish before comparing the image. Multiple upscalers, denoisers and sharpeners can compound both GPU cost and visual changes.
-
 
 ---
 
