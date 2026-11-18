@@ -32,6 +32,4 @@ The sidebar has **General, Processing, Scaling, Color, HDR, Shaders, Profiles an
 
 ## Basic terms
 
-Luminance is brightness; a nit is a unit of luminance. Chroma is colour information, often stored at lower resolution than brightness. Gamut is a range of colours. Tone mapping fits brightness into a target range; gamut mapping fits colours. Ringing is an outline near edges. Banding is visible stepping in a gradient. Dithering masks rounding steps; debanding modifies existing bands.
-
-Compare the same short scene both moving and paused. A higher number or a more expensive shader is not necessarily better. Ctrl+J explains the active processing route and timing; it is not a physical calibration measurement.
+**Luminance** is brightness measured in nits. **Chroma** carries color information. **Gamut** is the range of colors. Tone mapping fits brightness and gamut mapping fits colors. **Ringing** appears as outlines at edges. **Banding** is visible stepping in a gradient. Debanding smooths existing bands. Dithering masks rounding steps.

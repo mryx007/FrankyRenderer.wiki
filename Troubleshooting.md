@@ -20,21 +20,14 @@ For a 120 fps video on a 60 Hz display without Smooth Motion, the renderer shows
 
 ## RTX VSR works but RTX Video HDR does not
 
-1. Use an SDR clip for an SDR-to-HDR test. Confirm Windows HDR and RTX Video HDR in the NVIDIA app are enabled.
-2. Check the exact RTX Video line. **HDR extension** identifies a failed driver request; **HDR white validation** identifies the renderer's initialization check. The latter can include the attempt count and sampled white value. The hexadecimal code alone does not distinguish them.
-3. Enlarge the video area for a VSR test; native-size output need not upscale. HDR can work without enlargement.
-4. Recent builds upload the complete white test picture, use distinct warm-up frame numbers and allow more activation time. If HDR still fails, VSR remains available. Include the full line and build ID in the report.
-
-A driver request being accepted is not a universal promise about every GPU, source or model. Do not disable validation just to remove an error line: unconverted SDR values labelled as HDR can produce an incorrectly bright picture.
+1. Check the RTX GPU, driver and the **RTX Video HDR** switch in the NVIDIA app.
+2. Turn on Windows HDR for the correct display and play an SDR clip. Check **RTX Video HDR** in the renderer’s HDR menu.
+3. Read the full **RTX Video** line in Ctrl+J. **HDR extension** identifies a failed driver request. **HDR white validation** identifies a failed startup check. VSR can keep working. Try a second clip if the message points to input size or format.
 
 ## Black screen, seeking or upstream filters
 
-Include the player/version, video format, decoder and complete filter chain. VapourSynth/SVP, subtitle filters and software decoding can change the pixels, frame rate or reconnection behaviour seen by the renderer. Use a recent build: reconnection fixes and the RTX input fixes are distinct changes. Compare the same clip and time after changing one relevant option.
-
-For excessive cost, first compare with All Off in Shaders, then inspect the active upscaler, debanding and black bar analysis. First shader compilation can pause the picture; a compilation stall should not be confused with steady-state playback performance.
+Test the same clip, decoder and filter chain at startup and after seeking. If the issue follows a script or filter change, record that step and compare with the upstream filter disabled. If GPU load is high, compare with **All Off** in Shaders after shader compilation finishes.
 
 ## Save a diagnostic report
 
-Under General's Diagnostics group, enable **Diagnostic Log**, restart the player and reproduce the problem. Then choose **Save Report**. The text file is saved on the desktop, or a save dialog offers another location. Logging is for that player start and turns itself off for later starts.
-
-Attach the report, a Ctrl+J screenshot, exact build ID and a reliable time in the video to the [bug report](https://github.com/mryx007/FrankyRenderer/issues). Review it for private paths/names before posting. If sharing a sample, use one you are allowed to distribute. The statistics identify where to investigate; they do not by themselves establish the cause of a black screen or a driver failure.
+Under **General > Diagnostics**, enable **Diagnostic Log**. Restart the player, reproduce the problem and choose **Save Report**. Logging applies to one player start. Check the report for private paths before attaching it. Include the build ID, player version, decoder, GPU and steps to reproduce. [Report a bug](https://github.com/mryx007/FrankyRenderer/issues)

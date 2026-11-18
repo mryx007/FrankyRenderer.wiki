@@ -2,7 +2,7 @@
 
 [Home](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Using the menu](https://github.com/mryx007/FrankyRenderer/wiki/Using-the-menu) · [Sources](https://github.com/mryx007/FrankyRenderer/wiki/Sources)
 
-Debanding, sharpening, deinterlacing and dithering.
+**Menu path** Processing. To adjust the crop, see [Black Bars and Zoom](Black-Bars-and-Zoom).
 
 **On this page**
 
@@ -11,173 +11,46 @@ Debanding, sharpening, deinterlacing and dithering.
 - [Deinterlacing](#processing-deinterlacing)
 - [Dithering](#processing-dithering)
 
----
-
-Begin with a neutral baseline. Enable a correction to solve a visible problem, then check that the correction does not remove useful source texture or create a new artifact.
-
 <a id="processing-debanding"></a>
 
 ## Debanding
 
-<details>
-<summary>Sources and implementation references</summary>
+Debanding helps with visible steps in skies. [Dithering](#processing-dithering) helps with steps introduced by the output.
 
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
-
-</details>
-
-<a id="processing-debanding-debanding"></a>
-
-### Debanding
-
-Enables the built-in gradient-cleanup stage. Banding means visible contour-like steps in a smooth transition, such as a blue sky or a dark wall. Debanding blends suitable nearby values to soften those steps. It can also remove genuine fine texture if pushed too far.
-
-**Example:** Pause on a sky with visible bands, enable Debanding and compare the same frame. Start with the existing numeric defaults before increasing any strength controls.
-
-**Keep in mind:** It cannot recover the original detail discarded by compression. Do not enable several debanding shaders at the same time while evaluating it.
-
-<a id="processing-debanding-iterations"></a>
-
-### Iterations
-
-Controls how many debanding passes are used. Additional passes can attack stronger or broader contouring, but increase processing work and can soften small details. It has no effect when Debanding is off.
-
-**Example:** Begin with 1. If a very smooth wall still has obvious steps, compare 2, then look closely at hair and skin to make sure fine detail is not being smoothed away.
-
-**Keep in mind:** Use the smallest number that visibly helps. More passes are not automatically better.
-
-<a id="processing-debanding-threshold"></a>
-
-### Threshold
-
-Controls how readily neighboring values are treated as candidates for smoothing. Raising it makes the debander less selective, which can remove stronger bands but also affect real shading and texture. This is an algorithm parameter, not a percentage of visible quality.
-
-**Example:** Compare the default 3 with a modest value such as 4 on the same gradient. If the background improves but pores or fabric become waxy, reduce it.
-
-**Keep in mind:** Adjust in small steps; the very large allowed range is not a recommended operating range.
-
-<a id="processing-debanding-radius"></a>
-
-### Radius
-
-Defines how far the debander searches around a pixel, measured in pixels. A larger search area can address wider banding patterns, while also increasing the risk of blending unrelated detail.
-
-**Example:** With Iterations at 1, compare Radius 16 with 24 on a broad dark gradient. Keep whichever improves the gradient without visibly smearing nearby edges.
-
-**Keep in mind:** This radius belongs to the debander; it is unrelated to the Custom scaling Radius or a shader’s Radius.
-
-<a id="processing-debanding-grain"></a>
-
-### Grain
-
-Adds a small noise component after built-in debanding. The noise can hide remaining contour boundaries and stop an extremely smooth result from looking plasticky. It is synthetic grain, not recovered camera grain.
-
-**Example:** Compare the default amount with 0 on a clean sky. At 0 the image may look cleaner but remaining bands can become easier to notice.
-
-**Keep in mind:** For an untouched clean source, leave Debanding off rather than enabling it solely to add noise. This is separate from output dithering.
+| Setting | What it does |
+| --- | --- |
+| <a id="processing-debanding-debanding"></a>**Debanding** | Enables the built-in gradient-cleanup stage. Banding means visible contour-like steps in a smooth transition, such as a blue sky or a dark wall. |
+| <a id="processing-debanding-iterations"></a>**Iterations** | Controls how many debanding passes are used. Additional passes can attack stronger or broader contouring, but increase processing work and can soften small details. |
+| <a id="processing-debanding-threshold"></a>**Threshold** | Raise it to smooth stronger gradient steps. Too high can blur real color boundaries or fine textures. |
+| <a id="processing-debanding-radius"></a>**Radius** | Raise it to include more distant pixels. This can smooth wider bands and soften fine structures. |
+| <a id="processing-debanding-grain"></a>**Grain** | Adds noise after smoothing to mask remaining steps. Higher values make the grain more visible. |
 
 <a id="processing-adaptive-sharpen"></a>
 
 ## Adaptive Sharpen
 
-<details>
-<summary>Sources and implementation references</summary>
-
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
-
-</details>
-
-<a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>
-
-### Enhance Edges and Details
-
-Enables the renderer’s adaptive sharpening stage. It increases local separation around suitable detail instead of simply increasing global contrast. It can make a slightly soft picture look clearer, but it cannot reconstruct detail that was never present.
-
-**Example:** Try it on fine lettering or hair in a soft 1080p source. Compare at normal viewing distance, then check whether edge outlines or compression noise have become more obvious.
-
-**Keep in mind:** Avoid combining it with several other sharpening shaders until you know what each stage contributes. The backend can bypass unsupported output representations.
-
-<a id="processing-adaptive-sharpen-strength"></a>
-
-### Strength
-
-Sets the amount of built-in adaptive sharpening. Zero removes the sharpening effect. Increasing it emphasizes edges and fine structures more strongly and can also emphasize noise or produce an overprocessed appearance.
-
-**Example:** Begin around the stored default, then compare a lower value such as 0.25. If faces look harsh or text develops outlines, reduce the strength.
-
-**Keep in mind:** A sharper-looking still frame is not necessarily a better moving picture; inspect grain and motion as well.
+| Setting | What it does |
+| --- | --- |
+| <a id="processing-adaptive-sharpen-enhance-edges-and-details"></a>**Enhance Edges and Details** | Enables the renderer’s adaptive sharpening stage. It increases local separation around suitable detail instead of simply increasing global contrast. |
+| <a id="processing-adaptive-sharpen-strength"></a>**Strength** | Sets the amount of built-in adaptive sharpening. Zero removes the sharpening effect. |
 
 <a id="processing-deinterlacing"></a>
 
 ## Deinterlacing
 
-<details>
-<summary>Sources and implementation references</summary>
-
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
-
-</details>
-
-<a id="processing-deinterlacing-algorithm"></a>
-
-### Algorithm
-
-Selects how interlaced fields are reconstructed into complete progressive images. Off disables this stage; Bwdif and Yadif are motion-adaptive methods. Interlaced content stores alternating line sets captured at different times, which can show comb-like teeth during motion if displayed without proper processing.
-
-| Option | Meaning |
+| Setting | What it does |
 | --- | --- |
-| Off | Leaves deinterlacing disabled. Appropriate for genuinely progressive material. |
-| Bwdif | A motion-adaptive field reconstruction option. Compare moving diagonals and fine lines on interlaced footage. |
-| Yadif | An alternative motion-adaptive field reconstruction. Judge moving edges rather than a static still alone. |
-
-**Example:** For an interlaced television recording, compare Bwdif and Yadif on a sideways-moving person or scrolling text. For a progressive Blu-ray film, this stage normally has nothing to deinterlace.
-
-**Keep in mind:** Choosing a deinterlacer does not mean progressive films are supposed to be deinterlaced. Source flags and field order matter.
-
-<a id="processing-deinterlacing-field-order"></a>
-
-### Field Order
-
-Determines which field is considered earlier in time. Auto follows the source’s field flags. Top Field First and Bottom Field First override that information for sources whose flags are incorrect.
-
-**Available options:** **Auto (Source Flags)**, **Top Field First**, **Bottom Field First**.
-
-**Example:** If an interlaced recording appears to jump forward and backward in tiny steps, compare the two explicit field orders. Return to Auto if neither improves a correctly flagged source.
-
-**Keep in mind:** This setting is not image flipping, rotation or a choice of which half of the frame to display.
+| <a id="processing-deinterlacing-algorithm"></a>**Algorithm** | Bwdif and Yadif turn interlaced fields into complete frames. Try Bwdif when movement in old TV recordings shows comb-like edges. Off skips this processing. |
+| <a id="processing-deinterlacing-field-order"></a>**Field Order** | Determines which field is considered earlier in time. Auto follows the source’s field flags. |
 
 <a id="processing-dithering"></a>
 
 ## Dithering
 
-<details>
-<summary>Sources and implementation references</summary>
-
-**Implementation sources:** [menu model](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/UI/Direct2DSettingsModel.h), [renderer backend](https://github.com/mryx007/FrankyRenderer-Nightly/blob/main/src/Renderer/Backend.cpp). **Further reading:** [libplacebo options](https://libplacebo.org/options/).
-
-</details>
-
-<a id="processing-dithering-algorithm"></a>
-
-### Algorithm
-
-Selects how quantization errors are distributed at the output bit depth. Blue Noise, Ordered and Random use noise/pattern-based dithering. The ten Error Diffusion variants redistribute the error between neighbouring pixels using different kernels. Off disables dithering.
-
-**Available options:** **Blue Noise (recommended)**, **Ordered Dithering**, **Random Dithering**, **Off**, **Error Diffusion: Simple**, **Error Diffusion: False Floyd-Steinberg**, **Error Diffusion: Sierra Lite**, **Error Diffusion: Floyd-Steinberg**, **Error Diffusion: Atkinson**, **Error Diffusion: Jarvis-Judice-Ninke**, **Error Diffusion: Stucki**, **Error Diffusion: Burkes**, **Error Diffusion: Sierra 2**, **Error Diffusion: Sierra 3**.
-
-**Example:** Compare Blue Noise with Error Diffusion: Floyd-Steinberg on a smooth dark gradient at the same target bit depth. Watch render time as well as visible grain or patterns.
-
-**Keep in mind:** Error diffusion can cost substantially more GPU time. Large kernels can fall back to Blue Noise at high output resolutions. Change Dither for Every Frame is unavailable for error diffusion and Off.
-
-<a id="processing-dithering-change-dither-for-every-frame"></a>
-
-### Change Dither for Every Frame
-
-Changes the dither pattern over time instead of keeping it fixed. This can make a static pattern less visible, but may make fine noise appear to shimmer, particularly with intentionally low dither bit depths.
-
-**Example:** Pause on a gradient and compare the temporal option on/off during actual playback. With a 4-bit target, the difference will be much easier to see than at 10 bits.
-
-**Keep in mind:** If you see distracting moving grain, turn this off before changing unrelated sharpening or HDR settings.
+| Setting | What it does |
+| --- | --- |
+| <a id="processing-dithering-algorithm"></a>**Algorithm** | Blue Noise hides gradient steps with a fine pattern. Ordered Dithering can show a regular grid. Error diffusion needs more GPU time and can fall back to Blue Noise at high resolutions. |
+| <a id="processing-dithering-change-dither-for-every-frame"></a>**Change Dither for Every Frame** | Changes the dither pattern over time instead of keeping it fixed. This can make a static pattern less visible, but may make fine noise appear to shimmer, particularly with intentionally low dither bit depths. |
 
 ---
 

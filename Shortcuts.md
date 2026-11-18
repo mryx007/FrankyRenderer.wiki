@@ -4,14 +4,10 @@
 
 ## Assign a key
 
-Open Shortcuts in the sidebar. Expand the setting tree, click a key field and press the desired key combination. Each row describes the action that a press performs. A closed group shows how many assignments it contains.
+Open **Shortcuts**, expand the setting and press a key for the action shown. Depending on the setting, you can toggle it, cycle choices, select a value or change a number in steps. You can also toggle individual shaders. A closed group shows how many shortcuts it has.
 
-The tree follows the menu's General, Processing, Scaling, Color, HDR and Shaders settings. Assignments can toggle switches, cycle choices, select a specific value, or increase/decrease a number. Shader entries can switch individual effects on and off. Only **Ctrl+J** for statistics is assigned by default.
-
-**Example:** Assign keys to toggle one shader and to raise/lower its strength, then compare a paused frame and moving scene. Make sure the action is not merely changing a setting whose processing path is currently bypassed.
+Choose a different combination if the player already uses that key. Test with the playback window focused. An on-screen message confirms the action. Only **Ctrl+J** is assigned by default.
 
 ## Renderer actions
 
-Available actions include statistics, switching all shaders off for comparison, the next quality preset or profile, resetting picture controls and resetting statistics. A short message in the picture confirms the action.
-
-Shortcuts are renderer key assignments. Player-level keys and external tools may compete for the same combination. Pick a different combination if the player consumes a key before it reaches the renderer. Do not use a key name as proof that a shader ran; confirm the active path in Ctrl+J.
+These shortcuts open statistics, switch off all shaders, select the next quality preset or content profile, reset picture controls or reset statistics.

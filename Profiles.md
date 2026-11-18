@@ -16,9 +16,7 @@ With **Same Settings on All Displays** enabled, the selected display's baseline 
 4. Change the settings that should differ from Default. Enable the relevant overrides; values without overrides continue to inherit Default.
 5. Play a file from a matching folder and check **Profile** in Ctrl+J.
 
-Files that do not match use Default. Choosing a profile to edit is distinct from which profile a playing file automatically matches. A profile without folder rules is not an automatic match for all files.
-
-**Example:** Make an Anime profile for an anime folder, override the upscaler or shader chain, and leave HDR/output settings inherited. Films elsewhere keep Default. Add a display restriction if a costly shader should apply only on one screen.
+Files without a matching rule use Default. A profile needs a folder rule to apply automatically. For an anime folder, you can override its upscaler or shaders and inherit HDR settings from Default. Use a display restriction if a costly shader should apply on only one screen.
 
 ## Editing and backups
 
