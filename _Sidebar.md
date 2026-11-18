@@ -1,6 +1,8 @@
 [English](https://github.com/mryx007/FrankyRenderer/wiki/Home) · [Deutsch](https://github.com/mryx007/FrankyRenderer/wiki/DE-Home)
 
-[Wiki durchsuchen](https://mryx007.github.io/FrankyRenderer/) · [Search wiki](https://mryx007.github.io/FrankyRenderer/?lang=en)
+**[Anleitung öffnen](https://mryx007.github.io/FrankyRenderer/) · [Open guide](https://mryx007.github.io/FrankyRenderer/?lang=en)**
+
+[Wiki durchsuchen](https://mryx007.github.io/FrankyRenderer/?search=1) · [Search wiki](https://mryx007.github.io/FrankyRenderer/?lang=en&search=1)
 
 **FrankyRenderer**
 
